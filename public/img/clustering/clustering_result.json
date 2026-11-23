@@ -1,0 +1,9 @@
+{
+    "best_k": 3,
+    "best_score": 0.5892512325983698,
+    "interpretasi": [
+        "\u2022 Cluster 1 (n=31) shows moderate confidence and high understanding.",
+        "\u2022 Cluster 2 (n=10) shows low confidence and low understanding.",
+        "\u2022 Cluster 3 (n=2) shows low confidence and moderate understanding."
+    ]
+}

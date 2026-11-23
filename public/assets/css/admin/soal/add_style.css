@@ -1,0 +1,140 @@
+#textRekomendasiArea .draggable {
+    background-color: #e7db8f;
+    color: rgba(0, 0, 0, 0.743);
+    text-align: justify;
+    padding: .4375rem .875rem;
+
+    cursor: move; /* fallback: no `url()` support or images disabled */
+    cursor: url(images/grab.cur); /* fallback: Internet Explorer */
+    cursor: -webkit-grab; /* Chrome 1-21, Safari 4+ */
+    cursor:    -moz-grab; /* Firefox 1.5-26 */
+    cursor:         grab; /* W3C standards syntax, should come least */
+}
+
+#textRekomendasiArea .draggable:active {
+    cursor: url(images/grabbing.cur);
+    cursor: -webkit-grabbing;
+    cursor:    -moz-grabbing;
+    cursor:         grabbing;
+
+    background-color: #d1c177; /* Warna latar belakang berubah saat drag */
+    border: 1px solid #b5a66d;
+}
+
+#addGroundBtn, #addWarrantBtn {
+    border: 2px solid #8592a3;
+    border-radius: 5em;
+    padding: .375em 1em;
+    color: #8592a3;
+}
+
+#addGroundBtn:hover, #addWarrantBtn:hover {
+    background: #8592a3;
+    color: #fff;
+}
+
+input[name="ground_feed_generate[]"], input[name="warrant_feed_generate[]"]{
+    background: #ff977d44;
+    border-color:#ff977d44;
+    border-left: none;
+}
+
+input[name="ground_feed_generate[]"]::placeholder, input[name="warrant_feed_generate[]"]::placeholder{
+    color: #ff977d;
+}
+
+input[name="ground_feed_generate[]"].form-control:focus, input[name="warrant_feed_generate[]"].form-control:focus {
+    border-color: #ff977d;
+}
+
+.feedBack-group label {
+    background: hsl(12, 91%, 83%);
+    color: rgba(0, 0, 0, 0.743);
+    border: none;
+}
+
+.feedBack-group input {
+    color: rgba(0, 0, 0, 0.743);
+}
+
+label.trueFeedback {
+    background: #bed39c !important;
+    border: none;
+    color: rgba(0, 0, 0, 0.743);
+}
+
+input.trueFeedback {
+    border: none;
+    background: #b5da7a56 !important;
+    color: rgba(0, 0, 0, 0.743);
+}
+
+input[class*="dropped-from-"]{
+    cursor: pointer;
+    /* border: 1px solid */
+}
+
+.remove-btn {
+    color: #ff977d;
+    border-color: #ff977d;
+    background: transparent;
+}
+
+.remove-btn:hover {
+    color: #ffffff;
+    border-color: #ff977d;
+    background: #ff977d;
+}
+
+button#analyzeBacaanBtn {
+    color: rgba(0, 0, 0, 0.743);
+    background-color: #e7db8f;
+    border-color: #e7db8f;
+    box-shadow: 0 .125rem .25rem 0 #e3dcad;
+    transition: all 0.3s ease;
+}
+
+button#analyzeBacaanBtn:hover {
+    background-color: #d1c177;
+    border-color: #d1c177;
+    color: rgba(0, 0, 0, 0.9);
+    transform: translateY(-1px);
+    box-shadow: 0 .375rem .75rem 0 rgba(0, 0, 0, 0.15);
+}
+
+.swal2-container {
+    z-index: 1080;
+}
+
+.loader-container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    background: rgba(255, 255, 255, 0.5);
+    z-index: 10000;
+    /* border: 2px solid red; Tambahkan ini sementara untuk cek ukuran */
+    visibility: hidden;
+    top: 0;
+    left: 0;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 8px solid;
+    border-color: #696cff transparent #696cff transparent; /* Ubah warna menjadi lebih kontras */
+    border-radius: 100%;
+    animation: spin-anim 1.2s linear infinite;
+}
+
+@keyframes spin-anim {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}

@@ -1,0 +1,95 @@
+.arrow-up i,
+.arrow-left i {
+    font-size: 90px;
+    /* font-weight: bold; */
+    color: grey;
+}
+
+/*
+.arrow-left {
+    font-size: 100px;
+    font-weight: bold;
+    color: black;
+} */
+
+.highlight-correct-ground {
+    border: 2px solid green;
+    background-color: #d4edda;
+}
+
+.highlight-correct-warrant {
+    border: 2px solid red;
+    background-color: #f8d7da;
+}
+
+.draggable {
+    cursor: move;
+    padding: 10px;
+    margin: 5px 0;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    max-width: 100%;
+    word-wrap: break-word;
+    white-space: normal;
+    cursor: move;
+}
+
+.viat-option-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.droppable {
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed #ccc;
+    border-radius: 5px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fafafa;
+    word-wrap: break-word;
+    white-space: normal;
+    box-sizing: border-box;
+}
+
+.droppable:hover {
+    border-color: #999;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.choice {
+    width: auto;
+    min-width: 150px;
+    max-width: 100%;
+}
+
+.choice-button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    font-size: 16px;
+    text-align: left;
+    background-color: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.choice-button:hover {
+    background-color: #e0e0e0;
+}
+
+.choices-container {
+    display: flex;
+    flex-direction: column;
+}

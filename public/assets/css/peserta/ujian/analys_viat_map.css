@@ -1,0 +1,722 @@
+/* ========================================
+   Analysis Viat Map - Participant View
+   Self-contained: includes all base + participant-specific styles
+   ======================================== */
+
+/* ----------------------------------------
+   SweetAlert z-index
+   ---------------------------------------- */
+.swal2-container {
+    z-index: 9999 !important;
+}
+
+/* ----------------------------------------
+   Checkbox styling
+   ---------------------------------------- */
+.warrant-item input[type="checkbox"],
+.ground-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    width: 1.1rem;
+    height: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.743);
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: white;
+    position: relative;
+}
+
+.warrant-item input[type="checkbox"]:checked,
+.ground-item input[type="checkbox"]:checked {
+    background-color: #e7db8f;
+    border: none;
+}
+
+.warrant-item input[type="checkbox"]:checked::after,
+.ground-item input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 4px;
+    height: 8px;
+    border: solid rgba(0, 0, 0, 0.743);
+    border-width: 0 2px 2px 0;
+}
+
+/* ----------------------------------------
+   Connecting lines (highlight ::after / ::before)
+   ---------------------------------------- */
+.highlight-after::after,
+.highlight-before::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+}
+
+/* Participant uses wider lines (50%) to reach claim box */
+.highlight-after::after {
+    top: 50%;
+    left: 100%;
+    height: var(--dynamic-height, 2px);
+    background-color: #ff977d;
+    width: 50%;
+    transform: translateY(-50%);
+    text-align: left;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+}
+
+.highlight-before::before {
+    top: 50%;
+    right: 100%;
+    height: var(--dynamic-height, 2px);
+    background-color: #ff977d;
+    width: 50%;
+    transform: translateY(-50%);
+    text-align: right;
+    border-top-left-radius: 25px;
+    border-bottom-left-radius: 25px;
+}
+
+.highlight-kunci::before,
+.highlight-kunci::after {
+    background-color: #b6da7a !important;
+    color: #b6da7a;
+    border: 1px solid #b6da7a;
+    pointer-events: none;
+}
+
+/* ----------------------------------------
+   Stat badge on connecting line
+   ---------------------------------------- */
+.stat-label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #ff977d;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #ff977d;
+    border-radius: 4px;
+    padding: 1px 5px;
+    cursor: pointer;
+    z-index: 20;
+    white-space: nowrap;
+    line-height: 1.4;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+
+.warrant-stat-label {
+    /* Sits at the midpoint of the right-side connecting line */
+    left: calc(100% + 12%);
+}
+
+.ground-stat-label {
+    /* Sits at the midpoint of the left-side connecting line */
+    right: calc(100% + 12%);
+}
+
+.stat-label:hover,
+.stat-label:focus {
+    background: #ff977d;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(255, 151, 125, 0.45);
+    outline: none;
+}
+
+.stat-label-kunci {
+    color: #6aaa1a;
+    border-color: #b6da7a;
+}
+
+.stat-label-kunci:hover,
+.stat-label-kunci:focus {
+    background: #b6da7a;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(182, 218, 122, 0.45);
+}
+
+.stat-label.stat-hidden-by-filter {
+    display: none !important;
+}
+
+.stat-label.stat-label-picked-by-me {
+    border-width: 2px;
+    background: #fff2ed;
+}
+
+.stat-label.stat-label-picked-by-me:hover,
+.stat-label.stat-label-picked-by-me:focus,
+.warrant-item.is-hovered .stat-label.stat-label-picked-by-me,
+.ground-item.is-hovered .stat-label.stat-label-picked-by-me,
+.claim-item.is-hovered .stat-label.stat-label-picked-by-me {
+    background: #ff977d;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(255, 151, 125, 0.45);
+}
+
+.stat-label.stat-label-kunci.stat-label-picked-by-me:hover,
+.stat-label.stat-label-kunci.stat-label-picked-by-me:focus,
+.warrant-item.highlight-kunci.is-hovered .stat-label.stat-label-kunci.stat-label-picked-by-me,
+.ground-item.highlight-kunci.is-hovered .stat-label.stat-label-kunci.stat-label-picked-by-me,
+.claim-item.highlight-kunci.is-hovered .stat-label.stat-label-kunci.stat-label-picked-by-me {
+    background: #9bcf62;
+    color: #fff;
+}
+
+/* ----------------------------------------
+   Stat tooltip popup
+   ---------------------------------------- */
+.stat-tooltip {
+    position: absolute;
+    z-index: 99999;
+    background: #fff;
+    border: 1px solid #e0d27b;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.75);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);
+    max-width: 240px;
+    line-height: 1.5;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.stat-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stat-tooltip strong {
+    color: #ff977d;
+}
+
+.stat-tip-kunci {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #6aaa1a;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-tip-my-attempt {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #d76846;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-tip-my-attempt-meta {
+    margin-top: 2px;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.stat-tip-kunci i {
+    font-size: 1rem;
+}
+
+.stat-tip-empty {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* ----------------------------------------
+   Pseudo-link (wider for participant)
+   ---------------------------------------- */
+.pseudo-link {
+    position: absolute;
+    top: 50%;
+    height: var(--dynamic-height, 2px);
+    width: 50%;
+    transform: translateY(-50%);
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    z-index: 15;
+    background-color: transparent;
+    /* Participants cannot click pseudo-links */
+    pointer-events: none !important;
+    cursor: default !important;
+}
+
+.warrant-item .pseudo-link {
+    left: 100%;
+}
+
+.ground-item .pseudo-link {
+    right: 100%;
+}
+
+/* ----------------------------------------
+   Main statement (claim box)
+   ---------------------------------------- */
+.main-statement {
+    background-color: #F9F6E3;
+    color: rgba(0, 0, 0, 0.743);
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: .95rem;
+    box-shadow: 0 0.125rem 0.25rem 0 #d3d3d3;
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    /* Participant: no min-height; JS sets exact height */
+    min-height: auto !important;
+    height: auto;
+    /* Participant: wider than admin 50% */
+    max-width: 70% !important;
+    width: 70% !important;
+    margin: 0 auto !important;
+    padding: 20px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* ----------------------------------------
+   Reading material button
+   ---------------------------------------- */
+#showReadingMaterial {
+    background-color: #F9F6E3;
+    width: 100%;
+    border-radius: 8px;
+    color: rgba(0, 0, 0, 0.743);
+    box-shadow: 0 0.125rem 0.25rem 0 #d3d3d3;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+#showReadingMaterial:hover {
+    background-color: #ebe7d1;
+    box-shadow: 0 0.25rem 0.5rem rgba(211, 211, 211, 0.5);
+}
+
+/* ----------------------------------------
+   Reading material sentence buttons
+   ---------------------------------------- */
+.sentence-btn {
+    background-color: #e7db8f;
+    color: rgba(0, 0, 0, 0.743);
+    border-radius: 10px;
+}
+
+.sentence-btn:hover {
+    background-color: #e0d27b;
+    color: black;
+}
+
+.title-alert-custom {
+    font-size: 1.5em;
+    margin-top: 1em;
+}
+
+.close-button-custom:hover {
+    color: rgba(0, 0, 0, 0.743);
+}
+
+/* ----------------------------------------
+   Misc
+   ---------------------------------------- */
+.lesson-title,
+.question-title {
+    font-size: .95em;
+}
+
+#loadingOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    display: none;
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+
+/* ========================================
+   Analysis container
+   ======================================== */
+
+/* Analysis container */
+.analysis-container {
+    padding: 20px;
+}
+
+.analysis-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.analysis-header h3 {
+    margin: 0;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Title sidebar override */
+#titleSidebar {
+    font-size: 1rem !important;
+}
+
+/* Button group */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 30px;
+    padding: 20px 0;
+}
+
+/* Content area - hidden initially to prevent flash, shown after JS adjusts heights */
+#contentAnalys {
+    min-height: 400px;
+    visibility: hidden;
+}
+
+
+/* ========================================
+   Analysis Grid Layout
+   ======================================== */
+
+/* Main grid container */
+.analysis-grid.d-flex.row {
+    align-items: stretch !important;
+    min-height: 450px !important;
+    height: auto !important;
+}
+
+/* All columns stretch to full height */
+.analysis-grid .column.col-4 {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 100% !important;
+}
+
+/* Title headers - fixed, no grow */
+.analysis-grid .warrant-table,
+.analysis-grid .ground-table,
+.analysis-grid .reading-material {
+    flex: 0 0 auto !important;
+}
+
+/* Content areas - grow to fill remaining space */
+.analysis-grid .warrant-column-content,
+.analysis-grid .ground-column-content {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    height: auto !important;
+}
+
+/* Middle column - items stack from top; JS sets claim height */
+.analysis-grid .middle-column,
+.analysis-grid .middle-column.d-flex,
+.analysis-grid .column.middle-column.col-4 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+/* Items - JS controls height for per-row alignment */
+.analysis-grid .warrant-item,
+.analysis-grid .ground-item {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    /* Override admin height: calc(...) */
+    height: auto !important;
+}
+
+.analysis-grid .warrant-item label,
+.analysis-grid .ground-item label {
+    width: 100%;
+    background-color: #e7db8f;
+    border-radius: 4px;
+    color: rgba(0, 0, 0, 0.743);
+    font-size: 1em;
+    text-align: justify;
+    min-height: 45px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.analysis-grid .warrant-item.picked-by-me label,
+.analysis-grid .ground-item.picked-by-me label {
+    border: 2px solid #ff977d;
+    background-color: #ffe8e1;
+    box-shadow: 0 0 0 2px rgba(255, 151, 125, 0.12);
+}
+
+.analysis-grid .warrant-item.picked-by-me.highlight-kunci label,
+.analysis-grid .ground-item.picked-by-me.highlight-kunci label {
+    border-color: #95c857;
+    background-color: #e8f6ce;
+    box-shadow: 0 0 0 2px rgba(149, 200, 87, 0.15);
+}
+
+.analysis-grid .warrant-item.picked-by-me label,
+.analysis-grid .ground-item.picked-by-me label,
+.analysis-item.picked-by-me .analysis-label {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analysis-grid .warrant-item.picked-by-me:hover label,
+.analysis-grid .ground-item.picked-by-me:hover label,
+.analysis-grid .warrant-item.picked-by-me.is-hovered label,
+.analysis-grid .ground-item.picked-by-me.is-hovered label,
+.analysis-item.picked-by-me:hover .analysis-label,
+.analysis-item.picked-by-me.is-hovered .analysis-label {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(255, 151, 125, 0.23);
+}
+
+.analysis-item.picked-by-me.highlight-kunci:hover .analysis-label,
+.analysis-item.picked-by-me.highlight-kunci.is-hovered .analysis-label,
+.analysis-grid .warrant-item.picked-by-me.highlight-kunci:hover label,
+.analysis-grid .ground-item.picked-by-me.highlight-kunci:hover label,
+.analysis-grid .warrant-item.picked-by-me.highlight-kunci.is-hovered label,
+.analysis-grid .ground-item.picked-by-me.highlight-kunci.is-hovered label {
+    box-shadow: 0 10px 18px rgba(149, 200, 87, 0.2);
+}
+
+/* Opsi salah yang pernah dipilih oleh peserta ini */
+.analysis-grid .warrant-item.chosen-by-me-wrong label,
+.analysis-grid .ground-item.chosen-by-me-wrong label {
+    background-color: #fad5c8;
+    border-left: 3px solid #ff977d;
+}
+
+.stat-label.stat-label-chosen-wrong {
+    color: #c0522c;
+    border-color: #ff977d;
+}
+
+.stat-label.stat-label-chosen-wrong:hover,
+.stat-label.stat-label-chosen-wrong:focus {
+    background: #ff977d;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(255, 151, 125, 0.45);
+}
+
+/* ----------------------------------------
+   Checkbox styling for analysis-item (normal / ideal formats)
+   ---------------------------------------- */
+.analysis-item.warrant-item input[type="checkbox"],
+.analysis-item.ground-item input[type="checkbox"],
+.analysis-item.claim-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    width: 1.1rem;
+    height: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.743);
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: white;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.analysis-item.warrant-item input[type="checkbox"]:checked,
+.analysis-item.ground-item input[type="checkbox"]:checked,
+.analysis-item.claim-item input[type="checkbox"]:checked {
+    background-color: #e7db8f;
+    border: none;
+}
+
+.analysis-item.warrant-item input[type="checkbox"]:checked::after,
+.analysis-item.ground-item input[type="checkbox"]:checked::after,
+.analysis-item.claim-item input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 4px;
+    height: 8px;
+    border: solid rgba(0, 0, 0, 0.743);
+    border-width: 0 2px 2px 0;
+}
+
+/* Opsi salah yang pernah dipilih oleh peserta (analysis-item format) */
+.analysis-item.warrant-item.chosen-by-me-wrong .analysis-label,
+.analysis-item.ground-item.chosen-by-me-wrong .analysis-label,
+.analysis-item.claim-item.chosen-by-me-wrong .analysis-label {
+    background-color: #fad5c8;
+    border-left: 3px solid #ff977d;
+}
+
+/* ----------------------------------------
+   Format-aware analysis (normal / ideal)
+   ---------------------------------------- */
+.analysis-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: .35rem;
+    margin-bottom: .35rem;
+    font-size: .8rem;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.analysis-legend-wrap {
+    margin-top: 0.5rem;
+}
+
+.analysis-legend-hint {
+    text-align: center;
+    font-size: 0.74rem;
+    color: rgba(0, 0, 0, 0.48);
+    margin-top: 0.2rem;
+}
+
+.analysis-legend span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-dot-mine {
+    background-color: #ff977d;
+}
+
+.legend-dot-avg {
+    background-color: #adb5bd;
+}
+
+.analysis-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    gap: 0.5rem;
+}
+
+.analysis-label {
+    width: 100%;
+    background-color: #e7db8f;
+    border-radius: 4px;
+    color: rgba(0, 0, 0, 0.743);
+    font-size: 1em;
+    text-align: center;
+    min-height: 45px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .5rem .75rem;
+    margin: 0;
+}
+
+.analysis-item.picked-by-me .analysis-label {
+    border: 2px solid #ff977d;
+    background-color: #ffe8e1;
+    box-shadow: 0 0 0 2px rgba(255, 151, 125, 0.12);
+}
+
+.analysis-item.picked-by-me.highlight-kunci .analysis-label {
+    border-color: #95c857;
+    background-color: #e8f6ce;
+    box-shadow: 0 0 0 2px rgba(149, 200, 87, 0.15);
+}
+
+.analysis-reading-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+/* Format normal - stat label positioning with checkbox */
+.analysis-grid.analysis-normal .warrant-item {
+    position: relative;
+}
+
+.analysis-grid.analysis-normal .ground-item {
+    position: relative;
+}
+
+.analysis-grid.analysis-ideal .analysis-item {
+    padding-left: .45rem;
+    padding-right: .45rem;
+}
+
+.analysis-grid.analysis-ideal .analysis-label {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100%;
+    min-height: 45px;
+    padding-top: .5rem !important;
+    padding-right: 64px !important;
+    padding-left: 64px !important;
+    padding-bottom: .5rem !important;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.analysis-grid.analysis-ideal .stat-label {
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1.15;
+}
+
+.analysis-grid.analysis-ideal .warrant-stat-label,
+.analysis-grid.analysis-ideal .claim-stat-label {
+    left: auto;
+    right: 10px;
+}
+
+.analysis-grid.analysis-ideal .ground-stat-label {
+    left: 10px;
+    right: auto;
+}
+
+/* Ideal format: checkbox as focus filter */
+.analysis-grid.analysis-ideal .analysis-item {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.analysis-grid.analysis-ideal .analysis-item.is-dimmed {
+    opacity: 0.35;
+}
+
+.analysis-grid.analysis-ideal .analysis-item.is-focused {
+    opacity: 1;
+    transform: scale(1.01);
+}

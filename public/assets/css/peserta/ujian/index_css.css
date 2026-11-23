@@ -1,0 +1,89 @@
+.checkbox-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    text-align: left;
+}
+
+.checkbox-container label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.swal2-html-container {
+    margin-right: auto !important;
+    margin-left: auto !important;
+    margin-top: 1.5rem !important;
+}
+
+.swal2-popup {
+    padding: 0.5rem !important;
+}
+
+.swal2-actions {
+    padding: 0.5rem !important;
+}
+
+.swal2-actions button {
+    padding: .4em 1.1em !important;
+    font-size: 0.8rem;
+    color: #063233;
+    font-weight: bold;
+}
+
+.swal2-title {
+    font-size: 1.65em
+}
+
+.swal2-container {
+    margin-left: 16.25rem;
+}
+
+div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-cancel) {
+    border: 0;
+    border-radius: .5em;
+    background: initial;
+    background-color: #c4c4c4e8;
+}
+
+div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm) {
+    border: 0;
+    border-radius: .5em;
+    background: initial;
+    background-color: #C7D9A7;
+}
+
+div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-confirm):focus, div:where(.swal2-container) button:where(.swal2-styled):where(.swal2-cancel):focus {
+    border: 0;
+}
+
+.checkbox-container input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    /* Untuk Safari */
+    width: 18px;
+    height: 18px;
+    border: 1px solid #616161;
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+    background-color: white;
+}
+
+.checkbox-container input[type="checkbox"]:checked {
+    background-color: #C7D9A7;
+    border: none;
+}
+
+.checkbox-container input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    width: 4px;
+    height: 8px;
+    border: solid #063233;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}

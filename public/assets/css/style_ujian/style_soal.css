@@ -1,0 +1,116 @@
+
+.layout-navbar-fixed .layout-page:before {
+    -webkit-backdrop-filter: saturate(200%) blur(10px);
+    backdrop-filter:none;
+    background: transparent;
+    height: 0px;
+}
+
+.bg-menu-theme.menu-vertical {
+    box-shadow: none;
+}
+
+.layout-menu-fixed .layout-menu, .layout-menu-fixed-offcanvas .layout-menu{
+    background-color: var(--bs-template-main);
+    width: 14rem;
+}
+
+#sidebar-toggle i{
+    font-size: 25px;
+}
+
+#countdown{
+    background-color: transparent;
+    color: var(--bs-tamplate-font-color);
+    /* top: 2rem; */
+}
+
+#lineCountdown{
+    width: 12rem;
+    color: #e7db8f;
+}
+
+#layout-menu .h5{
+    color: #063233d3;
+}
+
+#navigatorSoal{
+    overflow-x: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+#navigatorSoal div{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 0.5rem;
+}
+
+#navigatorSoal div a{
+    width: 40px;
+    height: 40px;
+    /* border: solid 1.7px #063233; */
+    /* margin-left: 5px; */
+    margin-bottom: 4px;
+    text-align: center;
+    border-radius: 14px;
+    padding: 2px 5px;
+    align-content: center;
+    color: var(--bs-tamplate-font-color);
+    font-weight: bold;
+}
+
+#navigatorSoal div.grid1{
+    grid-template-columns: repeat(1, 1fr);
+}
+
+#navigatorSoal div a.active{
+    background-color: transparent;
+    border: 3px solid #C7D9A7;
+}
+
+div#cardSoal{
+    background-color: var(--bs-template-main);
+    color: var(--bs-tamplate-font-color);
+}
+
+.arrow-up i,
+.arrow-left i {
+    font-size: 90px;
+    /* font-weight: bold; */
+    color: #616161;
+}
+
+#opsiSoal label{
+    color: #616161;
+}
+
+/*
+.arrow-left {
+    font-size: 100px;
+    font-weight: bold;
+    color: black;
+} */
+
+.bg-answered{
+    background-color: #C7D9A7;
+}
+
+.custom-title-alert{
+    font-size: 18pt;
+}
+
+:root{
+    --bs-template-main: #F9F6E3;
+    --bs-tamplate-font-color: #063233;
+}
+
+@media (min-width: 1200px) {
+    .layout-menu-fixed:not(.layout-menu-collapsed) .layout-page, .layout-menu-fixed-offcanvas:not(.layout-menu-collapsed) .layout-page {
+        padding-left: 14rem;
+    }
+}
+
+.swal2-container{
+    z-index: 1100;
+}

@@ -1,0 +1,520 @@
+/* ========================================
+   Student Monitoring - Viat Map
+   Shown after each correct answer during the exam when "analysis" is checked.
+   X:Y badge → X = this student's attempt count, Y = class average attempts
+   ======================================== */
+
+/* ----------------------------------------
+   SweetAlert z-index
+   ---------------------------------------- */
+.swal2-container {
+    z-index: 9999 !important;
+}
+
+/* ----------------------------------------
+   Container & Header
+   ---------------------------------------- */
+.monitoring-container {
+    padding: 1rem 0;
+}
+
+.monitoring-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.5rem;
+    background: #F9F6E3;
+    border-radius: 8px;
+}
+
+.monitoring-header h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: rgba(0, 0, 0, 0.75);
+    margin: 0;
+}
+
+#titleSidebar {
+    font-size: 0.85rem !important;
+}
+
+/* ----------------------------------------
+   Column headers (WARRANT / GROUND labels)
+   ---------------------------------------- */
+.warrant-table,
+.ground-table {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: rgba(0, 0, 0, 0.65);
+    letter-spacing: 0.04em;
+}
+
+/* ----------------------------------------
+   Reading material button
+   ---------------------------------------- */
+.monitoring-reading-btn {
+    font-size: .8rem;
+    background-color: #E7DB8F;
+    color: rgba(0, 0, 0, 0.743);
+    border-radius: 6px;
+    padding: 6px 14px;
+    border: none;
+    transition: background 0.2s;
+}
+
+.monitoring-reading-btn:hover {
+    background-color: #d4c97a;
+}
+
+/* ----------------------------------------
+   Sentence button (inside reading material SweetAlert)
+   ---------------------------------------- */
+.sentence-btn {
+    background-color: #F9F6E3;
+    border: 1px solid #e0d88a;
+    border-radius: 6px;
+    font-size: .85rem;
+    color: rgba(0, 0, 0, 0.75);
+}
+
+.sentence-btn:hover {
+    background-color: #ede89f;
+}
+
+/* ----------------------------------------
+   Main statement (claim box)
+   ---------------------------------------- */
+.main-statement {
+    background-color: #F9F6E3;
+    color: rgba(0, 0, 0, 0.743);
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: .95rem;
+    box-shadow: 0 0.125rem 0.25rem 0 #d3d3d3;
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    min-height: auto !important;
+    height: auto;
+    max-width: 70% !important;
+    width: 70% !important;
+    margin: 0 auto !important;
+    overflow-y: auto;
+}
+
+/* ----------------------------------------
+   Monitoring item row (warrant / ground)
+   ---------------------------------------- */
+.monitoring-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    box-sizing: border-box;
+    /* no horizontal padding here – handled per-column below */
+    padding: 0;
+}
+
+.monitoring-label {
+    background-color: #E7DB8F;
+    border: 1px solid #d4ca6f;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: .87rem;
+    color: rgba(0, 0, 0, 0.75);
+    text-align: center;
+    width: 100%;
+    word-break: break-word;
+    cursor: default;
+    user-select: none;
+    line-height: 1.4;
+    margin: 0;
+    display: block;
+}
+
+/* Correct answer (kunci) highlight */
+.item-kunci .monitoring-label {
+    border-color: #b6da7a;
+    background-color: #d6eeab;
+}
+
+/* Participant-selected option highlight (my_count > 0) */
+.monitoring-item.item-selected-by-me .monitoring-label {
+    border-width: 2px;
+    border-color: #5a8dee;
+    background-color: #eef4ff;
+    box-shadow: 0 0 0 2px rgba(90, 141, 238, 0.18);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.monitoring-item.item-selected-by-me.item-kunci .monitoring-label {
+    border-color: #95c857;
+    background-color: #e8f6ce;
+    box-shadow: 0 0 0 2px rgba(149, 200, 87, 0.2);
+}
+
+.monitoring-item.item-selected-by-me .monitoring-label,
+.monitoring-item.item-selected-by-me .monitoring-stat-label {
+    cursor: pointer;
+}
+
+.monitoring-item.item-selected-by-me:hover .monitoring-label,
+.monitoring-item.item-selected-by-me.is-hovered .monitoring-label {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(90, 141, 238, 0.22);
+}
+
+.monitoring-item.item-selected-by-me.item-kunci:hover .monitoring-label,
+.monitoring-item.item-selected-by-me.item-kunci.is-hovered .monitoring-label {
+    box-shadow: 0 10px 20px rgba(149, 200, 87, 0.22);
+}
+
+/* ----------------------------------------
+   Connecting pseudo-lines
+   ---------------------------------------- */
+.warrant-item .monitoring-pseudo-link {
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    height: 2px;
+    /* width set precisely by JS adjustLayout() */
+    width: 0;
+    transform: translateY(-50%);
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    background-color: #5a8dee;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.ground-item .monitoring-pseudo-link {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    height: 2px;
+    /* width set precisely by JS adjustLayout() */
+    width: 0;
+    transform: translateY(-50%);
+    border-top-left-radius: 25px;
+    border-bottom-left-radius: 25px;
+    background-color: #5a8dee;
+    z-index: 15;
+    pointer-events: none;
+}
+
+/* Correct-answer row: green line */
+.item-kunci .monitoring-pseudo-link {
+    background-color: #b6da7a !important;
+}
+
+.monitoring-item.item-selected-by-me .monitoring-pseudo-link {
+    height: 3px;
+}
+
+/* ----------------------------------------
+   Stat badge: X:Y
+   X = this student's attempts, Y = class average
+   Uses blue theme to differentiate from student reflection (orange)
+   ---------------------------------------- */
+.monitoring-stat-label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #5a8dee;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #5a8dee;
+    border-radius: 4px;
+    padding: 1px 6px;
+    cursor: pointer;
+    z-index: 20;
+    white-space: nowrap;
+    line-height: 1.5;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+
+/* Warrant stat label – JS positions it after line width is set */
+.warrant-stat-label {
+    left: 100%; /* JS will override with exact px */
+}
+
+/* Ground stat label – JS positions it after line width is set */
+.ground-stat-label {
+    right: 100%; /* JS will override with exact px */
+}
+
+.monitoring-stat-label:hover,
+.monitoring-stat-label:focus {
+    background: #5a8dee;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(90, 141, 238, 0.45);
+    outline: none;
+}
+
+/* Correct answer badge variant – green */
+.monitoring-stat-label.stat-label-kunci {
+    color: #6aaa1a;
+    border-color: #b6da7a;
+    background: rgba(255, 255, 255, 0.97);
+}
+
+.monitoring-stat-label.stat-label-kunci:hover,
+.monitoring-stat-label.stat-label-kunci:focus {
+    background: #b6da7a;
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(182, 218, 122, 0.45);
+}
+
+/* Badge style for participant-selected options */
+.monitoring-stat-label.stat-label-my-attempt {
+    border-width: 2px;
+    background: #eef4ff;
+    font-size: 0.74rem;
+}
+
+.monitoring-stat-label.stat-label-my-attempt:hover,
+.monitoring-stat-label.stat-label-my-attempt:focus,
+.monitoring-item.is-hovered .monitoring-stat-label.stat-label-my-attempt {
+    background: #4f87eb;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(79, 135, 235, 0.42);
+}
+
+.monitoring-stat-label.stat-label-kunci.stat-label-my-attempt:hover,
+.monitoring-stat-label.stat-label-kunci.stat-label-my-attempt:focus,
+.monitoring-item.item-kunci.is-hovered .monitoring-stat-label.stat-label-kunci.stat-label-my-attempt {
+    background: #95c857;
+    color: #fff;
+}
+
+/* ----------------------------------------
+   Stat tooltip popup
+   ---------------------------------------- */
+.monitoring-tooltip {
+    position: fixed;
+    z-index: 99999;
+    background: #fff;
+    border: 1px solid #bbd2f9;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.75);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);
+    max-width: 260px;
+    line-height: 1.6;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.monitoring-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.monitoring-tooltip strong {
+    color: #5a8dee;
+}
+
+.stat-tip-kunci {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #6aaa1a;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-tip-my-attempt {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #3e73d0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-tip-kunci i {
+    font-size: 1rem;
+}
+
+.stat-tip-empty {
+    color: #aaa;
+    font-style: italic;
+}
+
+/* ----------------------------------------
+   Legend strip (explain X:Y meaning)
+   ---------------------------------------- */
+.monitoring-legend {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.78rem;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.monitoring-legend-wrap {
+    margin-top: 0.5rem;
+}
+
+.monitoring-legend-hint {
+    text-align: center;
+    font-size: 0.74rem;
+    color: rgba(0, 0, 0, 0.45);
+    margin-top: 0.2rem;
+}
+
+.monitoring-legend span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-dot-mine {
+    background-color: #5a8dee;
+}
+
+.legend-dot-avg {
+    background-color: #adb5bd;
+}
+
+/* ----------------------------------------
+   Button group
+   ---------------------------------------- */
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+/* ----------------------------------------
+   Content area (hidden initially to prevent flash)
+   ---------------------------------------- */
+#contentMonitoring {
+    visibility: hidden;
+}
+
+/* ========================================
+   Grid layout (3-column: Warrant | Claim | Ground)
+   ======================================== */
+
+/* Main grid container */
+.monitoring-grid.d-flex.row {
+    min-height: 300px;
+    align-items: stretch;
+}
+
+/* All columns stretch to full height */
+.monitoring-grid .column.col-4 {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+/* Column headers – fixed, no grow */
+.monitoring-grid .warrant-table,
+.monitoring-grid .ground-table,
+.monitoring-grid .reading-material {
+    flex-shrink: 0;
+}
+
+/* Content areas – grow to fill remaining space */
+.monitoring-grid .warrant-column-content,
+.monitoring-grid .ground-column-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Middle column */
+.monitoring-grid .middle-column,
+.monitoring-grid .middle-column.d-flex,
+.monitoring-grid .column.middle-column.col-4 {
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* Items – JS controls height for per-row alignment */
+.monitoring-grid .warrant-item,
+.monitoring-grid .ground-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: height 0.15s ease;
+}
+
+/* Warrant items: gap on the left only; right edge flush so line touches the box */
+.monitoring-grid .warrant-item {
+    padding-left: 0.4rem;
+    padding-right: 0;
+}
+
+/* Ground items: gap on the right only; left edge flush so line touches the box */
+.monitoring-grid .ground-item {
+    padding-left: 0;
+    padding-right: 0.4rem;
+}
+
+.monitoring-grid .warrant-item label,
+.monitoring-grid .ground-item label {
+    margin: 0;
+    text-align: center;
+    cursor: default;
+    word-break: break-word;
+    line-height: 1.4;
+    display: block;
+    width: 100%;
+}
+
+/* ----------------------------------------
+   Ideal format fine-tuning
+   ---------------------------------------- */
+.monitoring-reading-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.analysis-ideal .monitoring-item {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+}
+
+.analysis-ideal .monitoring-label {
+    /* Reserve space for the badge so text does not get covered */
+    padding-left: 52px;
+    padding-right: 52px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.analysis-ideal .warrant-stat-label,
+.analysis-ideal .claim-stat-label {
+    left: auto;
+    right: 10px;
+}
+
+.analysis-ideal .ground-stat-label {
+    left: 10px;
+    right: auto;
+}

@@ -1,0 +1,17 @@
+.menu-gamifikasi{
+    border: 3px solid #e7db8f;
+    border-radius: 1em;
+    height: 140px;
+    display: block;
+    color: #e7db8f;
+    background-color: transparent;
+}
+
+.menu-gamifikasi h5{
+    color: rgba(0, 0, 0, 0.743);
+}
+
+.menu-gamifikasi:hover {
+    color: rgba(0, 0, 0, 0.743);
+    background-color: #e7db8f;
+}

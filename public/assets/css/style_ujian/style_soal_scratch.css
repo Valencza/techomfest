@@ -1,0 +1,121 @@
+.arrow-up {
+    margin-top: -1.5em;
+}
+
+.box-arrow-left {
+    flex: 1;
+    height: 8px;
+    /* width:100%; */
+    background-color: grey;
+    margin-left: -3.5em;
+    position: relative;
+    z-index: -1;
+}
+
+.box-arrow-up {
+    width: 8px;
+    height: 80px;
+    background-color: grey;
+    margin-top: -3.5em;
+    z-index: -1;
+}
+
+.arrow-left {
+    /* position: absolute; */
+    /* transform: translateX(-20%); */
+    width: 100%;
+}
+
+#opsiSoalContainer textarea{
+    background-color: #e7db8f !important;
+    border: none !important;
+    resize: none;
+    align-items: center;
+    text-align: center;
+    align-content: center;
+    font-size: 12pt;
+    border-radius: 1rem !important;
+    color: rgba(0, 0, 0, 0.743);
+}
+
+#opsiSoalContainer textarea:focus{
+    border: 4px solid #FCD56B !important;
+    background-color: #fdfdf9 !important;
+}
+
+#opsiSoalContainer textarea::placeholder{
+    color: rgba(91, 91, 91, 0.706);
+}
+
+#tombolNext, #tombolPrev, #tombolSelesai{
+    border-radius: 20px;
+    font-size: 12pt;
+    bottom: 10px;
+}
+
+.fixed-bottom {
+    bottom: 3.5rem;
+    padding-left: 14rem;
+}
+
+.btn#tombolNext:hover{
+    border: 3px solid #FCD56B;
+}
+
+.btn#tombolPrev:hover{
+    border: 3px solid slategray;
+}
+
+.btn#tombolSelesai:hover{
+    border: 3px solid #ffb29f;
+}
+
+#jawabanSoalContainer textarea, #scoreContainer input{
+    border: none !important;
+    border-bottom: 3px dashed #FCD56B !important;
+    background-color: transparent !important;
+    resize: none;
+    text-align: center;
+    align-content: end;
+    font-size: 1.175rem !important;
+    font-weight: 700 !important;
+    color: var(--bs-tamplate-font-color);
+    border-radius: 0 !important;
+    padding-top: 0.5rem;
+}
+
+#jawabanSoalContainer textarea::placeholder, #scoreContainer input::placeholder{
+    font-weight: normal;
+}
+
+#jawabanSoalContainer textarea:focus, #scoreContainer input:focus{
+    border: 3px solid #FCD56B !important;
+    border-radius: 1rem !important;
+}
+
+/* nilai view */
+#scoreContainer label{
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+#back-button{
+    position: fixed;
+    bottom: 1.5rem;
+    background-color: #C7D9A7;
+    color: #063233;
+    font-weight: bold;
+    width: 12rem;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+#back-button:hover {
+    background-color: rgb(165, 191, 120);
+}
+
+#chatbox {
+    background: #F9F6E3;
+}

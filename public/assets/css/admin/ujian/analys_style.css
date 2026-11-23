@@ -1,0 +1,473 @@
+.row {
+    height: 100%;
+}
+
+#contentAnalys {
+    height: 75%;
+}
+
+.swal2-container {
+    z-index: 9999 !important;
+}
+
+.column {
+    /* flex: 1; */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.warrant-column-content,
+.main-statement,
+.ground-column-content {
+    /* flex: 1; */
+    height: 100%;
+}
+
+.warrant-item,
+.ground-item,
+.claim-item {
+    height: calc(95% / var(--item-count));
+}
+
+.warrant-item label,
+.ground-item label,
+.claim-item label {
+    width: 100%;
+    background-color: #e7db8f;
+    border-radius: 4px;
+    color: rgba(0, 0, 0, 0.743);
+    height: 100%;
+    align-items: flex-start;
+    font-size: 1em;
+    text-align: left;
+    overflow: hidden;
+}
+
+.analysis-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.warrant-item input[type="checkbox"],
+.ground-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    /* Hapus margin untuk menghindari pergeseran */
+    width: 1.1rem;
+    height: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.743);
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: white;
+    position: relative;
+    z-index: 30;
+    align-self: center;
+    /* Untuk positioning elemen pseudo ::after */
+}
+
+.warrant-item input[type="checkbox"]:checked,
+.ground-item input[type="checkbox"]:checked {
+    background-color: #e7db8f;
+    border: none;
+}
+
+.warrant-item input[type="checkbox"]:checked::after,
+.ground-item input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    /* Tempatkan elemen pseudo di tengah secara vertikal */
+    left: 50%;
+    /* Tempatkan elemen pseudo di tengah secara horizontal */
+    transform: translate(-50%, -50%) rotate(45deg);
+    /* Pusatkan dan rotasikan elemen */
+    width: 4px;
+    height: 8px;
+    border: solid rgba(0, 0, 0, 0.743);
+    border-width: 0 2px 2px 0;
+}
+
+
+.highlight-after::after,
+.highlight-before::before {
+    content: attr(data-index);
+    position: absolute;
+    /* top: -5px; */
+    background-color: white;
+    padding: var(--dynamic-height, 2px) 0.5px;
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #ff977d;
+    line-height: var(--line-height, 2px);
+    pointer-events: none;
+    border: 1px solid #ff977d;
+    border-radius: 3px;
+}
+
+.highlight-after::after {
+    top: 50%;
+    left: 100%;
+    height: var(--dynamic-height, 2px);
+    background-color: #ff977d;
+    width: var(--connector-reach, calc(50% + 18px));
+    transform: translateY(-50%);
+    text-align: left;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+}
+
+.highlight-before::before {
+    top: 50%;
+    right: 100%;
+    height: var(--dynamic-height, 2px);
+    background-color: #ff977d;
+    width: var(--connector-reach, calc(50% + 18px));
+    transform: translateY(-50%);
+    text-align: right;
+    border-top-left-radius: 25px;
+    border-bottom-left-radius: 25px;
+}
+
+.highlight-kunci::before,
+.highlight-kunci::after {
+    background-color: #b6da7a !important;
+    color: #b6da7a;
+    border: 1px solid #b6da7a;
+    pointer-events: none;
+}
+
+.pseudo-link {
+    position: absolute;
+    top: 50%;
+    /* left: 100%; */
+    height: var(--line-height, 24px);
+    width: var(--connector-reach, calc(50% + 18px));
+    transform: translateY(-50%);
+    text-align: left;
+    border-top-right-radius: 25px;
+    border-bottom-right-radius: 25px;
+    z-index: 20;
+    /* Pastikan berada di atas pseudo-element */
+    background-color: transparent;
+    /* Background transparan agar terlihat sama */
+    cursor: pointer;
+    /* Make it clear that this is clickable */
+    pointer-events: auto;
+}
+
+.warrant-item .pseudo-link {
+    left: 100%;
+}
+
+.ground-item .pseudo-link {
+    right: 100%;
+}
+
+.claim-link {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    border-radius: 4px;
+}
+
+.analysis-ideal .highlight-after::after,
+.analysis-ideal .highlight-before::before,
+.analysis-ideal .highlight-kunci::before,
+.analysis-ideal .highlight-kunci::after {
+    content: none !important;
+    display: none !important;
+}
+
+.ideal-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    line-height: 1;
+    color: #fff;
+    flex: 0 0 auto;
+    align-self: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.count-badge-correct,
+.analysis-ideal .highlight-kunci label .ideal-count {
+    background-color: #69b34c;
+}
+
+.count-badge-incorrect {
+    background-color: #ef5b43;
+}
+
+.analysis-ideal .ideal-hidden {
+    visibility: hidden;
+}
+
+.analysis-ideal .ideal-selected {
+    height: calc(95% / var(--item-count));
+}
+
+.analysis-ideal .ideal-selected label {
+    box-shadow: inset 0 0 0 2px #FDCDC1;
+    background-color: #f1e6ae;
+}
+
+.analysis-ideal .ideal-selected.highlight-kunci label {
+    box-shadow: inset 0 0 0 2px #C7D9A7;
+}
+
+.analysis-ideal .warrant-item,
+.analysis-ideal .ground-item,
+.analysis-ideal .claim-item {
+    align-items: stretch !important;
+    width: 100%;
+}
+
+.analysis-ideal .warrant-item label,
+.analysis-ideal .ground-item label,
+.analysis-ideal .claim-item label {
+    padding: 16px 18px !important;
+    gap: 12px;
+    align-items: center !important;
+}
+
+.analysis-ideal .middle-column {
+    position: relative;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.analysis-ideal .middle-column .reading-material {
+    position: absolute;
+    top: -52px;
+    left: 0;
+    right: 0;
+    margin-bottom: 0 !important;
+    z-index: 60;
+    pointer-events: auto;
+}
+
+.analysis-ideal .middle-column .reading-material #showReadingMaterial {
+    position: relative;
+    z-index: 61;
+    pointer-events: auto;
+}
+
+.analysis-ideal .middle-column .warrant-table,
+.analysis-ideal .middle-column .warrant-column-content {
+    width: 100%;
+}
+
+.analysis-ideal .analysis-text {
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+}
+
+/* .main-statement {
+    background-color: #F9F6E3;
+    color: rgba(0, 0, 0, 0.743);
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: .95rem;
+    box-shadow: 0 0.125rem 0.25rem 0 #d3d3d3;
+    position: relative;
+    z-index: 10;
+    max-height: 75%;
+    overflow-y: hidden;
+} */
+
+.middle-column {
+    display: flex;
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
+    height: 100%;
+    /* Adjust to full height of column */
+}
+
+/* Style for the main statement */
+.main-statement {
+    background-color: #F9F6E3;
+    color: rgba(0, 0, 0, 0.743);
+    font-weight: bold;
+    border-radius: 8px;
+    font-size: .95rem;
+    /* Original size, can be adjusted */
+    box-shadow: 0 0.125rem 0.25rem 0 #d3d3d3;
+    padding: 15px;
+    margin: 0;
+    /* Remove margin to centralize */
+    max-width: 50%;
+    /* Set a maximum width */
+    text-align: center;
+    /* Center text in the statement */
+    height: auto;
+    /* Allow height to adjust based on content */
+    min-height: 90%;
+    /* Set a minimum height for proportion */
+    z-index: 10;
+}
+
+.lesson-title,
+.question-title {
+    font-size: .95em;
+}
+
+#showReadingMaterial {
+    background-color: #F9F6E3;
+    width: 100%;
+    border-radius: 8px;
+    color: rgba(0, 0, 0, 0.743);
+    box-shadow: 0 0.125rem 0.25rem 0 #d3d3d3;
+    transition: background-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+#showReadingMaterial:hover {
+    background-color: #ebe7d1;
+    box-shadow: 0 0.25rem 0.5rem rgba(211, 211, 211, 0.5);
+}
+
+.sentence-btn {
+    /* width: 100%; */
+    background-color: #e7db8f;
+    color: rgba(0, 0, 0, 0.743);
+    border-radius: 10px;
+}
+
+.sentence-btn:hover {
+    background-color: #e0d27b;
+    color: black;
+}
+
+.title-alert-custom {
+    font-size: 1.5em;
+    margin-top: 1em;
+}
+
+.close-button-custom:hover {
+    color: rgba(0, 0, 0, 0.743);
+}
+
+.filter-section {
+    background-color: #f8f9fa;
+    /* Light gray background */
+    padding: 10px;
+    /* Some padding */
+    border-radius: 8px;
+    /* Rounded corners */
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.1);
+    /* Optional shadow for depth */
+}
+
+#filterSelect {
+    width: 50%;
+    /* Adjust width as needed */
+}
+
+#loadingOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    /* transparan putih tipis */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    display: none;
+    /* default hidden */
+}
+
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* .ground-item a, .warrant-column a {
+    font-weight: 600;
+} */
+
+
+/* .warrant-item, .ground-item {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    position: relative;
+    display: flex;
+} */
+
+/* .lesson-title {
+    font-size: 1.1em;
+}
+
+.question-title {
+    font-size: 1.3em;
+} */
+/* .lesson-question-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.analysis-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.analysis-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    position: relative;
+}
+
+.column {
+    width: 25%;
+    text-align: left;
+    position: relative;
+}
+
+.middle-column {
+    width: 30%;
+    text-align: center;
+    position: relative;
+}
+
+
+.warrant-item a {
+    color: blue;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.warrant-item a:hover {
+    color: darkblue;
+}
+
+.reading-material {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+
+
+button[type="submit"] {
+    display: block;
+    margin: 0 auto;
+} */

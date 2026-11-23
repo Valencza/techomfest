@@ -1,0 +1,417 @@
+.leaderboard {
+    /* margin: 5rem auto; */
+    border-radius: 1rem;
+}
+
+.leaderboard-all {
+    display: flex;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    background-color: #ffec71;
+    color: white;
+    text-transform: uppercase;
+    border-top-left-radius: 1rem;
+    border-top-right-radius: 1rem;
+    height: 15rem;
+    position: relative;
+}
+
+h1 {
+    font-size: 3rem;
+    line-height: 3rem;
+    position: relative;
+    margin-left: 3rem;
+    top: 5rem;
+    color: rgba(0, 0, 0, 0.743);
+}
+
+header .search-container {
+    position: absolute;
+    right: 3%;
+    bottom: 0;
+    color: rgba(0, 0, 0, 0.743);
+}
+
+header .search-container input {
+    border-color: rgba(0, 0, 0, 0.25);
+}
+
+header .search-container input:focus {
+    border: solid 2px rgba(0, 0, 0, 0.743);
+}
+
+header .search-container button {
+    color: rgba(0, 0, 0, 0.743);
+    border: solid 3px rgba(0, 0, 0, 0.743);
+}
+
+header .search-container button:hover {
+    background-color: rgba(0, 0, 0, 0.743) !important;
+    border: none;
+}
+
+header .top3-container {
+    display: flex;
+    position: absolute;
+    bottom: 0;
+    height: 70%;
+    width: 100%;
+    justify-content: space-around;
+}
+
+.top3-container .top3-frame {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    text-align: center;
+    height: 100%;
+    width: 20%;
+}
+
+.top3-container .top3-frame:nth-child(1) {
+    margin-right: -10px;
+}
+
+.top3-container .top3-frame:nth-child(3) {
+    margin-left: -10px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: auto;
+    height: 90%;
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.avatar-frame {
+    position: absolute;
+    top: -14%;
+    right: -15%;
+    width: 130%;
+    height: 130%;
+    pointer-events: none;
+}
+
+/* Untuk peringkat 2 */
+.top3-container .top3-frame:nth-child(1) .avatar-wrapper {
+    height: 67%;
+}
+
+
+/* Untuk peringkat 3 */
+.top3-container .top3-frame:nth-child(3) .avatar-wrapper {
+    height: 65%;
+}
+
+.top3-container .top3-frame p.name {
+    display: inline-block;
+    max-width: 80%;
+    white-space: nowrap;
+    height: 1.5em;
+    line-height: 1.5em;
+    color: rgba(0, 0, 0, 0.743);
+    font-weight: bold;
+    overflow: hidden;
+    clip-path: inset(0);
+    margin-top: 1rem;
+}
+
+.top3-container .top3-frame:nth-child(2) p.name {
+    position: relative;
+    visibility: visible;
+    overflow: visible;
+}
+
+.top3-container .top3-frame span {
+    color: rgba(0, 0, 0, 0.743);
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+/* medal for top3 avatar */
+.top3-container .avatar-accessories img.leader-medal{
+    position: absolute;
+    bottom: -0.8rem;
+    left: 30%;
+    width: 4rem;
+    height: auto;
+    z-index: 2;
+}
+
+.top3-container .top3-frame:nth-child(1) img.leader-medal {
+    width: 3.5rem;
+    left: 25%;
+    bottom: -1rem;
+}
+
+.top3-container .top3-frame:nth-child(3) img.leader-medal {
+    width: 3rem;
+    left: 28.7%;
+    bottom: -0.6rem;
+}
+
+.leaderboard-menu {
+    gap: 1rem;
+}
+
+.nav-leaderboard a,
+.nav-form-container span,
+.nav-leaderboard button{
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.743);
+    text-decoration: none;
+    outline: none;
+}
+
+/* .nav-leaderboard a:first-child {
+margin-left: 3rem;
+} */
+
+.leaderboard-menu a.active {
+    border-bottom: 4px solid rgba(0, 0, 0, 0.743);
+}
+
+/* .nav-leaderboard a+a {
+    border-left: 4px solid rgba(0, 0, 0, 0.743);
+    padding-left: 10px;
+} */
+
+.nav-form-container span {
+    text-transform: capitalize;
+}
+
+.nav-form {
+    width: 100%;
+}
+
+.material-container {
+    background-color: #ffec71;
+    padding: 0rem 1rem 1rem 1rem;
+}
+
+.material-container .this-material {
+    border-radius: 10px;
+    box-shadow: 0 2px rgba(0, 0, 0, 0.1);
+    padding: 1rem 1rem;
+    border: none;
+    outline: none;
+
+    appearance: none; /* Untuk Chrome, Edge, dan Safari */
+    -webkit-appearance: none; /* Untuk Safari */
+    -moz-appearance: none; /* Untuk Firefox */
+}
+
+.material-container p {
+    margin-bottom: 0.3rem;
+    color: rgba(0, 0, 0, 0.743);
+}
+
+.this-material .rank {
+    width: 5.5ch;
+}
+
+table {
+    background-color: white;
+    color: #999;
+    width: 100%;
+    border-collapse: collapse;
+    border-bottom-left-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    overflow: hidden;
+}
+
+thead {
+    font-size: 0.7rem;
+    color: rgba(0, 0, 0, 0.743);
+    text-transform: uppercase;
+    background-color: #f4f0d9;
+}
+
+tbody .username {
+    color: rgba(0, 0, 0, 0.743);
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+
+tbody tr:nth-child(2n) {
+    background-color: #f4f0d9;
+}
+
+.username {
+    text-align: left;
+}
+
+.rank,
+.xp_point,
+.kd {
+    text-align: right;
+}
+
+.rank {
+    width: 4ch;
+    padding-left: 1rem;
+}
+
+.xp_point,
+.kd {
+    width: 11ch;
+}
+
+th {
+    padding: 0.8rem 1rem 0.5rem;
+}
+
+td {
+    padding: 1rem 1rem;
+}
+
+td.username {
+    text-transform: capitalize;
+}
+
+.sidebar-leaderboard {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    flex: 1;
+    /* margin: 5rem auto; */
+    border-radius: 2rem;
+    background-color: white;
+}
+
+.sidebar-text-content {
+    width: 100%;
+    background-color: #ffec71;
+    padding: 0.5rem 1rem;
+    text-align: center;
+    border-radius: 20px;
+}
+
+.box {
+    margin-bottom: 10px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 1rem;
+}
+
+.box h3 {
+    color: rgba(0, 0, 0, 0.743);
+    font-weight: bold;
+}
+
+.box p {
+    color: rgba(0, 0, 0, 0.743);
+    margin-bottom: 0;
+    line-height: 28px;
+}
+
+.top1,
+.top2,
+.top3 {
+    flex: 1;
+}
+
+.updated {
+    background-color: #110D55;
+    color: #16181e;
+}
+
+.updated p {
+    margin-bottom: 0;
+}
+
+.sidebar-avatar-img {
+    color: rgba(0, 0, 0, 0.743);
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 300;
+    position: relative;
+    vertical-align: middle;
+    line-height: 1.25;
+    height: 175px;
+    width: 175px;
+    margin-top: 10%;
+    margin-bottom: 0;
+}
+
+.sidebar-avatar-img img {
+    height: 100%;
+    position: relative;
+    width: 100%;
+    z-index: 1;
+}
+
+.crown {
+    width: 6rem;
+    height: auto;
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+/* medal for sidebar */
+.medal img {
+    height: 5rem;
+    width: auto;
+    top: -3.8rem;
+}
+
+@media only screen and (max-width: 700px) {
+    .sidebar-leaderboard {
+        width: 100%;
+    }
+
+    .leaderboard {
+        width: 100%;
+        /* Menetapkan lebar penuh untuk leaderboard */
+    }
+
+    .box {
+        margin-bottom: 20px;
+        /* Menambahkan ruang antara kotak */
+    }
+
+    .leaderboard-all {
+        display: block
+    }
+}
+
+.tooltip {
+    visibility: hidden;
+    width: 100%;
+    background-color: #b1b1b1eb;
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+    border-radius: 6px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    /* bottom: -50%;
+    left: 50%; */
+    /* margin-left: -60px; */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.top3-frame:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}

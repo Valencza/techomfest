@@ -1,0 +1,58 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('locale/{locale}', function ($locale) {
+    \Session::put('locale', $locale);
+    app()->setLocale($locale);
+    if (request()->expectsJson()) {
+        $filePath = resource_path("lang/$locale.json");
+
+        if (file_exists($filePath)) {
+            $translations = json_decode(file_get_contents($filePath), true);
+            return response()->json($translations);
+        } else {
+            \Log::error('Translation file not found', ['locale' => $locale]);
+            return response()->json(['error' => 'Translation file not found'], 404);
+        }
+    }
+
+    return redirect()->back();
+});
+
+
+Route::get('/register', [AuthController::class, 'register']);
+Route::post('/register', [AuthController::class, 'registerStore']);
+Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/login', [AuthController::class, 'loginProccess']);
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/logout', [AuthController::class, 'logout']);
+    Route::get('/resetPassword', [AuthController::class, 'resetPassword']);
+    Route::post('/resetPassword', [AuthController::class, 'resetPasswordProccess']);
+    Route::get('/profile', [AuthController::class, 'profileIndex']);
+    Route::post('/profile/update', [AuthController::class, 'profileUpdate']);
+
+    // Route::get('/dashboard', [AuthController::class, 'dashboard']);
+    Route::get('/themesChange', [AuthController::class, 'themesChange']);
+});
+
+require __DIR__ . '/admin.php';
+require __DIR__ . '/peserta.php';
+require __DIR__ . '/asesor.php';

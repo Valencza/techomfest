@@ -1,0 +1,229 @@
+.arrow-up {
+    margin-top: -1.5em;
+}
+
+.box-arrow-left {
+    height: 8px;
+    width: 100%;
+    background-color: grey;
+    margin-left: -3.5em;
+    position: relative;
+    z-index: -1;
+}
+
+.box-arrow-up {
+    width: 8px;
+    height: 80px;
+    background-color: grey;
+    margin-top: -3.5em;
+    z-index: -1;
+}
+
+.arrow-left {
+    /* position: absolute; */
+    /* transform: translateX(-20%); */
+    width: 100%;
+}
+
+.highlight-correct-ground {
+    border: 2px solid green;
+    background-color: #d4edda;
+}
+
+.highlight-correct-warrant {
+    border: 2px solid red;
+    background-color: #f8d7da;
+}
+
+.draggable {
+    cursor: move;
+    padding: 10px;
+    margin: 2px 0;
+    background-color: #e7db8f;
+    /* border: 1px solid #ccc; */
+    border-radius: 12px;
+    max-width: 100%;
+    min-width: 100%;
+    word-wrap: break-word;
+    white-space: normal;
+    cursor: move;
+    color: rgba(0, 0, 0, 0.743);
+}
+
+.viat-option-card {
+    width: 100%;
+    max-width: 400px;
+}
+
+.droppable {
+    width: 100%;
+    padding: 10px;
+    border: 4px dashed #FCD56B;
+    border-radius: 12px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fdfdf9;
+    word-wrap: break-word;
+    white-space: normal;
+    box-sizing: border-box;
+    color: #063233;
+}
+
+.drop-zone {
+    width: 100%;
+    padding: 10px;
+    border: 4px dashed #FCD56B;
+    border-radius: 12px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fdfdf9;
+    word-wrap: break-word;
+    white-space: normal;
+    box-sizing: border-box;
+    color: #063233;
+    text-align: center;
+}
+
+.drop-zone p {
+    margin: 0;
+}
+
+.option-card-clickable {
+    background-color: #e7db8f;
+    border-radius: 12px;
+    color: rgba(0, 0, 0, 0.743);
+    border: 1px solid #e7db8f;
+}
+
+.option-card-clickable:hover {
+    background-color: #d0c580;
+    border-color: #d0c580;
+}
+
+.option-card-clickable .badge {
+    background-color: #cbbf73;
+}
+
+.hasAnswered{
+    border: 4px solid #FCD56B;
+}
+
+.droppable:hover {
+    border-color: #e7db8f;
+    background-color: #f9f7ec;
+}
+
+.wrongAnswer{
+    background-color: #f8d7dad6;
+    border: 4px solid #FDCDC1;
+}
+
+.rightAnswer{
+    border: 4px solid #C7D9A7;
+    background-color: #c7d9a7be;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.choice {
+    width: auto;
+    min-width: 150px;
+    max-width: 100%;
+}
+
+.choice-button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    font-size: 16px;
+    text-align: left;
+    background-color: #e7db8f57;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.choice-button:hover {
+    background-color: #e7db8f;
+}
+
+.choices-container {
+    display: flex;
+    flex-direction: column;
+}
+
+#tombolConfirm{
+    background-color: #e7db8f;
+    border-radius: 20px;
+    color: rgba(0, 0, 0, 0.743);
+}
+
+#tombolConfirm:hover{
+    background-color: #d0c580;
+}
+
+#tombolSelesai{
+    background-color: #FDCDC1;
+    border-radius: 20px;
+    color: rgba(255, 0, 0, 0.716);
+}
+
+#tombolSelesai:hover{
+    background-color: #e0b5aa;
+}
+
+.custom-title-alert{
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.sendMessage{
+    background:none;
+    color: black;
+    border-radius: 50%;
+}
+.sendMessage:hover{
+    background: black;
+    color: white;
+}
+
+#chatbox {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+#chatbox.show {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    display: flex; /* jaga-jaga kalau diatur dari JS */
+}
+
+#chat-placeholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: gray;
+    font-style: italic;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+#chatbox.show #chat-placeholder {
+    opacity: 1;
+}
