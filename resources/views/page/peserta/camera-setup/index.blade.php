@@ -161,7 +161,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center 30%; 
+            object-position: center 30%;
             background: #000;
             border-radius: 0;
             display: block;
@@ -363,58 +363,26 @@
 @endpush
 
 @push('scripts')
-    {{-- Hanya face-api (sudah membawa tfjs + backend wasm). tf.min.js dihapus agar tidak ada 2 instance tf --}}
     <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
     <script src="{{ asset('assets/js/get_translation.js') }}"></script>
 
     <script type="module">
         import FaceExpressionManager from "/assets/js/face/FaceExpressionManager.js";
+        import {
+            ensureFaceBackend,
+            normalizeFaceConfig,
+            applySavedCameraZoom
+        } from "{{ asset('assets/js/face/face-config.js') }}";
 
-        let locale = "{{ session()->get('locale', config('app.locale')) }}";
+        const locale = "{{ session()->get('locale', config('app.locale')) }}";
         initialize(locale);
-        let backendPromise = null;
 
-        function ensureBackend() {
-            if (backendPromise) return backendPromise;
-
-            backendPromise = (async () => {
-                const tf = faceapi.tf;
-                window.tf = tf;
-                const v = tf.version || {};
-                const wasmVer = v['tfjs-backend-wasm'] || v.tfjs || '4.22.0';
-                const wasmPath =
-                    `https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@${wasmVer}/dist/`;
-                    const setPaths = tf.setWasmPaths || tf.wasm?.setWasmPaths;
-
-                if (setPaths) {
-                    setPaths(wasmPath);
-                    console.log('WASM path diset ke:', wasmPath);
-                } else {
-                    console.warn('setWasmPaths tidak ditemukan di bundle ini');
-                }
-
-                for (const b of ['webgl', 'wasm', 'cpu']) {
-                    try {
-                        if (await tf.setBackend(b)) {
-                            await tf.ready();
-                            console.log('Backend aktif:', tf.getBackend());
-                            return b;
-                        }
-                    } catch (e) {
-                        console.warn(`Backend ${b} gagal, coba berikutnya`, e);
-                    }
-                }
-                throw new Error('Tidak ada backend TensorFlow.js yang bisa dipakai');
-            })();
-
-            backendPromise.catch(() => {
-                backendPromise = null;
-            });
-            return backendPromise;
-        }
-
-        document.getElementById("btnNext").addEventListener("click", () => {
-            window.location.href = url;
+        const nextUrl = "{{ url('peserta/ujian') }}";
+        const calibrationConfig = normalizeFaceConfig(@json($cameraConfig ?? []), {
+            intervalMs: 900,
+            minConfidence: 0.0,
+            scoreThreshold: 0.5,
+            inputSize: 320,
         });
 
         const emotions = ["neutral", "happy", "sad", "angry", "surprise", "disgust", "fear"];
@@ -433,8 +401,8 @@
         let stepCompleted = false;
         let isSaving = false;
         let isFinished = false;
+        let faceManager = null;
 
-        const url = "{{ url('peserta/ujian') }}";
         const video = document.getElementById("faceVideo");
         const targetEmotion = document.getElementById("targetEmotion");
         const detectedEmotion = document.getElementById("detectedEmotion");
@@ -443,26 +411,20 @@
         const progressBar = document.getElementById("progressBar");
         const cameraStatus = document.getElementById("cameraStatus");
         const zoomControl = document.getElementById("zoomControl");
+        const btnNext = document.getElementById("btnNext");
 
-        let faceManager;
+        btnNext?.addEventListener("click", () => {
+            window.location.href = nextUrl;
+        });
 
-        function applyZoom(zoom) {
-            video.style.transform = `scaleX(-1) scale(${zoom})`;
-        }
+        applySavedCameraZoom(video, zoomControl);
 
-        let savedZoom = "1";
-        try {
-            savedZoom = localStorage.getItem("cameraZoom") || "1";
-        } catch (e) {}
-        zoomControl.value = savedZoom;
-        applyZoom(savedZoom);
-
-        zoomControl.addEventListener("input", () => {
+        zoomControl?.addEventListener("input", () => {
             const zoom = zoomControl.value;
-            applyZoom(zoom);
             try {
                 localStorage.setItem("cameraZoom", zoom);
             } catch (e) {}
+            applySavedCameraZoom(video, zoomControl);
         });
 
         function updateUI() {
@@ -480,29 +442,69 @@
             stepCompleted = false;
         }
 
-        async function startCamera() {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({
-                    video: {
-                        facingMode: "user"
-                    },
-                    audio: false
-                });
-                video.srcObject = stream;
-                await new Promise(resolve => {
-                    video.onloadedmetadata = () => resolve();
-                });
-                await video.play();
-            } catch (err) {
-                alert("Kamera tidak bisa diakses: " + err.message);
-                console.error(err);
+        async function saveCameraExpression(expression) {
+            const canvas = document.createElement("canvas");
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(video, 0, 0);
+
+            return new Promise((resolve) => {
+                canvas.toBlob(async (blob) => {
+                    const formData = new FormData();
+                    formData.append("image", blob, `${expression}.jpg`);
+                    formData.append("expression", expression);
+
+                    try {
+                        await fetch("{{ route('peserta.camera.save') }}", {
+                            method: "POST",
+                            headers: {
+                                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')?.content ?? ""
+                            },
+                            body: formData
+                        });
+                    } catch (e) {
+                        console.error(e);
+                    }
+
+                    resolve();
+                }, "image/jpeg", 0.9);
+            });
+        }
+
+        function finishCalibration() {
+            isFinished = true;
+            if (faceManager) {
+                faceManager.stop();
             }
+            progressBar.style.width = "100%";
+            stepText.innerText = `Step ${emotions.length} / ${emotions.length}`;
+            targetEmotion.innerText = window.translations?.['finished'] ?? 'Finished';
+            document.getElementById("nextSection").style.display = "block";
+            cameraStatus.innerText = "Calibration Completed";
+            cameraStatus.className = "badge bg-success";
+
+            Swal.fire({
+                title: `${window.translations?.['success'] ?? 'Success'}!`,
+                text: `${window.translations?.['calibration finished'] ?? 'Calibration completed'}`,
+                icon: 'success',
+                showCancelButton: true,
+                confirmButtonText: `${window.translations?.['start reading'] ?? 'Start Reading'}`,
+                cancelButtonText: `${window.translations?.['cancel'] ?? 'Cancel'}`,
+                customClass: {
+                    popup: 'large-notification',
+                    title: 'custom-title-alert'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = nextUrl;
+                }
+            });
         }
 
         async function initFace() {
-            // Backend harus siap SEBELUM FaceExpressionManager dibuat / model dimuat
             try {
-                await ensureBackend();
+                await ensureFaceBackend();
             } catch (err) {
                 console.error(err);
                 cameraStatus.innerText = "Perangkat ini tidak mendukung deteksi wajah";
@@ -512,15 +514,15 @@
 
             faceManager = new FaceExpressionManager({
                 videoElement: video,
-                modelPath: "/models",
-                expressionModelPath: "/models/vgg/model.json",
-                intervalMs: 900,
+                modelPath: calibrationConfig.modelPath,
+                expressionModelPath: calibrationConfig.expressionModelPath,
+                intervalMs: calibrationConfig.intervalMs,
+                maxRetry: calibrationConfig.maxRetry,
                 detectorOptions: {
-                    inputSize: 320,
-                    scoreThreshold: 0.5,
-                    minConfidenceToAccept: 0.0,
+                    inputSize: calibrationConfig.inputSize,
+                    scoreThreshold: calibrationConfig.scoreThreshold,
+                    minConfidenceToAccept: calibrationConfig.minConfidence,
                 },
-
                 onResult: async (res) => {
                     if (isFinished) return;
                     if (!res) {
@@ -530,6 +532,7 @@
                         cameraStatus.className = "badge bg-danger";
                         return;
                     }
+
                     const dominant = res.dominant;
                     const confidence = res.confidence;
 
@@ -573,80 +576,27 @@
                         }, 1200);
                     }
                 },
-
                 onError: (err) => {
                     console.error(err);
                     cameraStatus.innerText = "Camera Error";
                     cameraStatus.className = "badge bg-danger";
                 }
             });
+
             await faceManager.init();
             faceManager.start();
-        }
-
-        async function saveCameraExpression(expression) {
-            const canvas = document.createElement("canvas");
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(video, 0, 0);
-            return new Promise((resolve) => {
-                canvas.toBlob(async (blob) => {
-                    const formData = new FormData();
-                    formData.append("image", blob, expression + ".jpg");
-                    formData.append("expression", expression);
-
-                    try {
-                        await fetch("{{ route('peserta.camera.save') }}", {
-                            method: "POST",
-                            headers: {
-                                "X-CSRF-TOKEN": document.querySelector(
-                                    'meta[name="csrf-token"]'
-                                ).content
-                            },
-                            body: formData
-                        });
-                    } catch (e) {
-                        console.error(e);
-                    }
-
-                    resolve();
-                }, "image/jpeg", 0.9);
-            });
-        }
-
-        function finishCalibration() {
-            isFinished = true;
-            if (faceManager) {
-                faceManager.stop();
-            }
-            progressBar.style.width = "100%";
-            stepText.innerText = `Step ${emotions.length} / ${emotions.length}`;
-            targetEmotion.innerText = window.translations['finished'] ?? 'Finished';
-            document.getElementById("nextSection").style.display = "block";
-            cameraStatus.innerText = "Calibration Completed";
-            cameraStatus.className = "badge bg-success";
-            Swal.fire({
-                title: `${window.translations['success'] ?? 'Success'}!`,
-                text: `${window.translations['calibration finished'] ?? 'Calibration completed'}`,
-                icon: 'success',
-                showCancelButton: true,
-                confirmButtonText: `${window.translations['start reading'] ?? 'Start Reading'}`,
-                cancelButtonText: `${window.translations['cancel'] ?? 'Cancel'}`,
-                customClass: {
-                    popup: 'large-notification',
-                    title: 'custom-title-alert'
-                }
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    window.location.href = url;
-                }
-            });
         }
 
         document.addEventListener("DOMContentLoaded", async () => {
             updateUI();
             await initFace();
+        });
+
+        window.addEventListener("beforeunload", () => {
+            if (faceManager) {
+                faceManager.stop();
+                faceManager = null;
+            }
         });
     </script>
 @endpush

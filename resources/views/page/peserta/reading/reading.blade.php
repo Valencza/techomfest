@@ -473,7 +473,7 @@
                                 formData.append('image', blob, 'face.jpg');
                             }
 
-                            const response = await fetch(`${baseUrl}peserta/reading/saveLogExpression`, {
+                            await fetch(`${baseUrl}peserta/reading/saveLogExpression`, {
                                 method: 'POST',
                                 headers: {
                                     'X-CSRF-TOKEN': '{{ csrf_token() }}',
@@ -486,284 +486,141 @@
                 };
             </script>
             <script type="module">
-                function waitForFaceApi() {
-                    return new Promise((resolve) => {
-                        const check = () => window.faceapi ? resolve() : setTimeout(check, 50);
-                        check();
-                    });
-                }
-
-                let backendPromise = null;
-
-                function ensureBackend() {
-                    if (backendPromise) return backendPromise;
-
-                    backendPromise = (async () => {
-                        const tf = faceapi.tf;
-                        window.tf = tf;
-                        const v = tf.version || {};
-                        console.log('tf.version:', v);
-
-                        const wasmVer = v['tfjs-backend-wasm'] || v.tfjs || '4.22.0';
-                        const wasmPath =
-                            `https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@${wasmVer}/dist/`;
-
-                        const setPaths =
-                            tf.setWasmPaths ||
-                            tf.wasm?.setWasmPaths ||
-                            window.tf?.wasm?.setWasmPaths;
-
-                        if (setPaths) {
-                            setPaths(wasmPath);
-                            console.log('WASM path diset ke:', wasmPath);
-                        } else {
-                            console.warn('setWasmPaths tidak ditemukan di bundle ini');
-                        }
-
-                        for (const b of ['webgl', 'wasm', 'cpu']) {
-                            try {
-                                if (await tf.setBackend(b)) {
-                                    await tf.ready();
-                                    console.log('Backend aktif:', tf.getBackend());
-                                    return b;
-                                }
-                            } catch (e) {
-                                console.warn(`Backend ${b} gagal, coba berikutnya`, e);
-                            }
-                        }
-                        throw new Error('Tidak ada backend TensorFlow.js yang bisa dipakai');
-                    })();
-
-                    backendPromise.catch(() => {
-                        backendPromise = null;
-                    });
-                    return backendPromise;
-                }
+                import { ExamFaceController } from "{{ asset('assets/js/face/face-config.js') }}";
 
                 let totalSeconds = 0;
                 const maxSeconds = {{ $bacaan->duration ?? 7 }} * 60;
                 let timerInterval = null;
-
-                let isCameraRunning = false;
-                let isCameraStarting = false;
                 let cameraWatcherInterval = null;
-                let hasInitFailed = false;
-                let retryCount = 0;
-                const maxRetry = cameraConfig.max_retry ?? 3;
 
                 const loader = document.getElementById("globalLoader");
+                const statusEl = document.getElementById("statusText");
+                const faceIndicator = document.getElementById("faceIndicator");
+                const wrap = document.getElementById("faceIndicatorWrap");
 
-                function hideLoader() {
-                    loader.classList.add("d-none");
+                function setIndicatorStatus(text, state = "disabled") {
+                    if (statusEl) statusEl.textContent = text;
+                    if (!faceIndicator) return;
+
+                    if (state === "success") {
+                        faceIndicator.style.background = "#22c55e";
+                        faceIndicator.classList.remove("pulse");
+                    } else if (state === "danger") {
+                        faceIndicator.style.background = "#ef4444";
+                        faceIndicator.classList.add("pulse");
+                    } else {
+                        faceIndicator.style.background = "#d1d5db";
+                        faceIndicator.classList.remove("pulse");
+                    }
                 }
 
-                function showLoader() {
-                    loader.classList.remove("d-none");
-                }
+                const faceController = new ExamFaceController({
+                    cameraConfig: cameraConfig,
+                    defaultEnabled: false,
+                    extraVideoTransform: "",
+                    onFaceStatusChange: (msg, type) => {
+                        const isEnabled = localStorage.getItem('useCamera') === '1';
+                        if (wrap) {
+                            wrap.style.display = (!isEnabled || type === "warning") ? "none" : "flex";
+                        }
+                        const indicatorState =
+                            type === "success" ? "success" :
+                            type === "danger" ? "danger" : "disabled";
+                        setIndicatorStatus(msg, indicatorState);
+                    },
+                    onValidExpression: (res, cfg) => {
+                        ExpressionLogger.save({
+                            baseUrl: base_url,
+                            ujianId: ujianId,
+                            ujianPesertaId: ujianPesertaId,
+                            idBacaan: idBacaan,
+                            idMaterial: idMaterial,
+                            session: session,
+                            attempt: attempt,
+                            expression: res.dominant,
+                            confidence: res.confidence,
+                            canvas: res.faceCanvas,
+                            timer: document.getElementById('timer')?.textContent || '00:00',
+                            argumen: 0,
+                            saveIntervalMs: cfg.saveIntervalMs,
+                            saveOnChangeOnly: cfg.saveOnChangeOnly,
+                        });
+                    }
+                });
 
                 function isCameraEnabled() {
                     return localStorage.getItem('useCamera') === '1';
                 }
 
-                function setCameraDisabledState() {
-                    const s = document.getElementById("statusText");
-                    const fi = document.getElementById("faceIndicator");
-                    const wrap = document.getElementById("faceIndicatorWrap");
-                    if (s) s.textContent = "Camera disabled";
-                    if (fi) {
-                        fi.style.background = "#d1d5db";
-                        fi.classList.remove("pulse");
-                    }
-                    if (wrap) wrap.style.display = "none";
-                }
-
-                function stopFaceManager() {
-                    if (window.faceManagerInstance) window.faceManagerInstance.stop();
-                    window.faceManagerInstance = null;
-                    window.isFaceReady = false;
-                    isCameraRunning = false;
+                function cleanupSessionIntervals() {
+                    clearInterval(timerInterval);
+                    clearInterval(cameraWatcherInterval);
                 }
 
                 function formatTime(seconds) {
-                    return `${String(Math.floor(seconds / 60)).padStart(2,'0')}:${String(seconds % 60).padStart(2,'0')}`;
+                    return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
                 }
 
                 function startTimer() {
+                    if (timerInterval) return;
                     const timerEl = document.getElementById('timer');
                     timerInterval = setInterval(() => {
                         totalSeconds++;
-                        timerEl.textContent = formatTime(totalSeconds);
+                        if (timerEl) timerEl.textContent = formatTime(totalSeconds);
+
                         if (totalSeconds >= maxSeconds) {
-                            clearInterval(timerInterval);
-                            stopFaceManager();
-                            const statusEl = document.getElementById('statusText');
-                            if (statusEl) statusEl.textContent = 'Finished';
+                            cleanupSessionIntervals();
+                            faceController.stop();
+                            setIndicatorStatus('Finished', 'disabled');
+
                             Swal.fire({
-                                    title: "Time's Up!",
-                                    text: 'Your reading session has ended.',
-                                    icon: 'warning',
-                                    confirmButtonText: 'OK',
-                                    allowOutsideClick: false,
-                                    allowEscapeKey: false
-                                })
-                                .then(() => {
-                                    window.location.href = base_url + "peserta/ujian";
-                                });
+                                title: "Time's Up!",
+                                text: 'Your reading session has ended.',
+                                icon: 'warning',
+                                confirmButtonText: 'OK',
+                                allowOutsideClick: false,
+                                allowEscapeKey: false
+                            }).then(() => {
+                                window.location.href = base_url + "peserta/ujian";
+                            });
                         }
                     }, 1000);
                 }
 
-                async function initCameraFeatures() {
-                    await waitForFaceApi();
-                    const video = document.getElementById("faceVideo");
-
-                    const statusEl = document.getElementById("statusText");
-                    const faceIndicator = document.getElementById("faceIndicator");
-                    const wrap = document.getElementById("faceIndicatorWrap");
-                    if (wrap) wrap.style.display = "flex";
-
-                    const {
-                        default: FaceExpressionManager
-                    } = await import("/assets/js/face/FaceExpressionManager.js");
-
-                    const toNumber = (val, def) => {
-                        if (typeof val === "string") {
-                            val = val.replace(",", ".");
-                        }
-                        const num = Number(val);
-                        return isNaN(num) ? def : num;
-                    };
-
-                    window.isFaceReady = false;
-                    window.faceManagerInstance = new FaceExpressionManager({
-                        videoElement: video,
-                        modelPath: "/models",
-                        expressionModelPath: "/models/vgg/model.json",
-                        intervalMs: cameraConfig.interval_ms,
-                        saveIntervalMs: cameraConfig.save_interval_ms,
-                        saveOnChangeOnly: cameraConfig.save_on_change_only,
-                        maxRetry: cameraConfig.max_retry,
-                        detectorOptions: {
-                            inputSize: toNumber(cameraConfig.inputSize, 320),
-                            scoreThreshold: toNumber(cameraConfig.scoreThreshold, 0.5),
-                            minConfidenceToAccept: toNumber(cameraConfig.minConfidence, 0.3),
-                        },
-                        onResult: (res) => {
-                            if (!window.isFaceReady) return;
-                            if (!faceIndicator || !statusEl) return;
-
-                            if (!res) {
-                                statusEl.textContent = "No face detected";
-                                faceIndicator.style.background = "#ef4444";
-                                faceIndicator.classList.add("pulse");
-                                return;
-                            }
-
-                            statusEl.textContent = "Face detected";
-                            faceIndicator.style.background = "#22c55e";
-                            faceIndicator.classList.remove("pulse");
-
-                            ExpressionLogger.save({
-                                baseUrl: base_url,
-                                ujianId: ujianId,
-                                ujianPesertaId: ujianPesertaId,
-                                idBacaan: idBacaan,
-                                idMaterial: idMaterial,
-                                session: session,
-                                attempt: attempt,
-                                expression: res.dominant,
-                                confidence: res.confidence,
-                                canvas: res.faceCanvas,
-                                timer: document.getElementById('timer').textContent || '00:00',
-                                argumen: 0,
-                                saveIntervalMs: cameraConfig.save_interval_ms,
-                                saveOnChangeOnly: cameraConfig.save_on_change_only,
-                            });
-                        },
-                        onError: (err) => {
-                            console.error("[ERROR]", err);
-                            if (statusEl) statusEl.textContent = "Camera error";
-                            if (faceIndicator) {
-                                faceIndicator.style.background = "#ef4444";
-                                faceIndicator.classList.add("pulse");
-                            }
-                        }
-                    });
-                    try {
-                        showLoader();
-                        await ensureBackend(); 
-                        await window.faceManagerInstance.init();
-                        window.isFaceReady = true;
-                        window.faceManagerInstance.start();
-                        hideLoader();
-                        return true;
-                    } catch (err) {
-                        console.error("[ERROR] Init failed:", err);
-                        hasInitFailed = true;
-                        if (statusEl) statusEl.textContent = "Failed to initialize camera";
-                        hideLoader();
-                        Swal.fire({
-                            icon: 'warning',
-                            title: 'Camera Access Needed',
-                            html: `Please allow camera access to continue.<br>`,
-                            cancelButtonText: 'Close',
-                            confirmButtonText: 'Refresh',
-                            showCancelButton: true,
-                            allowOutsideClick: false,
-                            reverseButtons: true
-                        }).then((result) => {
-                            if (result.isConfirmed) location.reload();
-                        });
-                        return false;
-                    }
-                }
-
                 async function syncCameraState() {
-                    if (hasInitFailed) return;
                     if (isCameraEnabled()) {
-                        if (isCameraRunning || isCameraStarting) return;
-                        if (retryCount >= maxRetry) {
-                            console.warn("Max retry reached.");
-                            hasInitFailed = true;
-                            setCameraDisabledState();
-                            return;
-                        }
-                        isCameraStarting = true;
-                        retryCount++;
-                        const initialized = await initCameraFeatures();
-                        isCameraStarting = false;
-
-                        if (initialized) {
-                            isCameraRunning = true;
-                            retryCount = 0;
-                            if (!isCameraEnabled()) {
-                                stopFaceManager();
-                                setCameraDisabledState();
-                            }
+                        if (wrap) wrap.style.display = "flex";
+                        await faceController.start();
+                        if (!isCameraEnabled()) {
+                            faceController.stop();
+                            if (wrap) wrap.style.display = "none";
                         }
                         return;
                     }
 
-                    if (isCameraRunning) stopFaceManager();
-                    setCameraDisabledState();
+                    faceController.stop();
+                    if (wrap) wrap.style.display = "none";
                 }
 
                 document.addEventListener('DOMContentLoaded', async function() {
                     const tombolSelesai = document.getElementById("tombolSelesai");
+
                     if (!isCameraEnabled()) {
                         startTimer();
                     } else {
                         await syncCameraState();
                         const waitLoader = setInterval(() => {
-                            if (loader.classList.contains("d-none")) {
+                            if (!loader || loader.classList.contains("d-none")) {
                                 clearInterval(waitLoader);
                                 startTimer();
                             }
                         }, 100);
                     }
+
                     cameraWatcherInterval = setInterval(syncCameraState, 5000);
                     window.addEventListener("storage", syncCameraState);
-                    tombolSelesai.addEventListener("click", () => {
+
+                    tombolSelesai?.addEventListener("click", () => {
                         Swal.fire({
                             title: 'Finish?',
                             text: 'Are you sure you want to end the reading session?',
@@ -775,12 +632,9 @@
                             reverseButtons: true
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                clearInterval(timerInterval);
-                                clearInterval(cameraWatcherInterval);
-                                stopFaceManager();
-
-                                const statusEl = document.getElementById("statusText");
-                                if (statusEl) statusEl.textContent = "Finished";
+                                cleanupSessionIntervals();
+                                faceController.stop();
+                                setIndicatorStatus("Finished", "disabled");
 
                                 Swal.fire({
                                     title: 'Success!',
@@ -796,10 +650,10 @@
                             }
                         });
                     });
+
                     window.addEventListener("beforeunload", () => {
-                        clearInterval(timerInterval);
-                        clearInterval(cameraWatcherInterval);
-                        stopFaceManager();
+                        cleanupSessionIntervals();
+                        faceController.stop();
                     });
                 });
             </script>
