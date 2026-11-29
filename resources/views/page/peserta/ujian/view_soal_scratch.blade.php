@@ -199,11 +199,6 @@
             buka(soalAktif);
         });
 
-        document.addEventListener('translationsLoaded', function() {
-            $("#tombolSelesai").hide();
-            buka(soalAktif);
-        });
-
         function toggleChat() {
             const chatbox = document.getElementById('chatbox');
             chatbox.style.display = chatbox.style.display === 'none' ? 'block' : 'none';
@@ -340,13 +335,8 @@
     </script>
 
     {{-- Face API & Expression Logger Scripts --}}
-    {{-- <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@2.4.0/dist/tf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script> --}}
-
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
-    <script src="{{ asset('assets/js/face/expression-logger.js') }}"></script>
-    <script type="module">
+    <script src="{{ asset('assets/js/face/expression-logger.js') }}"></script>    <script type="module">
         let manager = null;
 
         const loader = document.getElementById("globalLoader");
@@ -377,11 +367,61 @@
             isStarting: false,
         };
 
-        function waitForFaceApi() {
+       function waitForFaceApi() {
             return new Promise((resolve) => {
                 const check = () => window.faceapi ? resolve() : setTimeout(check, 50);
                 check();
             });
+        }
+
+        let backendPromise = null;
+
+        function ensureBackend() {
+            if (backendPromise) return backendPromise;
+
+            backendPromise = (async () => {
+                const tf = faceapi.tf;
+                window.tf = tf;
+
+                const v = tf.version || {};
+                console.log('tf.version:', v);
+
+                const wasmVer = v['tfjs-backend-wasm'] || v.tfjs || '4.22.0';
+                const wasmPath =
+                    `https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@${wasmVer}/dist/`;
+
+                const setPaths =
+                    tf.setWasmPaths ||
+                    tf.wasm?.setWasmPaths ||
+                    window.tf?.wasm?.setWasmPaths;
+
+                if (setPaths) {
+                    setPaths(wasmPath);
+                    console.log('WASM path diset ke:', wasmPath);
+                } else {
+                    console.warn('setWasmPaths tidak ditemukan di bundle ini');
+                }
+
+                for (const b of ['webgl', 'wasm', 'cpu']) {
+                    try {
+                        if (await tf.setBackend(b)) {
+                            await tf.ready();
+                            console.log('Backend aktif:', tf.getBackend());
+                            return b;
+                        }
+                    } catch (e) {
+                        console.warn(`Backend ${b} gagal, coba berikutnya`, e);
+                    }
+                }
+
+                throw new Error('Tidak ada backend TensorFlow.js yang bisa dipakai');
+            })();
+
+            backendPromise.catch(() => {
+                backendPromise = null;
+            });
+
+            return backendPromise;
         }
 
         function showAlert(message, type = "success") {
@@ -531,6 +571,7 @@
                     onError: handleError
                 });
 
+                await ensureBackend();
                 await manager.init();
 
                 STATE.isReady = true;

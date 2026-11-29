@@ -144,21 +144,29 @@
         /* Video */
         .cs-video-wrap {
             position: relative;
-            display: inline-block;
+            display: block;
             max-width: 380px;
             width: 100%;
+            aspect-ratio: 4 / 3;
             overflow: hidden;
+            background: #000;
             border-radius: 14px;
             border: 2px solid #ebe8f8;
             box-shadow: 0 4px 16px rgba(83, 74, 183, .10);
         }
 
         #faceVideo {
+            position: absolute;
+            inset: 0;
             width: 100%;
-            border-radius: 12px;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%; 
             background: #000;
+            border-radius: 0;
             display: block;
-            transform: scaleX(-1) scale(1) translateY(-10%);
+            transform: scaleX(-1) scale(1);
+            transform-origin: center center;
         }
 
         /* Status badge */
@@ -355,10 +363,7 @@
 @endpush
 
 @push('scripts')
-    {{-- <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@2.4.0/dist/tf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script> --}}
-
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+    {{-- Hanya face-api (sudah membawa tfjs + backend wasm). tf.min.js dihapus agar tidak ada 2 instance tf --}}
     <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
     <script src="{{ asset('assets/js/get_translation.js') }}"></script>
 
@@ -367,6 +372,46 @@
 
         let locale = "{{ session()->get('locale', config('app.locale')) }}";
         initialize(locale);
+        let backendPromise = null;
+
+        function ensureBackend() {
+            if (backendPromise) return backendPromise;
+
+            backendPromise = (async () => {
+                const tf = faceapi.tf;
+                window.tf = tf;
+                const v = tf.version || {};
+                const wasmVer = v['tfjs-backend-wasm'] || v.tfjs || '4.22.0';
+                const wasmPath =
+                    `https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@${wasmVer}/dist/`;
+                    const setPaths = tf.setWasmPaths || tf.wasm?.setWasmPaths;
+
+                if (setPaths) {
+                    setPaths(wasmPath);
+                    console.log('WASM path diset ke:', wasmPath);
+                } else {
+                    console.warn('setWasmPaths tidak ditemukan di bundle ini');
+                }
+
+                for (const b of ['webgl', 'wasm', 'cpu']) {
+                    try {
+                        if (await tf.setBackend(b)) {
+                            await tf.ready();
+                            console.log('Backend aktif:', tf.getBackend());
+                            return b;
+                        }
+                    } catch (e) {
+                        console.warn(`Backend ${b} gagal, coba berikutnya`, e);
+                    }
+                }
+                throw new Error('Tidak ada backend TensorFlow.js yang bisa dipakai');
+            })();
+
+            backendPromise.catch(() => {
+                backendPromise = null;
+            });
+            return backendPromise;
+        }
 
         document.getElementById("btnNext").addEventListener("click", () => {
             window.location.href = url;
@@ -387,7 +432,6 @@
         let currentStep = 0;
         let stepCompleted = false;
         let isSaving = false;
-        let detectInterval = null;
         let isFinished = false;
 
         const url = "{{ url('peserta/ujian') }}";
@@ -402,10 +446,23 @@
 
         let faceManager;
 
+        function applyZoom(zoom) {
+            video.style.transform = `scaleX(-1) scale(${zoom})`;
+        }
+
+        let savedZoom = "1";
+        try {
+            savedZoom = localStorage.getItem("cameraZoom") || "1";
+        } catch (e) {}
+        zoomControl.value = savedZoom;
+        applyZoom(savedZoom);
+
         zoomControl.addEventListener("input", () => {
             const zoom = zoomControl.value;
-            video.style.transform = `scaleX(-1) scale(${zoom})`;
-            localStorage.setItem("cameraZoom", zoom);
+            applyZoom(zoom);
+            try {
+                localStorage.setItem("cameraZoom", zoom);
+            } catch (e) {}
         });
 
         function updateUI() {
@@ -443,6 +500,16 @@
         }
 
         async function initFace() {
+            // Backend harus siap SEBELUM FaceExpressionManager dibuat / model dimuat
+            try {
+                await ensureBackend();
+            } catch (err) {
+                console.error(err);
+                cameraStatus.innerText = "Perangkat ini tidak mendukung deteksi wajah";
+                cameraStatus.className = "badge bg-danger";
+                return;
+            }
+
             faceManager = new FaceExpressionManager({
                 videoElement: video,
                 modelPath: "/models",

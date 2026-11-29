@@ -407,7 +407,6 @@
 
     @if (!$isNotFound)
         @push('scripts')
-            <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
             <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
             <script>
                 const base_url = "{{ url('/') }}/";
@@ -492,6 +491,53 @@
                         const check = () => window.faceapi ? resolve() : setTimeout(check, 50);
                         check();
                     });
+                }
+
+                let backendPromise = null;
+
+                function ensureBackend() {
+                    if (backendPromise) return backendPromise;
+
+                    backendPromise = (async () => {
+                        const tf = faceapi.tf;
+                        window.tf = tf;
+                        const v = tf.version || {};
+                        console.log('tf.version:', v);
+
+                        const wasmVer = v['tfjs-backend-wasm'] || v.tfjs || '4.22.0';
+                        const wasmPath =
+                            `https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@${wasmVer}/dist/`;
+
+                        const setPaths =
+                            tf.setWasmPaths ||
+                            tf.wasm?.setWasmPaths ||
+                            window.tf?.wasm?.setWasmPaths;
+
+                        if (setPaths) {
+                            setPaths(wasmPath);
+                            console.log('WASM path diset ke:', wasmPath);
+                        } else {
+                            console.warn('setWasmPaths tidak ditemukan di bundle ini');
+                        }
+
+                        for (const b of ['webgl', 'wasm', 'cpu']) {
+                            try {
+                                if (await tf.setBackend(b)) {
+                                    await tf.ready();
+                                    console.log('Backend aktif:', tf.getBackend());
+                                    return b;
+                                }
+                            } catch (e) {
+                                console.warn(`Backend ${b} gagal, coba berikutnya`, e);
+                            }
+                        }
+                        throw new Error('Tidak ada backend TensorFlow.js yang bisa dipakai');
+                    })();
+
+                    backendPromise.catch(() => {
+                        backendPromise = null;
+                    });
+                    return backendPromise;
                 }
 
                 let totalSeconds = 0;
@@ -645,6 +691,7 @@
                     });
                     try {
                         showLoader();
+                        await ensureBackend(); 
                         await window.faceManagerInstance.init();
                         window.isFaceReady = true;
                         window.faceManagerInstance.start();
