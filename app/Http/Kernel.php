@@ -71,5 +71,11 @@ class Kernel extends HttpKernel
         'admin' => \App\Http\Middleware\AdminMiddleware::class,
         'asesor' => \App\Http\Middleware\AsesorMiddleware::class,
         'peserta' => \App\Http\Middleware\PesertaMiddleware::class,
+
+
+        // Wellbeing Middleware
+        'employee' => \App\Http\Middleware\EmployeeMiddleware::class,
+        'hr' => \App\Http\Middleware\HRMiddleware::class,
+        'organization.admin' => \App\Http\Middleware\OrganizationAdminMiddleware::class,
     ];
 }
