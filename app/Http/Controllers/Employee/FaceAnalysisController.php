@@ -8,4 +8,9 @@ use Illuminate\Http\Request;
 class FaceAnalysisController extends Controller
 {
     //
+
+    public function index()
+    {
+        return view('wellbeing.employee.face-analysis.index');
+    }
 }

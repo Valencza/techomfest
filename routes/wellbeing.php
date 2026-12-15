@@ -31,18 +31,16 @@ use App\Http\Controllers\OrganizationAdmin\SettingController;
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('wellbeing')->name('wellbeing.')->group(function () {
-
+Route::prefix('wellbeing')->group(function () {
     Route::get('/login', [WellbeingAuthController::class, 'login'])
-        ->name('login');
+        ->name('wellbeing.login');
 
     Route::post('/login', [WellbeingAuthController::class, 'authenticate'])
-        ->name('authenticate');
+        ->name('wellbeing.authenticate');
 
     Route::post('/logout', [WellbeingAuthController::class, 'logout'])
-        ->name('logout');
+        ->name('wellbeing.logout');
 });
-
 
 /*
 |--------------------------------------------------------------------------
@@ -72,6 +70,11 @@ Route::prefix('employee')
         Route::post('/checkin/{checkin}/face-analysis', [FaceAnalysisController::class, 'store'])
             ->name('face-analysis.store');
 
+
+        Route::get('/face-analysis', [FaceAnalysisController::class, 'index'])
+            ->name('face-analysis');
+
+            
         Route::get('/recommendation', [RecommendationController::class, 'index'])
             ->name('recommendation');
 
