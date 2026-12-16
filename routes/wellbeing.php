@@ -74,7 +74,7 @@ Route::prefix('employee')
         Route::get('/face-analysis', [FaceAnalysisController::class, 'index'])
             ->name('face-analysis');
 
-            
+
         Route::get('/recommendation', [RecommendationController::class, 'index'])
             ->name('recommendation');
 
@@ -83,6 +83,9 @@ Route::prefix('employee')
 
         Route::get('/history', [HistoryController::class, 'index'])
             ->name('history');
+
+        Route::get('/history/{id}', [HistoryController::class, 'show'])
+            ->name('history.show');
     });
 
 
