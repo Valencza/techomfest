@@ -1,6 +1,13 @@
 @php
     $workspaceRole = $workspaceRole ?? 'Employee';
-    $accountLabel = $workspaceRole === 'HR' ? 'Human Resources' : 'Employee Account';
+
+    $accountLabel =
+        $accountLabel ??
+        match ($workspaceRole) {
+            'HR' => 'Human Resources',
+            'Organization Admin' => 'Organization Administrator',
+            default => 'Employee Account',
+        };
 @endphp
 
 <header

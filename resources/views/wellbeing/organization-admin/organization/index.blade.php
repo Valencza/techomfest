@@ -1,0 +1,309 @@
+@extends('wellbeing.layouts.organization-admin')
+
+@section('title', 'Organizations')
+@section('page-title', 'Organizations')
+
+@section('content')
+
+    {{-- PAGE HEADER --}}
+    <section class="mb-8">
+        <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78947B] mb-2">
+            Organization Management
+        </p>
+
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
+                    Organizations
+                </h1>
+
+                <p class="text-sm text-[#89948B] mt-2">
+                    Manage organization profiles and their information.
+                </p>
+            </div>
+
+            <button type="button" disabled
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#263B32] px-5 py-3 text-xs font-semibold text-white opacity-50 cursor-not-allowed">
+                <span class="text-base">＋</span>
+                Add Organization
+            </button>
+        </div>
+    </section>
+
+
+    {{-- INTRO BANNER --}}
+    <section class="relative overflow-hidden bg-[#E8EFE7] rounded-2xl p-6 sm:p-8 mb-8">
+
+        <div class="relative z-10 max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-white/70 rounded-full px-3 py-1.5 mb-5">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
+
+                <span class="text-[10px] font-semibold tracking-wide text-[#587A60] uppercase">
+                    Organization directory
+                </span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#263B32]">
+                Keep your organization information organized.
+            </h2>
+
+            <p class="text-sm text-[#718078] mt-3 leading-relaxed max-w-xl">
+                Maintain organization profiles, monitor their status,
+                and manage essential organizational information
+                from one centralized workspace.
+            </p>
+        </div>
+
+        <div class="absolute -right-12 -bottom-24 w-64 h-64 rounded-full border-[35px] border-white/20 hidden sm:block">
+        </div>
+
+    </section>
+
+
+    {{-- STATISTICS --}}
+    <section class="mb-8">
+
+        <div class="mb-5">
+            <h2 class="text-base font-semibold text-[#263B32]">
+                Organization overview
+            </h2>
+
+            <p class="text-xs text-[#929B93] mt-1">
+                Summary of registered organizations.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+
+            {{-- TOTAL ORGANIZATIONS --}}
+            <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-medium text-[#7D897F]">
+                        Total organizations
+                    </p>
+
+                    <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
+                        <span class="text-lg">▦</span>
+                    </div>
+                </div>
+
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+
+                <p class="text-[11px] text-[#A0A9A1] mt-1">
+                    All registered organizations
+                </p>
+            </div>
+
+
+            {{-- ACTIVE ORGANIZATIONS --}}
+            <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-medium text-[#7D897F]">
+                        Active organizations
+                    </p>
+
+                    <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
+                        <span class="text-lg">✓</span>
+                    </div>
+                </div>
+
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+
+                <p class="text-[11px] text-[#A0A9A1] mt-1">
+                    Currently active organizations
+                </p>
+            </div>
+
+
+            {{-- INACTIVE ORGANIZATIONS --}}
+            <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-medium text-[#7D897F]">
+                        Inactive organizations
+                    </p>
+
+                    <div class="w-9 h-9 rounded-xl bg-[#F3ECE8] flex items-center justify-center text-[#A47E68]">
+                        <span class="text-lg">◷</span>
+                    </div>
+                </div>
+
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+
+                <p class="text-[11px] text-[#A0A9A1] mt-1">
+                    Currently inactive organizations
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {{-- ORGANIZATION DIRECTORY --}}
+    <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6">
+
+        {{-- SECTION HEADER --}}
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+
+            <div>
+                <h2 class="text-sm font-semibold text-[#263B32]">
+                    Organization directory
+                </h2>
+
+                <p class="text-[11px] text-[#929B93] mt-1">
+                    View and manage registered organization profiles.
+                </p>
+            </div>
+
+            <span class="text-[10px] font-medium text-[#78947B] bg-[#EDF3EC] rounded-full px-3 py-1.5 w-fit">
+                All organizations
+            </span>
+
+        </div>
+
+
+        {{-- SEARCH AND FILTER --}}
+        <div class="flex flex-col md:flex-row gap-3 mb-6">
+
+            <div class="relative flex-1">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#A0A9A1]">
+                    ⌕
+                </span>
+
+                <input type="text" placeholder="Search organization name or code..." disabled
+                    class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] pl-10 pr-4 py-3 text-xs text-[#526257] placeholder:text-[#A0A9A1] opacity-70">
+            </div>
+
+            <select disabled
+                class="rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3 text-xs text-[#929B93] opacity-70">
+                <option>All statuses</option>
+                <option>Active</option>
+                <option>Inactive</option>
+            </select>
+
+        </div>
+
+
+        {{-- TABLE --}}
+        <div class="overflow-x-auto">
+
+            <table class="w-full min-w-[750px] text-left">
+
+                <thead>
+                    <tr class="border-b border-[#EDF0EC]">
+
+                        <th class="py-4 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                            Organization
+                        </th>
+
+                        <th class="py-4 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                            Organization Code
+                        </th>
+
+                        <th class="py-4 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                            Email
+                        </th>
+
+                        <th class="py-4 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                            Members
+                        </th>
+
+                        <th class="py-4 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                            Status
+                        </th>
+
+                        <th class="py-4 px-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93] text-right">
+                            Action
+                        </th>
+
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+                        <td colspan="6" class="py-16 text-center">
+
+                            <div class="w-14 h-14 rounded-2xl bg-[#F3F6F2] flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl text-[#78947B]">▦</span>
+                            </div>
+
+                            <p class="text-xs font-semibold text-[#526257]">
+                                No organizations found
+                            </p>
+
+                            <p class="text-[11px] text-[#9AA39B] mt-2">
+                                Registered organizations will appear here.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        {{-- TABLE FOOTER --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-5 mt-3 border-t border-[#EDF0EC]">
+
+            <p class="text-[10px] text-[#A0A9A1]">
+                Showing 0 organizations
+            </p>
+
+            <div class="flex items-center gap-2">
+                <button type="button" disabled
+                    class="px-3 py-2 rounded-lg border border-[#E9EDE8] text-[10px] text-[#A0A9A1] opacity-50">
+                    Previous
+                </button>
+
+                <button type="button" disabled
+                    class="px-3 py-2 rounded-lg border border-[#E9EDE8] text-[10px] text-[#A0A9A1] opacity-50">
+                    Next
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {{-- PRIVACY NOTICE --}}
+    <section class="mt-8 bg-[#F3F6F2] border border-[#E3EAE1] rounded-xl p-4 flex items-start gap-3">
+
+        <div class="w-8 h-8 shrink-0 rounded-lg bg-white flex items-center justify-center text-[#587A60]">
+            <span class="text-base">♧</span>
+        </div>
+
+        <div>
+            <p class="text-xs font-semibold text-[#526257]">
+                Organization data management
+            </p>
+
+            <p class="text-[11px] text-[#89948B] mt-1 leading-relaxed">
+                Organization information should be maintained accurately.
+                Access and management actions must remain within the
+                administrator's authorized scope.
+            </p>
+        </div>
+
+    </section>
+
+
+    {{-- FOOTER --}}
+    <footer class="mt-9 pt-5 pb-3 border-t border-[#E9EDE8] flex flex-col sm:flex-row justify-between gap-2">
+
+        <p class="text-[10px] text-[#A0A9A1]">
+            © {{ date('Y') }} Wellbeing Assistant
+        </p>
+
+        <p class="text-[10px] text-[#A0A9A1]">
+            Organization Management Workspace
+        </p>
+
+    </footer>
+
+@endsection
