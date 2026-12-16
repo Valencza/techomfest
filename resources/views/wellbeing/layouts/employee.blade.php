@@ -20,7 +20,9 @@
 
         <div class="flex-1 min-w-0">
 
-            @include('wellbeing.components.employee.topbar')
+            @include('wellbeing.components.shared.topbar', [
+                'workspaceRole' => 'Employee',
+            ])
 
             <main class="max-w-[1600px] mx-auto p-5 sm:p-8 lg:p-10">
                 @yield('content')
