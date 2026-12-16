@@ -57,7 +57,7 @@
 
 
     {{-- MOOD SELECTION --}}
-    <form action="{{ route('employee.checkin.store') }}" method="POST">
+    <form action="{{ route('wellbeing.employee.checkin.store') }}" method="POST">
         @csrf
 
         <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 sm:p-8">
@@ -201,7 +201,7 @@
             {{-- ACTIONS --}}
             <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-[#EDF0EC]">
 
-                <a href="{{ route('employee.dashboard') }}"
+                <a href="{{ route('wellbeing.employee.dashboard') }}"
                     class="text-xs font-medium text-[#89948B] hover:text-[#263B32] transition">
                     ← Back to dashboard
                 </a>

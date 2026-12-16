@@ -8,4 +8,27 @@ use Illuminate\Database\Eloquent\Model;
 class WellbeingProgram extends Model
 {
     use HasFactory;
+
+    protected $table = 'wellbeing_programs';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'organization_id',
+        'title',
+        'description',
+        'start_date',
+        'end_date',
+        'status',
+    ];
+
+    protected $casts = [
+        'start_date' => 'date',
+        'end_date' => 'date',
+    ];
+
+    public function organization()
+    {
+        return $this->belongsTo(Organization::class, 'organization_id');
+    }
 }

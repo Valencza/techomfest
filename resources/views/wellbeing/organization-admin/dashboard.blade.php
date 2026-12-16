@@ -263,7 +263,7 @@
 
             <div class="space-y-3">
 
-                <a href="{{ route('organization.admin.organizations.index') }}"
+                <a href="{{ route('wellbeing.admin.organizations.index') }}"
                     class="flex items-center gap-3 p-3 rounded-xl border border-[#E9EDE8] hover:bg-[#F8FAF7] transition">
 
                     <div class="w-9 h-9 rounded-lg bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
@@ -285,7 +285,7 @@
                 </a>
 
 
-                <a href="{{ route('organization.admin.departments.index') }}"
+                <a href="{{ route('wellbeing.admin.departments.index') }}"
                     class="flex items-center gap-3 p-3 rounded-xl border border-[#E9EDE8] hover:bg-[#F8FAF7] transition">
 
                     <div class="w-9 h-9 rounded-lg bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
@@ -307,7 +307,7 @@
                 </a>
 
 
-                <a href="{{ route('organization.admin.members.index') }}"
+                <a href="{{ route('wellbeing.admin.members.index') }}"
                     class="flex items-center gap-3 p-3 rounded-xl border border-[#E9EDE8] hover:bg-[#F8FAF7] transition">
 
                     <div class="w-9 h-9 rounded-lg bg-[#EDF0F3] flex items-center justify-center text-[#72869A]">
@@ -329,7 +329,7 @@
                 </a>
 
 
-                <a href="{{ route('organization.admin.settings') }}"
+                <a href="{{ route('wellbeing.admin.settings') }}"
                     class="flex items-center gap-3 p-3 rounded-xl border border-[#E9EDE8] hover:bg-[#F8FAF7] transition">
 
                     <div class="w-9 h-9 rounded-lg bg-[#F3ECE8] flex items-center justify-center text-[#A47E68]">
@@ -375,7 +375,7 @@
                     </p>
                 </div>
 
-                <a href="{{ route('organization.admin.departments.index') }}"
+                <a href="{{ route('wellbeing.admin.departments.index') }}"
                     class="text-[11px] font-semibold text-[#78947B] hover:text-[#526F56]">
                     View all
                 </a>
@@ -418,7 +418,7 @@
                     </p>
                 </div>
 
-                <a href="{{ route('organization.admin.members.index') }}"
+                <a href="{{ route('wellbeing.admin.members.index') }}"
                     class="text-[11px] font-semibold text-[#78947B] hover:text-[#526F56]">
                     View all
                 </a>

@@ -28,77 +28,77 @@
         <nav class="space-y-1">
 
             {{-- DASHBOARD --}}
-            <a href="{{ route('organization.admin.dashboard') }}"
+            <a href="{{ route('wellbeing.admin.dashboard') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('organization.admin.dashboard')
+                {{ request()->routeIs('wellbeing.admin.dashboard')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('organization.admin.dashboard') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.admin.dashboard') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ▦
                 </span>
 
                 <span>Dashboard</span>
 
-                @if (request()->routeIs('organization.admin.dashboard'))
+                @if (request()->routeIs('wellbeing.admin.dashboard'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- ORGANIZATIONS --}}
-            <a href="{{ route('organization.admin.organizations.index') }}"
+            <a href="{{ route('wellbeing.admin.organizations.index') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('organization.admin.organizations.*')
+                {{ request()->routeIs('wellbeing.admin.organizations.*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('organization.admin.organizations.*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.admin.organizations.*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ▦
                 </span>
 
                 <span>Organizations</span>
 
-                @if (request()->routeIs('organization.admin.organizations.*'))
+                @if (request()->routeIs('wellbeing.admin.organizations.*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- DEPARTMENTS --}}
-            <a href="{{ route('organization.admin.departments.index') }}"
+            <a href="{{ route('wellbeing.admin.departments.index') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('organization.admin.departments.*')
+                {{ request()->routeIs('wellbeing.admin.departments.*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('organization.admin.departments.*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.admin.departments.*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ▤
                 </span>
 
                 <span>Departments</span>
 
-                @if (request()->routeIs('organization.admin.departments.*'))
+                @if (request()->routeIs('wellbeing.admin.departments.*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- MEMBERS --}}
-            <a href="{{ route('organization.admin.members.index') }}"
+            <a href="{{ route('wellbeing.admin.members.index') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('organization.admin.members.*')
+                {{ request()->routeIs('wellbeing.admin.members.*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('organization.admin.members.*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.admin.members.*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ♙
                 </span>
 
                 <span>Members</span>
 
-                @if (request()->routeIs('organization.admin.members.*'))
+                @if (request()->routeIs('wellbeing.admin.members.*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
@@ -107,31 +107,34 @@
 
         {{-- CONFIGURATION --}}
         <div class="mt-10">
+
             <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
                 Configuration
             </p>
 
-            <a href="{{ route('organization.admin.settings') }}"
+            <a href="{{ route('wellbeing.admin.settings') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('organization.admin.settings*')
+                {{ request()->routeIs('wellbeing.admin.settings*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('organization.admin.settings*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.admin.settings*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ⚙
                 </span>
 
                 <span>Organization Settings</span>
 
-                @if (request()->routeIs('organization.admin.settings*'))
+                @if (request()->routeIs('wellbeing.admin.settings*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
+
         </div>
 
         {{-- ACCOUNT --}}
         <div class="mt-8">
+
             <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
                 Account
             </p>
@@ -149,34 +152,37 @@
                     <span>Sign out</span>
                 </button>
             </form>
+
         </div>
 
     </div>
 
     {{-- FOOTER --}}
     <div class="mt-auto px-5 pt-4 pb-5 border-t border-white/[0.08]">
+
         <div class="flex items-center gap-3 rounded-xl bg-white/[0.05] px-3 py-3">
 
             <div
                 class="w-9 h-9 rounded-full bg-[#78947B]/25 flex items-center justify-center text-sm font-semibold text-[#C5D9C8]">
-                {{ strtoupper(substr(auth()->user()->nama ?? 'A', 0, 1)) }}
+                {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
             </div>
 
             <div class="min-w-0 flex-1">
                 <p class="text-[12px] font-medium text-white truncate">
-                    {{ auth()->user()->nama ?? 'Admin User' }}
+                    {{ auth()->user()->name ?? 'Admin User' }}
                 </p>
+
                 <p class="text-[10px] text-[#AFC0B1] mt-0.5">
                     Organization Administrator
                 </p>
             </div>
 
             <span class="w-2 h-2 rounded-full bg-[#91B99A]"></span>
+
         </div>
 
         <p class="text-[10px] text-[#829788] text-center mt-3">
             Your wellbeing matters.
         </p>
     </div>
-
 </aside>

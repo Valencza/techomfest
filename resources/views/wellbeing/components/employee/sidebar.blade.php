@@ -1,4 +1,5 @@
 <aside class="hidden lg:flex w-[260px] shrink-0 h-screen sticky top-0 self-start flex-col bg-[#263B32] text-white">
+
     {{-- BRAND --}}
     <div class="h-[82px] flex items-center px-7 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
@@ -27,77 +28,77 @@
         <nav class="space-y-1">
 
             {{-- Dashboard --}}
-            <a href="{{ route('employee.dashboard') }}"
+            <a href="{{ route('wellbeing.employee.dashboard') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('employee.dashboard')
+                {{ request()->routeIs('wellbeing.employee.dashboard')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('employee.dashboard') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.employee.dashboard') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ▦
                 </span>
 
                 <span>Dashboard</span>
 
-                @if (request()->routeIs('employee.dashboard'))
+                @if (request()->routeIs('wellbeing.employee.dashboard'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- Check-in --}}
-            <a href="{{ route('employee.checkin') }}"
+            <a href="{{ route('wellbeing.employee.checkin') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('employee.checkin*') || request()->routeIs('employee.assessment*')
+                {{ request()->routeIs('wellbeing.employee.checkin*') || request()->routeIs('wellbeing.employee.assessment*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('employee.checkin*') || request()->routeIs('employee.assessment*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.employee.checkin*') || request()->routeIs('wellbeing.employee.assessment*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ◷
                 </span>
 
                 <span>Wellbeing Check-in</span>
 
-                @if (request()->routeIs('employee.checkin*') || request()->routeIs('employee.assessment*'))
+                @if (request()->routeIs('wellbeing.employee.checkin*') || request()->routeIs('wellbeing.employee.assessment*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- Recommendations --}}
-            <a href="{{ route('employee.recommendation') }}"
+            <a href="{{ route('wellbeing.employee.recommendation') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('employee.recommendation*')
+                {{ request()->routeIs('wellbeing.employee.recommendation*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('employee.recommendation*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.employee.recommendation*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ✧
                 </span>
 
                 <span>Recommendations</span>
 
-                @if (request()->routeIs('employee.recommendation*'))
+                @if (request()->routeIs('wellbeing.employee.recommendation*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- History --}}
-            <a href="{{ route('employee.history') }}"
+            <a href="{{ route('wellbeing.employee.history') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('employee.history*')
+                {{ request()->routeIs('wellbeing.employee.history*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('employee.history*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.employee.history*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ▤
                 </span>
 
                 <span>My History</span>
 
-                @if (request()->routeIs('employee.history*'))
+                @if (request()->routeIs('wellbeing.employee.history*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
@@ -130,14 +131,15 @@
     {{-- FOOTER --}}
     <div class="mt-auto px-5 pt-4 pb-5 border-t border-white/[0.08]">
         <div class="flex items-center gap-3 rounded-xl bg-white/[0.05] px-3 py-3">
+
             <div
                 class="w-9 h-9 rounded-full bg-[#78947B]/25 flex items-center justify-center text-sm font-semibold text-[#C5D9C8]">
-                {{ strtoupper(substr(auth()->user()->nama ?? 'E', 0, 1)) }}
+                {{ strtoupper(substr(auth()->user()->name ?? 'E', 0, 1)) }}
             </div>
 
             <div class="min-w-0 flex-1">
                 <p class="text-[12px] font-medium text-white truncate">
-                    {{ auth()->user()->nama ?? 'Employee' }}
+                    {{ auth()->user()->name ?? 'Employee' }}
                 </p>
                 <p class="text-[10px] text-[#AFC0B1] mt-0.5">
                     Employee Account
@@ -151,4 +153,5 @@
             Your wellbeing matters.
         </p>
     </div>
+
 </aside>

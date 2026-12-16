@@ -5,8 +5,6 @@
 
 @section('content')
 
-
-
     {{-- INTRODUCTION --}}
     <section class="mb-8">
         <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#78947B] mb-2">
@@ -50,7 +48,6 @@
             <div class="text-[10px] font-semibold text-[#587A60]">Face Analysis</div>
             <div class="text-[10px] text-[#A0A9A1] text-right">Result</div>
         </div>
-
     </section>
 
 
@@ -58,7 +55,6 @@
     <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 sm:p-8">
 
         <div class="flex items-start justify-between gap-4 mb-6">
-
             <div>
                 <h2 class="text-base font-semibold text-[#263B32]">
                     Facial Expression Analysis
@@ -73,11 +69,7 @@
             <span class="shrink-0 rounded-full bg-[#EDF3EC] px-3 py-1.5 text-[10px] font-semibold text-[#587A60]">
                 Optional
             </span>
-
         </div>
-
-
-
         {{-- CAMERA PREVIEW --}}
         <div class="relative overflow-hidden rounded-2xl bg-[#263B32] border border-[#E5EAE4]">
 
@@ -169,14 +161,9 @@
                         class="rounded-xl border border-[#E5EAE4] px-5 py-2.5 text-xs font-semibold text-[#89948B] hover:bg-[#F7F9F6] transition disabled:opacity-40 disabled:cursor-not-allowed">
                         Stop Camera
                     </button>
-
                 </div>
-
             </div>
-
         </div>
-
-
 
         {{-- PRIVACY INFORMATION --}}
         <div class="mt-6 rounded-xl bg-[#F7F9F6] p-5">
@@ -210,14 +197,11 @@
                     <span class="text-[#78947B]">✓</span>
                     <span>Your individual analysis is not accessible to your HR team.</span>
                 </li>
-
             </ul>
-
         </div>
 
-
         {{-- CONSENT --}}
-        <form action="{{ route('employee.face-analysis.store', ['checkin' => 1]) }}" method="POST">
+        <form action="{{ route('wellbeing.employee.face-analysis.store', ['checkin' => $checkin->id]) }}" method="POST">
             @csrf
 
             <label class="flex items-start gap-3 mt-6 cursor-pointer">
@@ -237,7 +221,7 @@
             <div
                 class="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-[#EDF0EC]">
 
-                <a href="{{ route('employee.recommendation') }}"
+                <a href="{{ route('wellbeing.employee.recommendation') }}"
                     class="text-xs font-medium text-[#89948B] hover:text-[#263B32] transition">
                     Skip face analysis →
                 </a>
@@ -249,15 +233,9 @@
                     <span class="text-base">→</span>
 
                 </button>
-
             </div>
-
         </form>
-
     </section>
-
-
-
 @endsection
 
 

@@ -74,6 +74,9 @@ class Kernel extends HttpKernel
 
 
         // Wellbeing Middleware
+        'wellbeing.member' => \App\Http\Middleware\Wellbeing\EnsureWellbeingMember::class,
+
+        // Middleware lama Techomfest
         'employee' => \App\Http\Middleware\EmployeeMiddleware::class,
         'hr' => \App\Http\Middleware\HRMiddleware::class,
         'organization.admin' => \App\Http\Middleware\OrganizationAdminMiddleware::class,

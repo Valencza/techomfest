@@ -11,6 +11,6 @@ class AssessmentController extends Controller
 
     public function index()
     {
-        return view('wellbeing.employee.assessment.index');
+        return view('wellbeing.employee.assessment');
     }
 }

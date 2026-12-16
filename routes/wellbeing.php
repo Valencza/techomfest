@@ -3,7 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\Auth\WellbeingAuthController;
+use App\Http\Controllers\Wellbeing\Auth\LoginController;
 
 use App\Http\Controllers\Employee\DashboardController as EmployeeDashboardController;
 use App\Http\Controllers\Employee\CheckinController;
@@ -18,12 +18,13 @@ use App\Http\Controllers\HR\InsightController;
 use App\Http\Controllers\HR\ReportController;
 use App\Http\Controllers\HR\ProgramController;
 
-use App\Http\Controllers\OrganizationAdmin\DashboardController as OrganizationDashboardController;
+
 use App\Http\Controllers\OrganizationAdmin\OrganizationController;
 use App\Http\Controllers\OrganizationAdmin\DepartmentController;
+
 use App\Http\Controllers\OrganizationAdmin\MemberController;
 use App\Http\Controllers\OrganizationAdmin\SettingController;
-
+use App\Http\Controllers\OrganizationAdmin\DashboardController as OrganizationAdminDashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,17 +32,17 @@ use App\Http\Controllers\OrganizationAdmin\SettingController;
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('wellbeing')->group(function () {
-    Route::get('/login', [WellbeingAuthController::class, 'login'])
-        ->name('wellbeing.login');
+Route::prefix('wellbeing')->name('wellbeing.')->group(function () {
 
-    Route::post('/login', [WellbeingAuthController::class, 'authenticate'])
-        ->name('wellbeing.authenticate');
+    Route::get('/login', [LoginController::class, 'showLoginForm'])
+        ->name('login');
 
-    Route::post('/logout', [WellbeingAuthController::class, 'logout'])
-        ->name('wellbeing.logout');
+    Route::post('/login', [LoginController::class, 'login'])
+        ->name('login.process');
+
+    Route::post('/logout', [LoginController::class, 'logout'])
+        ->name('logout');
 });
-
 /*
 |--------------------------------------------------------------------------
 | Employee Routes
@@ -49,7 +50,8 @@ Route::prefix('wellbeing')->group(function () {
 */
 
 Route::prefix('employee')
-    ->name('employee.')
+    ->name('wellbeing.employee.')
+    ->middleware(['wellbeing.member:employee'])
     ->group(function () {
 
         Route::get('/dashboard', [EmployeeDashboardController::class, 'index'])
@@ -96,7 +98,8 @@ Route::prefix('employee')
 */
 
 Route::prefix('hr')
-    ->name('hr.')
+    ->name('wellbeing.hr.')
+    ->middleware(['wellbeing.member:hr'])
     ->group(function () {
 
         Route::get('/dashboard', [HRDashboardController::class, 'index'])
@@ -123,10 +126,11 @@ Route::prefix('hr')
 */
 
 Route::prefix('organization-admin')
-    ->name('organization.admin.')
+    ->name('wellbeing.admin.')
+    ->middleware(['wellbeing.member:admin'])
     ->group(function () {
 
-        Route::get('/dashboard', [OrganizationDashboardController::class, 'index'])
+        Route::get('/dashboard', [OrganizationAdminDashboardController::class, 'index'])
             ->name('dashboard');
 
         Route::resource('/organizations', OrganizationController::class);
@@ -139,5 +143,5 @@ Route::prefix('organization-admin')
             ->name('settings');
 
         Route::put('/settings', [SettingController::class, 'update'])
-            ->name('settings.update');
+        ->name('settings.update');
     });

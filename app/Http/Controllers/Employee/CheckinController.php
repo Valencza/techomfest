@@ -10,6 +10,6 @@ class CheckinController extends Controller
     //
     public function index()
     {
-        return view('wellbeing.employee.checkin.index');
+        return view('wellbeing.employee.checkin');
     }
 }

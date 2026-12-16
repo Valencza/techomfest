@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,39 +18,42 @@
     <main class="min-h-screen flex items-center justify-center p-4 sm:p-8">
 
         <!-- MAIN CARD -->
-        <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2
+        <div
+            class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2
                     bg-white rounded-2xl p-2
                     shadow-[0_24px_70px_rgba(38,59,50,0.10)]
                     border border-white">
 
             <!-- LEFT BRAND PANEL -->
-            <section class="hidden lg:flex flex-col justify-between
+            <section
+                class="hidden lg:flex flex-col justify-between
                             relative overflow-hidden
                             min-h-[620px] rounded-xl
                             bg-[#263B32] p-10 xl:p-12 text-white">
 
                 <!-- Decorative circle -->
-                <div class="absolute -right-32 bottom-16
+                <div
+                    class="absolute -right-32 bottom-16
                             w-80 h-80 rounded-full
                             border border-white/10
-                            pointer-events-none"></div>
+                            pointer-events-none">
+                </div>
 
-                <div class="absolute -right-20 bottom-28
+                <div
+                    class="absolute -right-20 bottom-28
                             w-56 h-56 rounded-full
                             border border-white/10
-                            pointer-events-none"></div>
+                            pointer-events-none">
+                </div>
 
                 <!-- Logo -->
                 <div class="relative z-10 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl
+                    <div
+                        class="w-10 h-10 rounded-xl
                                 bg-white/10 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-[#B9D4BD]"
-                             fill="none" stroke="currentColor"
-                             viewBox="0 0 24 24">
-                            <path stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  stroke-width="1.8"
-                                  d="M12 21C12 21 4 16 4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 7-8 12-8 12Z"/>
+                        <svg class="w-5 h-5 text-[#B9D4BD]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                d="M12 21C12 21 4 16 4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 7-8 12-8 12Z" />
                         </svg>
                     </div>
 
@@ -61,12 +64,14 @@
 
                 <!-- Brand message -->
                 <div class="relative z-10 max-w-sm">
-                    <p class="text-[10px] font-semibold uppercase
+                    <p
+                        class="text-[10px] font-semibold uppercase
                               tracking-[0.2em] text-[#AFC9B3] mb-6">
                         Employee Wellbeing Assistant
                     </p>
 
-                    <h1 class="text-4xl xl:text-[42px]
+                    <h1
+                        class="text-4xl xl:text-[42px]
                                font-semibold leading-[1.2]
                                tracking-tight">
                         A healthier workplace
@@ -92,7 +97,8 @@
 
 
             <!-- RIGHT LOGIN PANEL -->
-            <section class="flex min-h-[620px] flex-col
+            <section
+                class="flex min-h-[620px] flex-col
                             items-center justify-center
                             px-6 py-10 sm:px-12 lg:px-14">
 
@@ -100,15 +106,13 @@
 
                     <!-- Mobile Logo -->
                     <div class="flex lg:hidden items-center gap-3 mb-12">
-                        <div class="w-10 h-10 rounded-xl
+                        <div
+                            class="w-10 h-10 rounded-xl
                                     bg-[#E5EEE5] flex items-center justify-center">
-                            <svg class="w-5 h-5 text-[#426B53]"
-                                 fill="none" stroke="currentColor"
-                                 viewBox="0 0 24 24">
-                                <path stroke-linecap="round"
-                                      stroke-linejoin="round"
-                                      stroke-width="1.8"
-                                      d="M12 21C12 21 4 16 4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 7-8 12-8 12Z"/>
+                            <svg class="w-5 h-5 text-[#426B53]" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                    d="M12 21C12 21 4 16 4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 7-8 12-8 12Z" />
                             </svg>
                         </div>
 
@@ -120,13 +124,15 @@
 
                     <!-- Heading -->
                     <div class="mb-9">
-                        <p class="text-[10px] font-semibold
+                        <p
+                            class="text-[10px] font-semibold
                                   uppercase tracking-[0.18em]
                                   text-[#78947B] mb-3">
                             Welcome back
                         </p>
 
-                        <h2 class="text-3xl font-semibold
+                        <h2
+                            class="text-3xl font-semibold
                                    tracking-tight text-[#263B32]">
                             Sign in to your account
                         </h2>
@@ -140,7 +146,8 @@
 
                     <!-- Error messages -->
                     @if ($errors->any())
-                        <div class="mb-6 rounded-lg border border-red-200
+                        <div
+                            class="mb-6 rounded-lg border border-red-200
                                     bg-red-50 px-4 py-3">
                             @foreach ($errors->all() as $error)
                                 <p class="text-xs text-red-600">
@@ -151,7 +158,8 @@
                     @endif
 
                     @if (session('error'))
-                        <div class="mb-6 rounded-lg border border-red-200
+                        <div
+                            class="mb-6 rounded-lg border border-red-200
                                     bg-red-50 px-4 py-3">
                             <p class="text-xs text-red-600">
                                 {{ session('error') }}
@@ -161,27 +169,19 @@
 
 
                     <!-- Login form -->
-                    <form action="{{ url('/wellbeing/login') }}"
-                          method="POST" class="space-y-5">
-
+                    <form action="{{ route('wellbeing.login.process') }}" method="POST" class="space-y-5">
                         @csrf
 
                         <!-- Email -->
                         <div>
                             <label for="email"
-                                   class="block text-xs font-semibold
+                                class="block text-xs font-semibold
                                           text-[#34443A] mb-2">
                                 Email address
                             </label>
 
-                            <input
-                                type="email"
-                                name="email"
-                                id="email"
-                                value="{{ old('email') }}"
-                                placeholder="name@company.com"
-                                autocomplete="email"
-                                required
+                            <input type="email" name="email" id="email" value="{{ old('email') }}"
+                                placeholder="name@company.com" autocomplete="email" required
                                 class="block w-full h-12 rounded-lg
                                        border border-[#E1E7E1]
                                        bg-[#FCFDFC] px-4
@@ -190,27 +190,21 @@
                                        outline-none transition
                                        focus:border-[#78947B]
                                        focus:ring-4
-                                       focus:ring-[#78947B]/10"
-                            >
+                                       focus:ring-[#78947B]/10">
                         </div>
 
 
                         <!-- Password -->
                         <div>
                             <label for="password"
-                                   class="block text-xs font-semibold
+                                class="block text-xs font-semibold
                                           text-[#34443A] mb-2">
                                 Password
                             </label>
 
                             <div class="relative">
-                                <input
-                                    type="password"
-                                    name="password"
-                                    id="password"
-                                    placeholder="Enter your password"
-                                    autocomplete="current-password"
-                                    required
+                                <input type="password" name="password" id="password" placeholder="Enter your password"
+                                    autocomplete="current-password" required
                                     class="block w-full h-12 rounded-lg
                                            border border-[#E1E7E1]
                                            bg-[#FCFDFC] px-4 pr-12
@@ -219,33 +213,34 @@
                                            outline-none transition
                                            focus:border-[#78947B]
                                            focus:ring-4
-                                           focus:ring-[#78947B]/10"
-                                >
+                                           focus:ring-[#78947B]/10">
 
-                                <button type="button"
-                                        id="togglePassword"
-                                        aria-label="Show password"
-                                        class="absolute right-4 top-1/2
+                                <button type="button" id="togglePassword" aria-label="Show password"
+                                    class="absolute right-4 top-1/2
                                                -translate-y-1/2
                                                text-[#9AA69B]
                                                hover:text-[#426B53]">
 
-                                    <svg class="w-5 h-5"
-                                         fill="none"
-                                         stroke="currentColor"
-                                         viewBox="0 0 24 24"
-                                         stroke-width="1.6">
-                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
-                                        <circle cx="12" cy="12" r="3"/>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        stroke-width="1.6">
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                                        <circle cx="12" cy="12" r="3" />
                                     </svg>
                                 </button>
                             </div>
                         </div>
 
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" name="remember" id="remember" value="1"
+                                class="rounded border-[#E1E7E1] text-[#426B53]">
+                            <label for="remember" class="text-xs text-[#849087]">
+                                Remember me
+                            </label>
+                        </div>
+
 
                         <!-- Submit -->
-                        <button
-                            type="submit"
+                        <button type="submit"
                             class="w-full h-12 rounded-lg
                                    bg-[#426B53] text-white
                                    text-sm font-semibold
@@ -282,7 +277,7 @@
         const togglePassword = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('password');
 
-        togglePassword.addEventListener('click', function () {
+        togglePassword.addEventListener('click', function() {
             const isPassword = passwordInput.type === 'password';
 
             passwordInput.type = isPassword ? 'text' : 'password';
@@ -291,4 +286,5 @@
     </script>
 
 </body>
+
 </html>

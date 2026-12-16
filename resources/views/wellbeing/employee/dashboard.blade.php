@@ -1,4 +1,3 @@
-
 @extends('wellbeing.layouts.employee')
 
 @section('title', 'Dashboard')
@@ -13,9 +12,9 @@
         </p>
 
         <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
-            Hello, {{ auth()->user()->nama ?? 'there' }}.
+            Hello, {{ auth()->user()->name ?? 'there' }}.
         </h1>
-
+        
         <p class="text-sm text-[#89948B] mt-2">
             Take a moment for yourself. How are you feeling today?
         </p>
@@ -42,14 +41,15 @@
                 and discover small steps that may help you feel better.
             </p>
 
-            <a href="{{ route('employee.checkin') }}"
+            <a href="{{ route('wellbeing.employee.checkin') }}"
                 class="inline-flex items-center gap-3 mt-6 rounded-xl bg-[#426B53] px-5 py-3 text-xs font-semibold text-white hover:bg-[#345640] transition duration-200 shadow-sm">
                 Start wellbeing check-in
                 <span class="text-base">→</span>
             </a>
         </div>
 
-        <div class="absolute -right-10 -bottom-20 w-64 h-64 rounded-full border-[35px] border-white/20 hidden sm:block"></div>
+        <div class="absolute -right-10 -bottom-20 w-64 h-64 rounded-full border-[35px] border-white/20 hidden sm:block">
+        </div>
         <div class="absolute right-16 -bottom-16 w-40 h-40 rounded-full bg-white/20 hidden sm:block"></div>
 
     </section>
@@ -194,7 +194,7 @@
                     </p>
                 </div>
 
-                <a href="{{ route('employee.history') }}"
+                <a href="{{ route('wellbeing.employee.history') }}"
                     class="text-[11px] font-semibold text-[#64866B] hover:text-[#426B53] transition">
                     View history →
                 </a>

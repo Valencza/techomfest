@@ -54,7 +54,7 @@
     </section>
 
 
-    <form action="{{ route('employee.assessment.store') }}" method="POST">
+    <form action="{{ route('wellbeing.employee.assessment.store') }}" method="POST">
         @csrf
 
         {{-- ASSESSMENT CARD --}}
@@ -258,7 +258,7 @@
             {{-- ACTIONS --}}
             <div class="flex items-center justify-between gap-4 mt-8 pt-6 border-t border-[#EDF0EC]">
 
-                <a href="{{ route('employee.checkin') }}"
+                <a href="{{ route('wellbeing.employee.checkin') }}"
                     class="text-xs font-medium text-[#89948B] hover:text-[#263B32] transition">
                     ← Back
                 </a>

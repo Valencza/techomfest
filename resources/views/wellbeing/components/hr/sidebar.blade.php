@@ -28,77 +28,77 @@
         <nav class="space-y-1">
 
             {{-- DASHBOARD --}}
-            <a href="{{ route('hr.dashboard') }}"
+            <a href="{{ route('wellbeing.hr.dashboard') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('hr.dashboard')
+                {{ request()->routeIs('wellbeing.hr.dashboard')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('hr.dashboard') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.hr.dashboard') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ▦
                 </span>
 
                 <span>Dashboard</span>
 
-                @if (request()->routeIs('hr.dashboard'))
+                @if (request()->routeIs('wellbeing.hr.dashboard'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- WELLBEING INSIGHTS --}}
-            <a href="{{ route('hr.insights') }}"
+            <a href="{{ route('wellbeing.hr.insights') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('hr.insights*')
+                {{ request()->routeIs('wellbeing.hr.insights*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('hr.insights*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.hr.insights*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ⌁
                 </span>
 
                 <span>Wellbeing Insights</span>
 
-                @if (request()->routeIs('hr.insights*'))
+                @if (request()->routeIs('wellbeing.hr.insights*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- REPORTS --}}
-            <a href="{{ route('hr.reports') }}"
+            <a href="{{ route('wellbeing.hr.reports') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('hr.reports*')
+                {{ request()->routeIs('wellbeing.hr.reports*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('hr.reports*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.hr.reports*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ▤
                 </span>
 
                 <span>Reports</span>
 
-                @if (request()->routeIs('hr.reports*'))
+                @if (request()->routeIs('wellbeing.hr.reports*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
 
             {{-- WELLBEING PROGRAMS --}}
-            <a href="{{ route('hr.programs') }}"
+            <a href="{{ route('wellbeing.hr.programs') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('hr.programs*')
+                {{ request()->routeIs('wellbeing.hr.programs*')
                     ? 'bg-white/[0.12] text-white font-medium shadow-sm'
                     : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <span
-                    class="w-5 text-center text-base {{ request()->routeIs('hr.programs*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.hr.programs*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
                     ✧
                 </span>
 
                 <span>Wellbeing Programs</span>
 
-                @if (request()->routeIs('hr.programs*'))
+                @if (request()->routeIs('wellbeing.hr.programs*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
@@ -149,12 +149,12 @@
 
             <div
                 class="w-9 h-9 rounded-full bg-[#78947B]/25 flex items-center justify-center text-sm font-semibold text-[#C5D9C8]">
-                {{ strtoupper(substr(auth()->user()->nama ?? 'H', 0, 1)) }}
+                {{ strtoupper(substr(auth()->user()->name ?? 'H', 0, 1)) }}
             </div>
 
             <div class="min-w-0 flex-1">
                 <p class="text-[12px] font-medium text-white truncate">
-                    {{ auth()->user()->nama ?? 'HR User' }}
+                    {{ auth()->user()->name ?? 'HR User' }}
                 </p>
                 <p class="text-[10px] text-[#AFC0B1] mt-0.5">
                     Human Resources
