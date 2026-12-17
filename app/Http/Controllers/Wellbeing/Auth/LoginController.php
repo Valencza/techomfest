@@ -36,6 +36,11 @@ class LoginController extends Controller
 
         $request->session()->regenerate();
 
+        // Undangan organisasi harus diproses sebelum pemeriksaan membership aktif.
+        if ($request->session()->has('invitation_token')) {
+            return redirect()->route('wellbeing.invitation.accept', ['token' => $request->session()->pull('invitation_token')]);
+        }
+
         // Ambil keanggotaan aktif pengguna.
         $membership = Auth::user()->activeWellbeingMembership();
 

@@ -31,4 +31,14 @@ class WellbeingProgram extends Model
     {
         return $this->belongsTo(Organization::class, 'organization_id');
     }
+
+    public function participants()
+    {
+        return $this->hasMany(WellbeingProgramParticipant::class, 'program_id');
+    }
+
+    public function evaluations()
+    {
+        return $this->hasMany(WellbeingProgramEvaluation::class, 'program_id');
+    }
 }

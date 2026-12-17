@@ -38,4 +38,9 @@ class Organization extends Model
     {
         return $this->hasMany(WellbeingProgram::class, 'organization_id');
     }
+
+    public function invitations()
+    {
+        return $this->hasMany(OrganizationInvitation::class, 'organization_id');
+    }
 }

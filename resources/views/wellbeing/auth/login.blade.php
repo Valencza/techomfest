@@ -156,6 +156,13 @@
 
 
                     <!-- Error messages -->
+                    @if (session('info'))
+                        <div class="mb-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-700">{{ session('info') }}</div>
+                    @endif
+                    @if (session('success'))
+                        <div class="mb-4 rounded-xl bg-green-50 p-3 text-sm text-green-700">{{ session('success') }}</div>
+                    @endif
+
                     @if ($errors->any())
                         <div
                             class="mb-6 rounded-lg border border-red-200
