@@ -14,7 +14,7 @@
         <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
             Hello, {{ auth()->user()->name ?? 'there' }}.
         </h1>
-        
+
         <p class="text-sm text-[#89948B] mt-2">
             Take a moment for yourself. How are you feeling today?
         </p>
@@ -84,7 +84,7 @@
                 </div>
 
                 <p class="text-2xl font-semibold text-[#263B32] mt-5">
-                    —
+                    {{ $totalCheckins }}
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
@@ -106,7 +106,7 @@
                 </div>
 
                 <p class="text-2xl font-semibold text-[#263B32] mt-5">
-                    —
+                    {{ $totalRecommendations }}
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
@@ -126,10 +126,19 @@
                         <span class="text-lg">⌁</span>
                     </div>
                 </div>
+                @if ($latestCheckin)
+                    <p class="text-sm font-semibold text-[#263B32] mt-6">
+                        {{ ucfirst(str_replace('_', ' ', $latestCheckin->status)) }}
+                    </p>
 
-                <p class="text-sm font-semibold text-[#263B32] mt-6">
-                    No activity yet
-                </p>
+                    <p class="text-[11px] text-[#A0A9A1] mt-1">
+                        {{ $latestCheckin->started_at?->format('d M Y, H:i') }}
+                    </p>
+                @else
+                    <p class="text-sm font-semibold text-[#263B32] mt-6">
+                        No activity yet
+                    </p>
+                @endif
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Your latest wellbeing activity
@@ -168,14 +177,32 @@
                     <span class="text-xl text-[#78947B]">✧</span>
                 </div>
 
-                <p class="text-xs font-semibold text-[#526257]">
-                    No recommendations yet
-                </p>
+                @if ($latestRecommendation && $latestRecommendation->recommendation)
+                    <div class="mt-6">
+                        <p class="text-sm font-semibold text-[#526257]">
+                            {{ $latestRecommendation->recommendation->title }}
+                        </p>
 
-                <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
-                    Complete your first wellbeing check-in to receive personalized suggestions.
-                </p>
+                        <p class="text-xs text-[#89948B] mt-2 leading-relaxed">
+                            {{ $latestRecommendation->recommendation->description }}
+                        </p>
+                    </div>
+                @else
+                    {{-- Pertahankan empty state desain sebelumnya --}}
+                    <div class="min-h-[170px] flex flex-col items-center justify-center text-center px-4">
+                        <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
+                            <span class="text-xl text-[#78947B]">✧</span>
+                        </div>
 
+                        <p class="text-xs font-semibold text-[#526257]">
+                            No recommendations yet
+                        </p>
+
+                        <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
+                            Complete your first wellbeing check-in to receive personalized suggestions.
+                        </p>
+                    </div>
+                @endif
             </div>
         </div>
 
@@ -200,23 +227,49 @@
                 </a>
             </div>
 
-            <div class="min-h-[170px] flex flex-col items-center justify-center text-center px-4">
+            @if ($recentCheckins->isNotEmpty())
 
-                <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                    <span class="text-xl text-[#78947B]">◷</span>
+                <div class="mt-5 space-y-3">
+                    @foreach ($recentCheckins as $checkin)
+                        <div class="flex items-center justify-between gap-3 border-b border-[#F0F2EF] pb-3">
+
+                            <div>
+                                <p class="text-xs font-semibold text-[#526257]">
+                                    Wellbeing Check-in
+                                </p>
+
+                                <p class="text-[10px] text-[#929B93] mt-1">
+                                    {{ $checkin->started_at?->format('d M Y, H:i') }}
+                                </p>
+                            </div>
+
+                            <span class="text-[10px] font-medium text-[#587A60] bg-[#EDF3EC] rounded-full px-3 py-1">
+                                {{ ucfirst(str_replace('_', ' ', $checkin->status)) }}
+                            </span>
+
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="min-h-[170px] flex flex-col items-center justify-center text-center px-4">
+
+                    <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
+                        <span class="text-xl text-[#78947B]">◷</span>
+                    </div>
+
+                    <p class="text-xs font-semibold text-[#526257]">
+                        No check-in history
+                    </p>
+
+                    <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
+                        Your completed wellbeing check-ins will appear here.
+                    </p>
+
                 </div>
 
-                <p class="text-xs font-semibold text-[#526257]">
-                    No check-in history
-                </p>
+            @endif
 
-                <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
-                    Your completed wellbeing check-ins will appear here.
-                </p>
-
-            </div>
         </div>
-
     </section>
 
 

@@ -11,6 +11,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @keyframes login-spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .login-spinner {
+            animation: login-spin 0.8s linear infinite;
+        }
+    </style>
 </head>
 
 <body class="min-h-screen bg-[#E9EEEA] font-sans text-[#263B32]">
@@ -240,16 +251,30 @@
 
 
                         <!-- Submit -->
-                        <button type="submit"
+                        <button type="submit" id="loginButton"
                             class="w-full h-12 rounded-lg
-                                   bg-[#426B53] text-white
-                                   text-sm font-semibold
-                                   transition duration-200
-                                   hover:bg-[#345640]
-                                   focus:outline-none
-                                   focus:ring-4
-                                   focus:ring-[#78947B]/20">
-                            Sign in
+                            bg-[#426B53] text-white
+                                text-sm font-semibold
+                                transition duration-200
+                                hover:bg-[#345640]
+                                focus:outline-none
+                                focus:ring-4
+                                focus:ring-[#78947B]/20
+                                flex items-center justify-center gap-2">
+
+                            <svg id="loginSpinner" class="hidden login-spinner w-5 h-5 text-white"
+                                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+
+                                <circle class="opacity-25" cx="12" cy="12" r="10"
+                                    stroke="currentColor" stroke-width="4">
+                                </circle>
+
+                                <path class="opacity-75" fill="currentColor"
+                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z">
+                                </path>
+                            </svg>
+
+                            <span id="loginButtonText">Sign in</span>
                         </button>
 
                     </form>
@@ -282,6 +307,19 @@
 
             passwordInput.type = isPassword ? 'text' : 'password';
             this.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        });
+
+
+        document.querySelector('form').addEventListener('submit', function() {
+            const button = document.getElementById('loginButton');
+            const spinner = document.getElementById('loginSpinner');
+            const text = document.getElementById('loginButtonText');
+
+            button.disabled = true;
+            button.classList.add('opacity-80', 'cursor-not-allowed');
+
+            spinner.classList.remove('hidden');
+            text.textContent = 'Signing in...';
         });
     </script>
 

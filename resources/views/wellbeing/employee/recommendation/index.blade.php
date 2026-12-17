@@ -51,128 +51,150 @@
 
 
     {{-- RECOMMENDATION CARDS --}}
+
+    {{-- RECOMMENDATION CARDS --}}
     <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
 
-        {{-- ACTIVITY 1 --}}
-        <article class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
-            <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-[#EDF3EC] flex items-center justify-center">
-                    <span class="text-xl text-[#587A60]">☕</span>
+        @forelse ($recommendations as $item)
+
+            @php
+                $recommendation = $item->recommendation;
+                $duration = $recommendation->duration_minutes;
+            @endphp
+
+            <article class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
+
+                <div class="flex items-start justify-between">
+                    <div class="w-11 h-11 rounded-xl bg-[#EDF3EC] flex items-center justify-center">
+                        <span class="text-xl text-[#587A60]">✧</span>
+                    </div>
+
+                    <span class="text-[10px] font-medium text-[#78947B] bg-[#F1F5F0] px-3 py-1.5 rounded-full">
+                        {{ $duration ? $duration . ' minutes' : 'Flexible duration' }}
+                    </span>
                 </div>
 
-                <span class="text-[10px] font-medium text-[#78947B] bg-[#F1F5F0] px-3 py-1.5 rounded-full">
-                    5–10 minutes
-                </span>
-            </div>
+                <h3 class="text-sm font-semibold text-[#263B32] mt-5">
+                    {{ $recommendation->title }}
+                </h3>
 
-            <h3 class="text-sm font-semibold text-[#263B32] mt-5">
-                Take a mindful break
-            </h3>
-
-            <p class="text-xs text-[#89948B] mt-2 leading-relaxed">
-                Step away from your current activities for a moment.
-                Give yourself time to pause and recharge.
-            </p>
-
-            <div class="mt-5 pt-4 border-t border-[#EDF0EC]">
-                <p class="text-[10px] text-[#78947B] font-medium">
-                    Suggested activity
+                <p class="text-xs text-[#89948B] mt-2 leading-relaxed">
+                    {{ $recommendation->description }}
                 </p>
-            </div>
-        </article>
 
+                @if (!empty($recommendation->instructions))
+                    <div class="mt-4">
+                        <p class="text-[10px] font-semibold text-[#587A60] mb-2">
+                            How to do it
+                        </p>
 
-        {{-- ACTIVITY 2 --}}
-        <article class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
-            <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-[#F1F0E9] flex items-center justify-center">
-                    <span class="text-xl text-[#8B8967]">↗</span>
+                        <ul class="space-y-1.5">
+                            @foreach ($recommendation->instructions as $instruction)
+                                <li class="text-[11px] text-[#89948B] leading-relaxed">
+                                    •
+                                    {{ is_array($instruction) ? $instruction['step'] ?? json_encode($instruction) : $instruction }}
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                @if ($recommendation->safety_notes)
+                    <p class="text-[10px] text-[#A47E68] mt-3 leading-relaxed">
+                        Note: {{ $recommendation->safety_notes }}
+                    </p>
+                @endif
+
+                <div class="mt-5 pt-4 border-t border-[#EDF0EC]">
+                    <p class="text-[10px] text-[#78947B] font-medium">
+                        {{ $recommendation->category->name ?? 'Suggested activity' }}
+                    </p>
                 </div>
 
-                <span class="text-[10px] font-medium text-[#8B8967] bg-[#F5F4EF] px-3 py-1.5 rounded-full">
-                    5–10 minutes
-                </span>
-            </div>
 
-            <h3 class="text-sm font-semibold text-[#263B32] mt-5">
-                Gentle movement
-            </h3>
+                {{-- Individual Feedback --}}
+                <div class="mt-5 pt-4 border-t border-[#E9EDE8]">
 
-            <p class="text-xs text-[#89948B] mt-2 leading-relaxed">
-                Try a short walk or gentle stretching to take a break
-                from sitting for too long.
-            </p>
+                    <h3 class="text-xs font-semibold text-[#263B32]">
+                        How helpful was this activity?
+                    </h3>
 
-            <div class="mt-5 pt-4 border-t border-[#EDF0EC]">
-                <p class="text-[10px] text-[#78947B] font-medium">
-                    Suggested activity
-                </p>
-            </div>
-        </article>
+                    <p class="text-[11px] text-[#929B93] mt-1">
+                        Your feedback helps us improve future recommendations.
+                    </p>
 
+                    @php
+                        $feedback = $item->feedback->first();
+                    @endphp
 
-        {{-- ACTIVITY 3 --}}
-        <article class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
-            <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-[#F3ECE8] flex items-center justify-center">
-                    <span class="text-xl text-[#A47E68]">☼</span>
+                    @if ($feedback)
+                        <p class="text-[11px] text-[#587A60] mt-2">
+                            Your feedback:
+                            {{ ucfirst(str_replace('_', ' ', $feedback->rating)) }}
+                        </p>
+                    @endif
+
+                    <form action="{{ route('wellbeing.employee.feedback.store', $item->id) }}" method="POST"
+                        class="mt-4">
+                        @csrf
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="submit" name="rating" value="helpful"
+                                class="rounded-xl border border-[#C9D8CA] bg-[#EDF3EC] px-3 py-2 text-xs font-medium text-[#587A60] hover:bg-[#E3EDE2] transition">
+                                Helpful
+                            </button>
+
+                            <button type="submit" name="rating" value="partial"
+                                class="rounded-xl border border-[#E5EAE4] px-3 py-2 text-xs font-medium text-[#718078] hover:bg-[#F7F9F6] transition">
+                                Somewhat helpful
+                            </button>
+
+                            <button type="submit" name="rating" value="not_helpful"
+                                class="rounded-xl border border-[#E5EAE4] px-3 py-2 text-xs font-medium text-[#718078] hover:bg-[#F7F9F6] transition">
+                                Not helpful
+                            </button>
+
+                            <button type="submit" name="rating" value="not_tried"
+                                class="rounded-xl border border-[#E5EAE4] px-3 py-2 text-xs font-medium text-[#718078] hover:bg-[#F7F9F6] transition">
+                                Not tried yet
+                            </button>
+                        </div>
+
+                        <textarea name="comment" rows="2" maxlength="1000" placeholder="Optional: Share your thoughts..."
+                            class="w-full mt-3 rounded-xl border border-[#E5EAE4] px-3 py-2 text-xs text-[#263B32] placeholder-[#929B93] focus:outline-none focus:border-[#78947B]">{{ $feedback->comment ?? '' }}</textarea>
+
+                    </form>
                 </div>
 
-                <span class="text-[10px] font-medium text-[#A47E68] bg-[#F8F2EE] px-3 py-1.5 rounded-full">
-                    3–5 minutes
-                </span>
-            </div>
 
-            <h3 class="text-sm font-semibold text-[#263B32] mt-5">
-                Mindful breathing
-            </h3>
+            </article>
 
-            <p class="text-xs text-[#89948B] mt-2 leading-relaxed">
-                Take a few comfortable, unhurried breaths.
-                Focus on the present moment.
-            </p>
+        @empty
 
-            <div class="mt-5 pt-4 border-t border-[#EDF0EC]">
-                <p class="text-[10px] text-[#78947B] font-medium">
-                    Suggested activity
-                </p>
-            </div>
-        </article>
-
-
-        {{-- ACTIVITY 4 --}}
-        <article class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
-            <div class="flex items-start justify-between">
-                <div class="w-11 h-11 rounded-xl bg-[#EDF0F3] flex items-center justify-center">
-                    <span class="text-xl text-[#72869A]">♡</span>
+            <div class="md:col-span-2 bg-white border border-[#E9EDE8] rounded-2xl p-8 text-center">
+                <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mx-auto mb-4">
+                    <span class="text-xl text-[#78947B]">✧</span>
                 </div>
 
-                <span class="text-[10px] font-medium text-[#72869A] bg-[#F0F3F6] px-3 py-1.5 rounded-full">
-                    5 minutes
-                </span>
-            </div>
+                <p class="text-xs font-semibold text-[#526257]">
+                    No recommendations available yet
+                </p>
 
-            <h3 class="text-sm font-semibold text-[#263B32] mt-5">
-                Personal reflection
-            </h3>
-
-            <p class="text-xs text-[#89948B] mt-2 leading-relaxed">
-                Take a moment to recognize something positive
-                from your day.
-            </p>
-
-            <div class="mt-5 pt-4 border-t border-[#EDF0EC]">
-                <p class="text-[10px] text-[#78947B] font-medium">
-                    Suggested activity
+                <p class="text-[11px] text-[#9AA39B] mt-2 leading-relaxed">
+                    We could not find a suitable activity for this check-in.
+                    Please try again later.
                 </p>
             </div>
-        </article>
+
+        @endforelse
 
     </section>
 
 
+
     {{-- FEEDBACK --}}
-    <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 mb-8">
+
+    {{-- <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 mb-8">
 
         <h2 class="text-sm font-semibold text-[#263B32]">
             How helpful are these suggestions?
@@ -182,26 +204,41 @@
             Your feedback helps us improve future recommendations.
         </p>
 
-        <div class="flex flex-wrap gap-3 mt-5">
+        @if (session('success'))
+            <p class="text-xs text-[#587A60] mt-3">
+                {{ session('success') }}
+            </p>
+        @endif
 
-            <button type="button"
-                class="rounded-xl border border-[#E5EAE4] px-4 py-2.5 text-xs font-medium text-[#718078] hover:bg-[#F7F9F6] transition">
-                Not helpful
-            </button>
+        @if ($recommendations->isNotEmpty())
+            <form action="{{ route('wellbeing.employee.feedback.store', $recommendations->first()->id) }}" method="POST"
+                class="flex flex-wrap gap-3 mt-5">
+                @csrf
 
-            <button type="button"
-                class="rounded-xl border border-[#E5EAE4] px-4 py-2.5 text-xs font-medium text-[#718078] hover:bg-[#F7F9F6] transition">
-                Somewhat helpful
-            </button>
+                <button type="submit" name="rating" value="not_helpful"
+                    class="rounded-xl border border-[#E5EAE4] px-4 py-2.5 text-xs font-medium text-[#718078] hover:bg-[#F7F9F6] transition">
+                    Not helpful
+                </button>
 
-            <button type="button"
-                class="rounded-xl border border-[#C9D8CA] bg-[#EDF3EC] px-4 py-2.5 text-xs font-semibold text-[#587A60] hover:bg-[#E3EDE2] transition">
-                Helpful
-            </button>
+                <button type="submit" name="rating" value="partial"
+                    class="rounded-xl border border-[#E5EAE4] px-4 py-2.5 text-xs font-medium text-[#718078] hover:bg-[#F7F9F6] transition">
+                    Somewhat helpful
+                </button>
 
-        </div>
+                <button type="submit" name="rating" value="helpful"
+                    class="rounded-xl border border-[#C9D8CA] bg-[#EDF3EC] px-4 py-2.5 text-xs font-semibold text-[#587A60] hover:bg-[#E3EDE2] transition">
+                    Helpful
+                </button>
 
-    </section>
+                <button type="submit" name="rating" value="not_tried"
+                    class="rounded-xl border border-[#E5EAE4] px-4 py-2.5 text-xs font-medium text-[#718078] hover:bg-[#F7F9F6] transition">
+                    Not tried yet
+                </button>
+            </form>
+        @endif
+
+    </section> --}}
+
 
 
     {{-- FOOTER --}}

@@ -234,6 +234,10 @@
 
                 </button>
             </div>
+
+            <input type="hidden" name="dominant_expression" id="dominantExpression">
+            <input type="hidden" name="confidence" id="faceConfidence">
+            <input type="hidden" name="detected_at" id="detectedAt">
         </form>
     </section>
 @endsection
@@ -822,5 +826,36 @@
         // Hentikan kamera ketika meninggalkan halaman.
         window.addEventListener('pagehide', stopCamera);
 
+
+        const faceForm = document.querySelector(
+            'form[action*="face-analysis"]'
+        );
+
+        faceForm.addEventListener('submit', function(event) {
+            const consent = faceForm.querySelector(
+                'input[name="camera_consent"]'
+            );
+
+            if (!consent.checked) {
+                return;
+            }
+
+            const metadata = buildFaceAnalysisMetadata();
+
+            if (!metadata) {
+                event.preventDefault();
+                alert('Pastikan wajah terdeteksi sebelum melanjutkan.');
+                return;
+            }
+
+            document.getElementById('dominantExpression').value =
+                metadata.expression;
+
+            document.getElementById('faceConfidence').value =
+                metadata.confidence;
+
+            document.getElementById('detectedAt').value =
+                metadata.detected_at;
+        });
     });
 </script>
