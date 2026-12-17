@@ -68,12 +68,13 @@ Route::prefix('employee')
         Route::post('/assessment', [AssessmentController::class, 'store'])
             ->name('assessment.store');
 
-        Route::post('/checkin/{checkin}/face-analysis', [FaceAnalysisController::class, 'store'])
-            ->name('face-analysis.store');
-
-
+        // Halaman analisis memakai FaceExpressionManager (pipeline ViatMap) di browser.
         Route::get('/face-analysis', [FaceAnalysisController::class, 'index'])
             ->name('face-analysis');
+
+        // Hasil klasifikasi VGG19 dikirim sebagai metadata, bukan rekaman video.
+        Route::post('/checkin/{checkin}/face-analysis', [FaceAnalysisController::class, 'store'])
+            ->name('face-analysis.store');
 
 
         Route::get('/recommendation', [RecommendationController::class, 'index'])

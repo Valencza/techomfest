@@ -18,6 +18,7 @@
         "tailwindcss": "^3.4.19"
     },
     "dependencies": {
+        "@tensorflow/tfjs": "^4.22.0",
         "face-api.js": "^0.22.2"
     }
 }

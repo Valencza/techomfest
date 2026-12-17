@@ -5,9 +5,11 @@ export default class FaceExpressionDetector {
             scoreThreshold: options.scoreThreshold ?? 0.5,
         });
 
-        this.minConfidenceToAccept = options.minConfidenceToAccept ?? 0.3;
+        this.minConfidenceToAccept =
+            options.minConfidenceToAccept ?? 0.3;
 
-        this.modelPath = options.modelPath ?? "/models/vgg/model.json";
+        this.modelPath =
+            options.modelPath ?? "/models/vgg/model.json";
 
         this.labels = options.labels ?? [
             "angry",
@@ -25,17 +27,36 @@ export default class FaceExpressionDetector {
     async loadModel() {
         if (this._model) return;
 
-        try {
-            this._model = await tf.loadLayersModel(this.modelPath);
-            console.log(
-                "[FaceExpressionDetector] VGG model loaded:",
-                this.modelPath,
-            );
-        } catch (e) {
-            console.error("[FaceExpressionDetector] loadModel error:", e);
+        const tfjs = window.tf;
+
+        if (typeof tfjs?.loadLayersModel !== "function") {
             throw new Error(
-                "Model ekspresi gagal dimuat. Cek path model.json dan file .bin.",
+                "TensorFlow.js Layers belum tersedia pada face-api.js."
             );
+        }
+
+        try {
+            console.log("[VGG19] Loading:", this.modelPath);
+
+            // Gunakan backend CPU untuk TensorFlow.js VGG19.
+
+            this._model = await tfjs.loadLayersModel(
+                this.modelPath
+            );
+
+            console.log("[VGG19] Successfully loaded");
+            console.log(
+                "[VGG19] Input:",
+                this._model.inputs[0].shape
+            );
+            console.log(
+                "[VGG19] Output:",
+                this._model.outputs[0].shape
+            );
+
+        } catch (error) {
+            console.error("[VGG19] Loading failed:", error);
+            throw error;
         }
     }
 
@@ -52,19 +73,45 @@ export default class FaceExpressionDetector {
             return null;
         }
 
-        const result = await faceapi
-            .detectSingleFace(videoElement, this.detectorOptions)
-            .withFaceLandmarks();
+        const startTime = performance.now();
 
-        if (!result) return null;
+        // Landmark tidak digunakan dalam crop atau klasifikasi.
+        const result = await faceapi.detectSingleFace(
+            videoElement,
+            this.detectorOptions
+        );
 
-        const canvas = this._cropFace(videoElement, result.detection.box);
+        if (!result) {
+            console.log("[Detection] No face detected");
+            return null;
+        }
+
+        const canvas = this._cropFace(
+            videoElement,
+            result.box
+        );
+
         const expressions = await this._classify(canvas);
 
-        const { name: dominant, confidence } =
-            this.getDominantExpression(expressions);
+        const {
+            name: dominant,
+            confidence,
+        } = this.getDominantExpression(expressions);
 
-        console.log("[FaceExpressionDetector] dominant:", dominant, confidence);
+        console.table(
+            Object.entries(expressions).map(([label, value]) => ({
+                expression: label,
+                confidence: (value * 100).toFixed(2) + "%",
+            }))
+        );
+
+        console.log("[Detection] Dominant:", dominant, confidence);
+
+        console.log(
+            "[Detection] Total duration:",
+            (performance.now() - startTime).toFixed(2),
+            "ms"
+        );
 
         if (confidence < this.minConfidenceToAccept) {
             return {
@@ -73,7 +120,7 @@ export default class FaceExpressionDetector {
                 confidence,
                 rejected: true,
                 reason: "low-confidence",
-                box: result.detection.box,
+                box: result.box,
             };
         }
 
@@ -82,14 +129,14 @@ export default class FaceExpressionDetector {
             dominant,
             confidence,
             rejected: false,
-            box: result.detection.box,
-            // edit
+            box: result.box,
             faceCanvas: canvas,
         };
     }
 
     _cropFace(videoElement, box) {
         const canvas = document.createElement("canvas");
+
         canvas.width = 48;
         canvas.height = 48;
 
@@ -100,45 +147,74 @@ export default class FaceExpressionDetector {
 
         const x = Math.max(0, box.x);
         const y = Math.max(0, box.y);
-        const width = Math.min(videoWidth - x, box.width);
-        const height = Math.min(videoHeight - y, box.height);
+
+        const width = Math.min(
+            videoWidth - x,
+            box.width
+        );
+
+        const height = Math.min(
+            videoHeight - y,
+            box.height
+        );
 
         if (width <= 0 || height <= 0) {
             return canvas;
         }
 
-        ctx.drawImage(videoElement, x, y, width, height, 0, 0, 48, 48);
+        ctx.drawImage(
+            videoElement,
+            x,
+            y,
+            width,
+            height,
+            0,
+            0,
+            48,
+            48
+        );
 
         return canvas;
     }
 
     async _classify(canvas) {
-        const tensor = tf.tidy(() => {
-            const rgb = tf.browser.fromPixels(canvas).toFloat();
-            const bgr = rgb.reverse(-1);
-            const normalized = bgr.div(255.0);
-            return normalized.expandDims(0);
-        });
+        const tfjs = window.tf;
 
-        // disini menggunakan model VGG untuk memprediksi ekspresi wajah
-        const predTensor = this._model.predict(tensor);
-        const predictions = await predTensor.data();
+        if (!tfjs) {
+            throw new Error("TensorFlow.js belum tersedia.");
+        }
 
-        tensor.dispose();
-        predTensor.dispose();
+        let tensor = null;
+        let predTensor = null;
 
-        const result = {};
-        this.labels.forEach((label, i) => {
-            result[label] = predictions[i] ?? 0;
-        });
+        try {
+            tensor = tfjs.tidy(() => {
+                const rgb = tfjs.browser
+                    .fromPixels(canvas)
+                    .toFloat();
 
-        console.log(
-            "[FaceExpressionDetector] Raw predictions:",
-            Array.from(predictions),
-        );
-        console.log("[FaceExpressionDetector] Mapped result:", result);
+                const bgr = rgb.reverse(-1);
+                const normalized = bgr.div(255.0);
 
-        return result;
+                return normalized.expandDims(0);
+            });
+
+            predTensor = this._model.predict(tensor);
+
+            const predictions = await predTensor.data();
+
+            const result = {};
+
+            this.labels.forEach((label, index) => {
+                result[label] = predictions[index] ?? 0;
+            });
+
+            return result;
+
+        } finally {
+            tensor?.dispose();
+            predTensor?.dispose();
+        }
     }
 
     getDominantExpression(expressions) {

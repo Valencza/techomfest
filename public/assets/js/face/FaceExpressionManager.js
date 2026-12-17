@@ -6,51 +6,88 @@ export default class FaceExpressionManager {
     constructor(config) {
         this.video = config.videoElement;
         this.modelPath = config.modelPath ?? "/models";
-        this.expressionModelPath = config.expressionModelPath ?? "/models/vgg/model.json";
+        this.expressionModelPath =
+            config.expressionModelPath ?? "/models/vgg/model.json";
 
         this.onResult = config.onResult ?? (() => {});
         this.onError = config.onError ?? ((err) => console.error(err));
 
         this.intervalMs = config.intervalMs ?? 700;
+
         this._timer = null;
         this._busy = false;
+        this._running = false;
 
         this.loader = new FaceLoader(this.modelPath);
-        this.camera = new FaceCamera(this.video, config.cameraConstraints);
+        this.camera = new FaceCamera(
+            this.video,
+            config.cameraConstraints
+        );
+
         this.detector = new FaceExpressionDetector({
             ...config.detectorOptions,
             modelPath: this.expressionModelPath,
         });
+
+        this._modelPromise = null;
     }
 
-    async init() {
-        await this.loader.load();
-        await this.detector.loadModel();
+    async startCamera() {
         await this.camera.start();
     }
 
-    start() {
-        if (this._timer) return;
+    async loadModels() {
+        await this.loader.load();
+        await this.detector.loadModel();
+    }
 
-        this._timer = setInterval(async () => {
-            if (this._busy) return;
+    async init() {
+        await this.loadModels();
+        await this.startCamera();
+    }
 
-            this._busy = true;
+    async _detect() {
+        if (!this._running || this._busy) return;
 
-            try {
-                const res = await this.detector.detect(this.video);
-                this.onResult(res);
-            } catch (err) {
-                this.onError(err);
-            } finally {
-                this._busy = false;
+        this._busy = true;
+
+        try {
+            const result = await this.detector.detect(this.video);
+
+            if (this._running) {
+                this.onResult(result);
             }
-        }, this.intervalMs);
+        } catch (error) {
+            if (this._running) {
+                this.onError(error);
+            }
+        } finally {
+            this._busy = false;
+
+            // Jadwalkan pemeriksaan berikutnya setelah proses selesai.
+            if (this._running) {
+                this._timer = setTimeout(
+                    () => this._detect(),
+                    this.intervalMs
+                );
+            }
+        }
+    }
+
+    start() {
+        if (this._running) return;
+
+        this._running = true;
+
+        // Deteksi pertama langsung dijalankan.
+        this._detect();
     }
 
     stop() {
+        this._running = false;
+
         if (this._timer) {
-            clearInterval(this._timer);
+            clearTimeout(this._timer);
             this._timer = null;
         }
 

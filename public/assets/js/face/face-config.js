@@ -75,30 +75,36 @@ export function ensureFaceBackend() {
 
     backendPromise = (async () => {
         await waitForFaceApi();
-        const tf = window.faceapi.tf;
-        window.tf = tf;
+        const faceTf = window.tf;
 
-        const v = tf.version || {};
+        const v = faceTf.version || {};
         const wasmVer = v["tfjs-backend-wasm"] || v.tfjs || "4.22.0";
         const wasmPath = `${DEFAULT_FACE_CONFIG.wasmCdnBase}${wasmVer}/dist/`;
 
         const setPaths =
-            tf.setWasmPaths ||
-            tf.wasm?.setWasmPaths ||
-            window.tf?.wasm?.setWasmPaths;
+            faceTf.setWasmPaths ||
+            faceTf.wasm?.setWasmPaths;
         if (setPaths) {
             setPaths(wasmPath);
         }
 
         for (const backend of ["webgl", "wasm", "cpu"]) {
             try {
-                if (await tf.setBackend(backend)) {
-                    await tf.ready();
-                    console.log("Backend aktif:", tf.getBackend());
+                if (await faceTf.setBackend(backend)) {
+                    await faceTf.ready();
+        
+                    console.log(
+                        "Backend aktif:",
+                        faceTf.getBackend()
+                    );
+        
                     return backend;
                 }
             } catch (e) {
-                console.warn(`Backend ${backend} gagal, coba berikutnya`, e);
+                console.warn(
+                    `Backend ${backend} gagal, coba berikutnya`,
+                    e
+                );
             }
         }
         throw new Error(
@@ -193,6 +199,7 @@ export class ExamFaceController {
 
     async start() {
         if (this.state.isStarting || this.state.isReady) return true;
+
         if (this.state.retryCount >= this.config.maxRetry) {
             this.showAlert("Camera failed after maximum retry", "danger");
             return false;
@@ -201,6 +208,7 @@ export class ExamFaceController {
         try {
             this.state.isStarting = true;
             this.state.retryCount++;
+
             this.showLoader();
 
             if (this.manager) {
@@ -208,67 +216,70 @@ export class ExamFaceController {
                 this.manager = null;
             }
 
+            // 1. Import Manager
             const { default: FaceExpressionManager } =
                 await import("/assets/js/face/FaceExpressionManager.js");
-            await waitForFaceApi();
+
+            // 2. Terapkan zoom
             applySavedCameraZoom(
                 this.videoEl,
                 this.zoomEl,
                 this.extraVideoTransform,
             );
 
+            // 3. Buat Manager tanpa menunggu Face API
             this.manager = new FaceExpressionManager({
                 videoElement: this.videoEl,
                 modelPath: this.config.modelPath,
                 expressionModelPath: this.config.expressionModelPath,
                 intervalMs: this.config.intervalMs,
-                saveIntervalMs: this.config.saveIntervalMs,
-                saveOnChangeOnly: this.config.saveOnChangeOnly,
-                maxRetry: this.config.maxRetry,
+
                 detectorOptions: {
                     inputSize: this.config.inputSize,
                     scoreThreshold: this.config.scoreThreshold,
                     minConfidenceToAccept: this.config.minConfidence,
                 },
+
                 onResult: (res) => this.#handleResult(res),
+
                 onError: (err) => {
                     console.error("[FaceCamera Error]", err);
                     this.showAlert("Camera error", "danger");
                 },
             });
 
-            await ensureFaceBackend();
-            await this.manager.init();
-
-            this.state.isReady = true;
-            this.state.isStarting = false;
-            this.state.retryCount = 0;
+            // 4. NYALAKAN KAMERA TERLEBIH DAHULU
+            await this.manager.startCamera();
 
             this.hideLoader();
+            this.showAlert("Camera aktif. Memuat model...", "info");
+
+            // 5. Baru tunggu Face API dan backend
+            await waitForFaceApi();
+            await ensureFaceBackend();
+            await this.manager.loadModels();
+
+            // 6. Mulai analisis
+            this.state.isReady = true;
+            this.state.isStarting = false;
             this.manager.start();
-            this.showAlert("Camera enabled", "success");
+
+            this.showAlert("Face analysis ready", "success");
+
             return true;
+
         } catch (err) {
             console.error("[FaceCamera Init Failed]", err);
+
+            this.manager?.stop();
+            this.manager = null;
+
             this.state.isReady = false;
             this.state.isStarting = false;
+
             this.hideLoader();
             this.showAlert("Failed to start camera", "danger");
 
-            if (window.Swal) {
-                Swal.fire({
-                    icon: "warning",
-                    title: "Camera Access Needed",
-                    html: "Please allow camera access to continue.<br>",
-                    cancelButtonText: "Close",
-                    confirmButtonText: "Refresh",
-                    showCancelButton: true,
-                    allowOutsideClick: false,
-                    reverseButtons: true,
-                }).then((res) => {
-                    if (res.isConfirmed) location.reload();
-                });
-            }
             return false;
         }
     }

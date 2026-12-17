@@ -58,21 +58,29 @@ class FaceAnalysisController extends Controller
         if ($request->boolean('camera_consent')) {
 
             $validated = $request->validate([
-                'dominant_expression' => 'required|string|max:50',
+                'dominant_expression' => 'required|string|in:angry,disgust,fear,happy,neutral,sad,surprise',
                 'confidence' => 'required|numeric|min:0|max:1',
                 'detected_at' => 'required|date',
+                'expression_scores' => 'required|json',
+                'sample_count' => 'required|integer|min:1',
             ]);
+
+            $expressionScores = json_decode($validated['expression_scores'], true);
+
+            if (!is_array($expressionScores)) {
+                return back()
+                    ->withErrors(['expression_scores' => 'Data skor ekspresi tidak valid.'])
+                    ->withInput();
+            }
 
             FaceAnalysis::updateOrCreate(
                 ['checkin_id' => $checkin->id],
                 [
                     'dominant_expression' => $validated['dominant_expression'],
                     'confidence' => $validated['confidence'],
-                    'expression_scores' => [
-                        $validated['dominant_expression'] => $validated['confidence'],
-                    ],
-                    'sample_count' => 1,
-                    'model_version' => 'face-api.js',
+                    'expression_scores' => $expressionScores,
+                    'sample_count' => $validated['sample_count'],
+                    'model_version' => 'VGG19 + TinyFaceDetector + FaceLandmark68Net',
                     'analyzed_at' => $validated['detected_at'],
                 ]
             );

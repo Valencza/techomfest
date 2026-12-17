@@ -11,12 +11,12 @@ export default class FaceLoader {
             throw new Error("face-api.js belum ter-load.");
         }
 
-        await Promise.all([
-            faceapi.nets.tinyFaceDetector.loadFromUri(this.modelPath),
-            faceapi.nets.faceLandmark68Net.loadFromUri(this.modelPath),
-            // faceExpressionNet → DIHAPUS, diganti VGG19
-        ]);
+        await faceapi.nets.tinyFaceDetector.loadFromUri(
+            this.modelPath
+        );
 
         this._loaded = true;
+
+        console.log("[FaceLoader] TinyFaceDetector loaded");
     }
 }
