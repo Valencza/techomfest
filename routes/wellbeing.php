@@ -155,4 +155,13 @@ Route::prefix('organization-admin')
 
         Route::put('/settings', [SettingController::class, 'update'])
             ->name('settings.update');
+
+
+        Route::resource(
+            'organizations',
+            OrganizationController::class
+        )->except(['show']);
+
+        Route::resource('departments', DepartmentController::class)
+            ->except(['show']);
     });

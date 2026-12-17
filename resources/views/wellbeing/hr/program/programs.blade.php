@@ -585,7 +585,7 @@
                 );
             });
         }
-
+        
         function closeProgramModal() {
             const modal = document.getElementById('programModal');
             const panel = document.getElementById('programModalPanel');
