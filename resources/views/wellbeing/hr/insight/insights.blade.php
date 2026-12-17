@@ -4,7 +4,6 @@
 @section('page-title', 'Organization Insights')
 
 @section('content')
-
     {{-- PAGE HEADER --}}
     <section class="mb-8">
         <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78947B] mb-2">
@@ -30,11 +29,8 @@
             </div>
         </div>
     </section>
-
-
     {{-- INSIGHT SUMMARY --}}
     <section class="bg-[#E8EFE7] rounded-2xl p-6 sm:p-8 mb-8 relative overflow-hidden">
-
         <div class="relative z-10 max-w-2xl">
             <div class="inline-flex items-center gap-2 bg-white/70 rounded-full px-3 py-1.5 mb-5">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
@@ -56,13 +52,10 @@
 
         <div class="absolute -right-12 -bottom-24 w-64 h-64 rounded-full border-[35px] border-white/20 hidden sm:block">
         </div>
-
     </section>
-
 
     {{-- KEY METRICS --}}
     <section class="mb-8">
-
         <div class="mb-5">
             <h2 class="text-base font-semibold text-[#263B32]">
                 Key indicators
@@ -74,7 +67,6 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-
             {{-- WELLBEING SCORE --}}
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
@@ -87,7 +79,9 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $totalAssessments > 0 ? $wellbeingIndex : '—' }}
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Aggregated indicator
@@ -107,7 +101,9 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $participationRate }}%
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Employee check-in participation
@@ -127,7 +123,9 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $totalAssessments > 0 ? $positiveMoodRate . '%' : '—' }}
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Aggregated mood distribution
@@ -147,24 +145,22 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $activeDepartments }}
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Departments with available data
                 </p>
             </div>
-
         </div>
-
     </section>
 
 
     {{-- MOOD AND PARTICIPATION --}}
     <section class="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-8">
-
         {{-- MOOD TRENDS --}}
         <div class="bg-white border border-[#E9EDE8] rounded-2xl p-6">
-
             <div class="flex items-start justify-between mb-6">
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
@@ -180,30 +176,52 @@
                     Monthly
                 </span>
             </div>
+            <div class="h-[220px] overflow-y-auto px-4 py-3 bg-[#F8FAF7] rounded-xl">
+                @if ($moodTrends->isNotEmpty())
+                    <div class="space-y-3">
+                        @foreach ($moodTrends as $trend)
+                            <div
+                                class="flex items-center justify-between gap-4 p-3 rounded-lg bg-white border border-[#E9EDE8]">
+                                <div>
+                                    <p class="text-xs font-semibold text-[#526257]">
+                                        {{ \Carbon\Carbon::parse($trend->date)->format('d M Y') }}
+                                    </p>
+                                    <p class="text-[10px] text-[#929B93] mt-1">
+                                        {{ $trend->total }} assessments
+                                    </p>
+                                </div>
 
-            <div class="h-[220px] flex flex-col items-center justify-center text-center px-4 bg-[#F8FAF7] rounded-xl">
+                                <div class="text-right">
+                                    <p class="text-[10px] text-[#929B93]">Average mood</p>
+                                    <p class="text-sm font-semibold text-[#78947B]">
+                                        {{ number_format($trend->mood, 1) }} / 5
+                                    </p>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="h-full flex flex-col items-center justify-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-[#EDF3EC] flex items-center justify-center mb-3">
+                            <span class="text-xl text-[#78947B]">⌁</span>
+                        </div>
 
-                <div class="w-12 h-12 rounded-full bg-[#EDF3EC] flex items-center justify-center mb-3">
-                    <span class="text-xl text-[#78947B]">⌁</span>
-                </div>
+                        <p class="text-xs font-semibold text-[#526257]">
+                            No mood trend data available
+                        </p>
 
-                <p class="text-xs font-semibold text-[#526257]">
-                    No mood trend data available
-                </p>
-
-                <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
-                    Mood trends will be displayed when sufficient
-                    aggregated check-in data is available.
-                </p>
-
+                        <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
+                            Mood trends will be displayed when sufficient
+                            aggregated check-in data is available.
+                        </p>
+                    </div>
+                @endif
             </div>
-
         </div>
 
 
         {{-- PARTICIPATION ANALYSIS --}}
         <div class="bg-white border border-[#E9EDE8] rounded-2xl p-6">
-
             <div class="mb-6">
                 <h2 class="text-sm font-semibold text-[#263B32]">
                     Participation analysis
@@ -213,34 +231,37 @@
                     Employee engagement with wellbeing check-ins
                 </p>
             </div>
-
-            <div class="h-[220px] flex flex-col items-center justify-center text-center px-4 bg-[#F8FAF7] rounded-xl">
-
+            <div class="h-[220px] flex flex-col items-center justify-center px-5 bg-[#F8FAF7] rounded-xl">
                 <div class="w-12 h-12 rounded-full bg-[#F1F0E9] flex items-center justify-center mb-3">
                     <span class="text-xl text-[#8B8967]">◷</span>
                 </div>
 
-                <p class="text-xs font-semibold text-[#526257]">
-                    No participation data available
+                <p class="text-2xl font-semibold text-[#263B32]">
+                    {{ $participationRate }}%
                 </p>
 
-                <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
-                    Participation statistics will appear here
-                    once check-in records are available.
+                <p class="text-xs font-semibold text-[#526257] mt-2">
+                    Employee participation
                 </p>
 
+                <p class="text-[11px] text-[#9AA39B] mt-2 text-center leading-relaxed">
+                    {{ $participatingEmployees }} of {{ $totalEmployees }} active employees
+                    participated in wellbeing check-ins during the last 30 days.
+                </p>
+
+                <div class="w-full max-w-[250px] h-2 rounded-full bg-[#E5EAE3] overflow-hidden mt-4">
+                    <div class="h-full bg-[#A4B99F] rounded-full transition-all duration-500"
+                        style="width: {{ min($participationRate, 100) }}%">
+                    </div>
+                </div>
             </div>
-
         </div>
-
     </section>
 
 
     {{-- DEPARTMENT COMPARISON --}}
     <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 mb-8">
-
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-
             <div>
                 <h2 class="text-sm font-semibold text-[#263B32]">
                     Department comparison
@@ -254,13 +275,10 @@
             <span class="text-[10px] font-medium text-[#78947B] bg-[#EDF3EC] rounded-full px-3 py-1.5 w-fit">
                 Organization-wide
             </span>
-
         </div>
 
         <div class="overflow-x-auto">
-
             <table class="w-full min-w-[560px] text-left">
-
                 <thead>
                     <tr class="border-b border-[#EDF0EC]">
                         <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
@@ -281,54 +299,72 @@
                     </tr>
                 </thead>
 
-                <tbody>
-
-                    @php
-                        $departments = ['Human Resources', 'Information Technology', 'Finance', 'Operations'];
-                    @endphp
-
-                    @foreach ($departments as $department)
-                        <tr class="border-b border-[#F0F2EF] last:border-0">
-
-                            <td class="py-4 text-xs font-medium text-[#526257]">
-                                {{ $department }}
+                <tbody class="divide-y divide-[#E9EDE8]">
+                    @forelse ($departmentComparison as $department)
+                        @php
+                            $index = $department->wellbeing_index;
+                        @endphp
+                        <tr class="hover:bg-[#F8FAF7] transition-colors">
+                            <td class="px-5 py-4">
+                                <p class="text-xs font-semibold text-[#263B32]">
+                                    {{ $department->department_name }}
+                                </p>
                             </td>
 
-                            <td class="py-4 text-xs text-[#929B93]">
-                                —
+                            <td class="px-5 py-4 text-center">
+                                <p class="text-xs font-medium text-[#526257]">
+                                    {{ number_format($department->participation_rate, 1) }}%
+                                </p>
                             </td>
 
-                            <td class="py-4 text-xs text-[#929B93]">
-                                —
+                            <td class="px-5 py-4 text-center">
+                                <p class="text-xs font-semibold text-[#78947B]">
+                                    {{ $index !== null ? number_format($index, 1) : '—' }}
+                                </p>
                             </td>
 
-                            <td class="py-4">
-                                <span
-                                    class="inline-flex items-center gap-1.5 text-[10px] text-[#929B93] bg-[#F3F5F2] rounded-full px-3 py-1">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-[#AAB3AA]"></span>
-                                    No data
-                                </span>
+                            <td class="px-5 py-4 text-center">
+                                @if ($index !== null && $index >= 75)
+                                    <span
+                                        class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#E8F2E6] text-[#5E805B]">
+                                        Positive
+                                    </span>
+                                @elseif ($index !== null && $index >= 50)
+                                    <span
+                                        class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#F1F0E9] text-[#8B8967]">
+                                        Moderate
+                                    </span>
+                                @elseif ($index !== null)
+                                    <span
+                                        class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#F8EAE5] text-[#B17A68]">
+                                        Needs attention
+                                    </span>
+                                @else
+                                    <span
+                                        class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#F1F2EF] text-[#929B93]">
+                                        No data
+                                    </span>
+                                @endif
                             </td>
-
                         </tr>
-                    @endforeach
-
+                    @empty
+                        <tr>
+                            <td colspan="4" class="px-5 py-8 text-center text-xs text-[#9AA39B]">
+                                No department comparison data available yet.
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
-
             </table>
-
         </div>
-
         <p class="text-[10px] text-[#A0A9A1] mt-4">
             Department-level information is displayed only in aggregated form.
         </p>
-
     </section>
 
 
     {{-- KEY INSIGHTS --}}
     <section class="mb-8">
-
         <div class="mb-5">
             <h2 class="text-base font-semibold text-[#263B32]">
                 Key insights
@@ -340,16 +376,12 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-
             {{-- POSITIVE OBSERVATIONS --}}
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
-
                 <div class="flex items-center gap-3 mb-4">
-
                     <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
                         <span class="text-lg">✓</span>
                     </div>
-
                     <div>
                         <h3 class="text-xs font-semibold text-[#526257]">
                             Positive observations
@@ -359,26 +391,39 @@
                             Organizational strengths
                         </p>
                     </div>
-
                 </div>
+
 
                 <div class="bg-[#F8FAF7] rounded-xl p-4">
-                    <p class="text-xs font-medium text-[#526257]">
-                        No insights available yet
-                    </p>
+                    @forelse ($positiveInsights as $insight)
+                        <div
+                            class="flex items-start gap-3 {{ !$loop->first ? 'mt-3 pt-3 border-t border-[#E9EDE8]' : '' }}">
+                            <span class="text-sm text-[#78947B]">✓</span>
 
-                    <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
-                        Positive organizational patterns will be identified
-                        from aggregated wellbeing data.
-                    </p>
+                            <div>
+                                <p class="text-xs font-medium text-[#526257]">
+                                    {{ $insight }}
+                                </p>
+                                <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
+                                    Positive pattern identified from aggregated wellbeing data.
+                                </p>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-xs font-medium text-[#526257]">
+                            No insights available yet
+                        </p>
+
+                        <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
+                            Positive organizational patterns will be identified
+                            from aggregated wellbeing data.
+                        </p>
+                    @endforelse
                 </div>
-
             </div>
-
 
             {{-- AREAS FOR ATTENTION --}}
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
-
                 <div class="flex items-center gap-3 mb-4">
 
                     <div class="w-9 h-9 rounded-xl bg-[#F5EEE8] flex items-center justify-center text-[#A47E68]">
@@ -394,34 +439,42 @@
                             Potential improvement areas
                         </p>
                     </div>
-
                 </div>
-
                 <div class="bg-[#FAF8F6] rounded-xl p-4">
-                    <p class="text-xs font-medium text-[#526257]">
-                        No areas identified yet
-                    </p>
+                    @forelse ($attentionInsights as $insight)
+                        <div
+                            class="flex items-start gap-3 {{ !$loop->first ? 'mt-3 pt-3 border-t border-[#EDE5DF]' : '' }}">
+                            <span class="text-sm text-[#A47E68]">!</span>
 
-                    <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
-                        Areas that may require organizational attention
-                        will appear when sufficient data is available.
-                    </p>
+                            <div>
+                                <p class="text-xs font-medium text-[#526257]">
+                                    {{ $insight }}
+                                </p>
+
+                                <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
+                                    Potential improvement area identified from aggregated wellbeing data.
+                                </p>
+                            </div>
+                        </div>
+                    @empty
+                        <p class="text-xs font-medium text-[#526257]">
+                            No areas identified yet
+                        </p>
+
+                        <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
+                            Areas that may require organizational attention
+                            will appear when sufficient data is available.
+                        </p>
+                    @endforelse
                 </div>
-
             </div>
-
         </div>
-
     </section>
-
-
     {{-- PRIVACY NOTICE --}}
     <section class="bg-[#F3F6F2] border border-[#E3EAE1] rounded-xl p-4 flex items-start gap-3">
-
         <div class="w-8 h-8 shrink-0 rounded-lg bg-white flex items-center justify-center text-[#587A60]">
             <span class="text-base">♧</span>
         </div>
-
         <div>
             <p class="text-xs font-semibold text-[#526257]">
                 Privacy-first organizational insights
@@ -434,13 +487,10 @@
                 and are not accessible to HR.
             </p>
         </div>
-
     </section>
-
 
     {{-- FOOTER --}}
     <footer class="mt-9 pt-5 pb-3 border-t border-[#E9EDE8] flex flex-col sm:flex-row justify-between gap-2">
-
         <p class="text-[10px] text-[#A0A9A1]">
             © {{ date('Y') }} Wellbeing Assistant
         </p>
@@ -448,7 +498,5 @@
         <p class="text-[10px] text-[#A0A9A1]">
             Supporting a healthier workplace, together.
         </p>
-
     </footer>
-
 @endsection

@@ -1,11 +1,9 @@
-
 @extends('wellbeing.layouts.hr')
 
 @section('title', 'Wellbeing Reports')
 @section('page-title', 'Reports')
 
 @section('content')
-
     {{-- PAGE HEADER --}}
     <section class="mb-8">
         <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78947B] mb-2">
@@ -20,7 +18,6 @@
             Review and prepare organizational wellbeing reports.
         </p>
     </section>
-
 
     {{-- REPORT OVERVIEW --}}
     <section class="bg-[#E8EFE7] rounded-2xl p-6 sm:p-8 mb-8 relative overflow-hidden">
@@ -42,10 +39,9 @@
             </p>
         </div>
 
-        <div class="absolute -right-12 -bottom-24 w-64 h-64 rounded-full border-[35px] border-white/20 hidden sm:block"></div>
+        <div class="absolute -right-12 -bottom-24 w-64 h-64 rounded-full border-[35px] border-white/20 hidden sm:block">
+        </div>
     </section>
-
-
     {{-- REPORT SUMMARY --}}
     <section class="mb-8">
         <div class="mb-5">
@@ -59,7 +55,6 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
@@ -71,14 +66,13 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
-
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $totalReports }}
+                </p>
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Generated organization reports
                 </p>
             </div>
-
-
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
@@ -90,14 +84,14 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $availableReports }}
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Reports ready to access
                 </p>
             </div>
-
-
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
@@ -109,20 +103,18 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $lastGenerated ? \Carbon\Carbon::parse($lastGenerated)->format('d M Y') : '—' }}
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Most recent report date
                 </p>
             </div>
-
         </div>
     </section>
-
-
     {{-- REPORT GENERATOR --}}
     <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 mb-8">
-
         <div class="mb-6">
             <h2 class="text-sm font-semibold text-[#263B32]">
                 Generate a report
@@ -132,20 +124,14 @@
                 Select the report type and reporting period.
             </p>
         </div>
-
-        <form action="#" method="GET">
-
+        <form action="{{ route('wellbeing.hr.reports.generate') }}" method="GET">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
                 <div>
                     <label class="block text-xs font-medium text-[#526257] mb-2">
                         Report type
                     </label>
-
-                    <select
-                        name="report_type"
-                        class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3 text-sm text-[#526257] focus:outline-none focus:border-[#78947B]"
-                    >
+                    <select name="report_type"
+                        class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3 text-sm text-[#526257] focus:outline-none focus:border-[#78947B]">
                         <option value="">Select report type</option>
                         <option value="wellbeing">Wellbeing Summary</option>
                         <option value="participation">Participation Report</option>
@@ -154,50 +140,34 @@
                         <option value="program">Wellbeing Program Report</option>
                     </select>
                 </div>
-
-
                 <div>
                     <label class="block text-xs font-medium text-[#526257] mb-2">
                         Reporting period
                     </label>
-
-                    <select
-                        name="period"
-                        class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3 text-sm text-[#526257] focus:outline-none focus:border-[#78947B]"
-                    >
+                    <select name="period"
+                        class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3 text-sm text-[#526257] focus:outline-none focus:border-[#78947B]">
                         <option value="">Select reporting period</option>
                         <option value="monthly">Monthly</option>
                         <option value="quarterly">Quarterly</option>
                         <option value="yearly">Yearly</option>
                     </select>
                 </div>
-
             </div>
-
-
             <div class="flex flex-col sm:flex-row gap-3 mt-6">
-                <button
-                    type="button"
-                    disabled
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#263B32] px-5 py-3 text-xs font-semibold text-white opacity-50 cursor-not-allowed"
-                >
+                <button type="submit"
+                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#263B32] px-5 py-3 text-xs font-semibold text-white hover:bg-[#354D40] transition-colors">
                     <span>＋</span>
                     Generate report
                 </button>
 
                 <p class="flex items-center text-[11px] text-[#A0A9A1]">
-                    Report generation will be enabled after database integration.
+                    Generate an organizational report based on selected type and period.
                 </p>
             </div>
-
         </form>
-
     </section>
-
-
     {{-- REPORT HISTORY --}}
     <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 mb-8">
-
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
             <div>
                 <h2 class="text-sm font-semibold text-[#263B32]">
@@ -217,7 +187,6 @@
 
         <div class="overflow-x-auto">
             <table class="w-full min-w-[650px] text-left">
-
                 <thead>
                     <tr class="border-b border-[#EDF0EC]">
                         <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
@@ -239,32 +208,73 @@
                         <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
                             Status
                         </th>
+                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93] text-right">
+                            Action
+                        </th>
                     </tr>
                 </thead>
 
-                <tbody>
-                    <tr>
-                        <td colspan="5" class="py-12 text-center">
-                            <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mx-auto mb-3">
-                                <span class="text-xl text-[#78947B]">▤</span>
-                            </div>
+                <tbody class="divide-y divide-[#E9EDE8]">
+                    @forelse ($reports as $report)
+                        <tr class="hover:bg-[#F8FAF7] transition-colors">
+                            <td class="py-4 text-xs font-medium text-[#526257]">
+                                {{ ucfirst($report->report_type) }} Report
+                            </td>
 
-                            <p class="text-xs font-semibold text-[#526257]">
-                                No reports available
-                            </p>
+                            <td class="py-4 text-xs text-[#7D897F]">
+                                {{ ucfirst($report->report_type) }}
+                            </td>
 
-                            <p class="text-[11px] text-[#9AA39B] mt-2">
-                                Generated reports will appear here.
-                            </p>
-                        </td>
-                    </tr>
+                            <td class="py-4 text-xs text-[#7D897F]">
+                                {{ ucfirst($report->period) }}
+                            </td>
+
+                            <td class="py-4 text-xs text-[#7D897F]">
+                                {{ $report->generated_at ? $report->generated_at->format('d M Y') : '—' }}
+                            </td>
+
+                            <td class="py-4">
+                                <span
+                                    class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#E8F2E6] text-[#5E805B]">
+                                    {{ ucfirst($report->status) }}
+                                </span>
+                            </td>
+                            <td class="py-4 text-right">
+                                <a href="{{ route('wellbeing.hr.reports.show', $report->id) }}"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-[#DCE5DA] bg-white px-3 py-2 text-[11px] font-semibold text-[#587A60] transition hover:bg-[#EDF3EC]">
+
+                                    View Details
+
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M5 12h14" />
+                                        <path d="m12 5 7 7-7 7" />
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="py-12 text-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mx-auto mb-3">
+                                    <span class="text-xl text-[#78947B]">▤</span>
+                                </div>
+
+                                <p class="text-xs font-semibold text-[#526257]">
+                                    No reports available
+                                </p>
+
+                                <p class="text-[11px] text-[#9AA39B] mt-2">
+                                    Generated reports will appear here.
+                                </p>
+                            </td>
+                        </tr>
+                    @endforelse
                 </tbody>
-
             </table>
         </div>
-
     </section>
-
 
     {{-- PRIVACY NOTICE --}}
     <section class="bg-[#F3F6F2] border border-[#E3EAE1] rounded-xl p-4 flex items-start gap-3">
@@ -284,9 +294,7 @@
                 face-analysis results must never be included in HR reports.
             </p>
         </div>
-
     </section>
-
 
     {{-- FOOTER --}}
     <footer class="mt-9 pt-5 pb-3 border-t border-[#E9EDE8] flex flex-col sm:flex-row justify-between gap-2">
@@ -298,5 +306,4 @@
             Supporting a healthier workplace, together.
         </p>
     </footer>
-
 @endsection

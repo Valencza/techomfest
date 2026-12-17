@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -116,6 +115,18 @@ Route::prefix('hr')
 
         Route::post('/programs', [ProgramController::class, 'store'])
             ->name('programs.store');
+
+        Route::get('/reports/generate', [ReportController::class, 'generate'])
+            ->name('reports.generate');
+
+        Route::get('/reports/{report}/pdf', [ReportController::class, 'exportPdf'])
+            ->name('reports.pdf');
+
+        Route::get('/reports/{report}/detail', [ReportController::class, 'show'])
+            ->name('reports.show');
+
+        Route::post('/programs', [ProgramController::class, 'store'])
+            ->name('programs.store');
     });
 
 
@@ -143,5 +154,5 @@ Route::prefix('organization-admin')
             ->name('settings');
 
         Route::put('/settings', [SettingController::class, 'update'])
-        ->name('settings.update');
+            ->name('settings.update');
     });

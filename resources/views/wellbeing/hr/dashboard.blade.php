@@ -23,7 +23,6 @@
 
     {{-- OVERVIEW BANNER --}}
     <section class="relative overflow-hidden bg-[#E8EFE7] rounded-2xl p-6 sm:p-8 mb-8">
-
         <div class="relative z-10 max-w-xl">
 
             <div class="inline-flex items-center gap-2 bg-white/70 rounded-full px-3 py-1.5 mb-5">
@@ -48,13 +47,11 @@
         <div class="absolute -right-10 -bottom-20 w-64 h-64 rounded-full border-[35px] border-white/20 hidden sm:block">
         </div>
         <div class="absolute right-16 -bottom-16 w-40 h-40 rounded-full bg-white/20 hidden sm:block"></div>
-
     </section>
 
 
     {{-- ORGANIZATION OVERVIEW --}}
     <section class="mb-8">
-
         <div class="mb-5">
             <h2 class="text-base font-semibold text-[#263B32]">
                 Organization overview
@@ -66,7 +63,6 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-
             {{-- TOTAL EMPLOYEES --}}
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
@@ -79,7 +75,8 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5"> {{ $totalEmployees }}
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Registered organization members
@@ -99,7 +96,9 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $totalEmployees > 0 ? round(($totalCheckins / $totalEmployees) * 100) : 0 }}%
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Participation rate
@@ -119,7 +118,9 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5">
+                    {{ $totalCheckins }}
+                </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Recorded check-in sessions
@@ -139,21 +140,17 @@
                     </div>
                 </div>
 
-                <p class="text-2xl font-semibold text-[#263B32] mt-5">—</p>
+                <p class="text-2xl font-semibold text-[#263B32] mt-5"> {{ $totalPrograms }}</p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
                     Available organization programs
                 </p>
             </div>
-
         </div>
-
     </section>
-
 
     {{-- ANALYTICS --}}
     <section class="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-8">
-
         {{-- WELLBEING TRENDS --}}
         <div class="bg-white border border-[#E9EDE8] rounded-2xl p-6">
 
@@ -172,34 +169,83 @@
                 <span class="text-[10px] font-medium text-[#78947B] bg-[#EDF3EC] rounded-full px-3 py-1.5">
                     Monthly
                 </span>
-
             </div>
 
-            <div class="h-[190px] flex flex-col items-center justify-center text-center px-4 bg-[#F8FAF7] rounded-xl">
+            <div class="h-[190px] overflow-y-auto px-4 py-3 bg-[#F8FAF7] rounded-xl">
+                @if ($monthlyTrends->isNotEmpty())
+                    <div class="space-y-5">
+                        @foreach ($monthlyTrends as $trend)
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <p class="text-xs font-semibold text-[#526257]">
+                                        {{ \Carbon\Carbon::parse($trend->month)->translatedFormat('M Y') }}
+                                    </p>
 
-                <div class="w-11 h-11 rounded-full bg-[#EDF3EC] flex items-center justify-center mb-3">
-                    <span class="text-xl text-[#78947B]">⌁</span>
-                </div>
+                                    <p class="text-[10px] text-[#9AA39B]">
+                                        {{ $trend->total }} assessments
+                                    </p>
+                                </div>
 
-                <p class="text-xs font-semibold text-[#526257]">
-                    No trend data available
-                </p>
+                                <div class="grid grid-cols-4 gap-3 text-center">
 
-                <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
-                    Organizational trends will appear here when sufficient
-                    aggregated check-in data is available.
-                </p>
+                                    <div>
+                                        <p class="text-[10px] text-[#929B93]">Mood</p>
+                                        <p class="text-sm font-semibold text-[#78947B]">
+                                            {{ number_format($trend->mood, 1) }}
+                                        </p>
+                                    </div>
 
+                                    <div>
+                                        <p class="text-[10px] text-[#929B93]">Stress</p>
+                                        <p class="text-sm font-semibold text-[#C59B83]">
+                                            {{ number_format($trend->stress, 1) }}
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-[10px] text-[#929B93]">Energy</p>
+                                        <p class="text-sm font-semibold text-[#A4B99F]">
+                                            {{ number_format($trend->energy, 1) }}
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-[10px] text-[#929B93]">Sleep</p>
+                                        <p class="text-sm font-semibold text-[#8B8967]">
+                                            {{ number_format($trend->sleep, 1) }}
+                                        </p>
+                                    </div>
+
+                                </div>
+                            </div>
+                            @if (!$loop->last)
+                                <div class="border-b border-[#E9EDE8]"></div>
+                            @endif
+                        @endforeach
+                    </div>
+                @else
+                    <div class="h-full flex flex-col items-center justify-center text-center">
+                        <div class="w-11 h-11 rounded-full bg-[#EDF3EC] flex items-center justify-center mb-3">
+                            <span class="text-xl text-[#78947B]">⌁</span>
+                        </div>
+
+                        <p class="text-xs font-semibold text-[#526257]">
+                            No trend data available
+                        </p>
+
+                        <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
+                            Organizational trends will appear here when sufficient
+                            aggregated check-in data is available.
+                        </p>
+                    </div>
+                @endif
             </div>
-
         </div>
 
 
         {{-- MOOD DISTRIBUTION --}}
         <div class="bg-white border border-[#E9EDE8] rounded-2xl p-6">
-
             <div class="flex items-start justify-between mb-6">
-
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
                         Mood distribution
@@ -213,9 +259,7 @@
                 <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
                     <span class="text-lg">☼</span>
                 </div>
-
             </div>
-
             @php
                 $moods = [
                     ['label' => 'Very good', 'color' => 'bg-[#78947B]'],
@@ -227,44 +271,39 @@
             @endphp
 
             <div class="space-y-5">
-
                 @foreach ($moods as $mood)
+                    @php
+                        $count = $moodDistribution[$mood['label']] ?? 0;
+                        $percentage = $moodPercentages[$mood['label']] ?? 0;
+                    @endphp
+
                     <div>
-
                         <div class="flex items-center justify-between mb-2">
-
                             <p class="text-xs text-[#718078]">
                                 {{ $mood['label'] }}
                             </p>
 
                             <p class="text-[10px] text-[#A0A9A1]">
-                                —
+                                {{ $count }} ({{ $percentage }}%)
                             </p>
-
                         </div>
 
                         <div class="w-full h-2 rounded-full bg-[#EDF0EC] overflow-hidden">
-                            <div class="h-full w-0 {{ $mood['color'] }} rounded-full"></div>
+                            <div class="h-full {{ $mood['color'] }} rounded-full transition-all duration-500"
+                                style="width: {{ $percentage }}%"></div>
                         </div>
-
                     </div>
                 @endforeach
-
             </div>
-
         </div>
-
     </section>
 
 
     {{-- LOWER CONTENT --}}
     <section class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-
         {{-- ORGANIZATION INSIGHTS --}}
         <div class="bg-white border border-[#E9EDE8] rounded-2xl p-6">
-
             <div class="flex items-start justify-between">
-
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
                         Organization insights
@@ -278,34 +317,56 @@
                 <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
                     <span class="text-lg">✧</span>
                 </div>
-
             </div>
+            <div class="min-h-[160px] px-2 py-5">
+                @if (count($organizationInsights) > 0)
+                    <div class="space-y-4">
+                        @foreach ($organizationInsights as $insight)
+                            <div class="flex items-start gap-3 p-4 rounded-xl bg-[#F8FAF7]">
 
-            <div class="min-h-[160px] flex flex-col items-center justify-center text-center px-4">
+                                <div class="w-8 h-8 shrink-0 rounded-lg bg-[#EDF3EC] flex items-center justify-center">
+                                    <span class="text-sm text-[#78947B]">
+                                        ✧
+                                    </span>
+                                </div>
 
-                <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                    <span class="text-xl text-[#78947B]">⌁</span>
-                </div>
+                                <div>
+                                    <p class="text-xs font-semibold text-[#526257]">
+                                        {{ $insight['title'] }}
+                                    </p>
 
-                <p class="text-xs font-semibold text-[#526257]">
-                    Insights are not available yet
-                </p>
+                                    <p class="text-[11px] text-[#929B93] mt-2 leading-relaxed">
+                                        {{ $insight['description'] }}
+                                    </p>
+                                </div>
 
-                <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
-                    Organization-level insights will be generated
-                    when sufficient aggregated data is available.
-                </p>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="min-h-[160px] flex flex-col items-center justify-center text-center px-4">
 
+                        <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
+                            <span class="text-xl text-[#78947B]">⌁</span>
+                        </div>
+
+                        <p class="text-xs font-semibold text-[#526257]">
+                            Insights are not available yet
+                        </p>
+
+                        <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
+                            Organization-level insights will be generated
+                            when sufficient aggregated data is available.
+                        </p>
+                    </div>
+                @endif
             </div>
-
         </div>
 
 
         {{-- WELLBEING PROGRAMS --}}
         <div class="bg-white border border-[#E9EDE8] rounded-2xl p-6">
-
             <div class="flex items-start justify-between">
-
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
                         Wellbeing programs
@@ -319,40 +380,74 @@
                 <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
                     <span class="text-lg">✧</span>
                 </div>
-
             </div>
+            <div class="min-h-[160px] px-2 py-5">
+                @if ($programs->isNotEmpty())
+                    <div class="space-y-4">
+                        @foreach ($programs as $program)
+                            <div class="p-4 rounded-xl bg-[#F8FAF7] border border-[#E9EDE8]">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div>
+                                        <p class="text-xs font-semibold text-[#263B32]">
+                                            {{ $program->title }}
+                                        </p>
 
-            <div class="min-h-[160px] flex flex-col items-center justify-center text-center px-4">
+                                        <p class="text-[11px] text-[#929B93] mt-2 leading-relaxed">
+                                            {{ $program->description ?? 'Organization wellbeing initiative' }}
+                                        </p>
+                                    </div>
+                                    <span
+                                        class="text-[10px] px-2 py-1 rounded-full
+                                         {{ $program->status === 'active' ? 'bg-[#EDF3EC] text-[#587A60]' : 'bg-[#F1F0E9] text-[#8B8967]' }}">
+                                        {{ ucfirst($program->status) }}
+                                    </span>
+                                </div>
 
-                <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                    <span class="text-xl text-[#78947B]">＋</span>
-                </div>
+                                <div class="flex items-center gap-4 mt-4 text-[10px] text-[#929B93]">
+                                    @if ($program->start_date)
+                                        <span>
+                                            Start:
+                                            {{ \Carbon\Carbon::parse($program->start_date)->format('d M Y') }}
+                                        </span>
+                                    @endif
 
-                <p class="text-xs font-semibold text-[#526257]">
-                    No programs available
-                </p>
+                                    @if ($program->end_date)
+                                        <span>
+                                            End:
+                                            {{ \Carbon\Carbon::parse($program->end_date)->format('d M Y') }}
+                                        </span>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                @else
+                    <div class="min-h-[160px] flex flex-col items-center justify-center text-center px-4">
+                        <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
+                            <span class="text-xl text-[#78947B]">＋</span>
+                        </div>
 
-                <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
-                    Organization wellbeing programs will appear here
-                    once they have been created.
-                </p>
+                        <p class="text-xs font-semibold text-[#526257]">
+                            No programs available
+                        </p>
 
+                        <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
+                            Organization wellbeing programs will appear here
+                            once they have been created.
+                        </p>
+                    </div>
+                @endif
             </div>
-
         </div>
-
     </section>
 
 
     {{-- PRIVACY NOTICE --}}
     <section class="mt-8 bg-[#F3F6F2] border border-[#E3EAE1] rounded-xl p-4 flex items-start gap-3">
-
         <div class="w-8 h-8 shrink-0 rounded-lg bg-white flex items-center justify-center text-[#587A60]">
             <span class="text-base">♧</span>
         </div>
-
         <div>
-
             <p class="text-xs font-semibold text-[#526257]">
                 Employee privacy matters
             </p>
@@ -362,15 +457,12 @@
                 Individual self-assessments, personal notes, and facial expression
                 analysis are private and are not accessible through the HR dashboard.
             </p>
-
         </div>
-
     </section>
 
 
     {{-- FOOTER --}}
     <footer class="mt-9 pt-5 pb-3 border-t border-[#E9EDE8] flex flex-col sm:flex-row justify-between gap-2">
-
         <p class="text-[10px] text-[#A0A9A1]">
             © {{ date('Y') }} Wellbeing Assistant
         </p>
@@ -378,7 +470,5 @@
         <p class="text-[10px] text-[#A0A9A1]">
             Supporting a healthier workplace, together.
         </p>
-
     </footer>
-
 @endsection
