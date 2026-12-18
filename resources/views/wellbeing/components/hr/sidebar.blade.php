@@ -3,8 +3,11 @@
     {{-- BRAND --}}
     <div class="h-[82px] flex items-center px-7 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-[#78947B]/20 flex items-center justify-center">
-                <span class="text-[#B9D4BD] text-xl">✦</span>
+            <div class="w-[100px] h-[100px] flex items-center justify-center relative overflow-hidden">
+                {{-- <div class="absolute inset-0 bg-white/10 rounded-lg"></div> --}}
+
+                <img src="{{ asset('assets/img/icon.png') }}" alt="Wellbeing"
+                    class="w-12 h-12 object-contain opacity-90 relative z-10">
             </div>
 
             <div>
@@ -12,7 +15,7 @@
                     wellbeing<span class="text-[#A9C5AD]">.</span>
                 </h1>
                 <p class="text-[10px] tracking-[0.12em] uppercase text-[#AFC0B1] mt-0.5">
-                    HR Workspace
+                    HR WORKSPACE
                 </p>
             </div>
         </div>
@@ -20,24 +23,25 @@
 
     {{-- NAVIGATION --}}
     <div class="flex-1 px-4 py-8">
-
         <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
             Workspace
         </p>
-
         <nav class="space-y-1">
-
             {{-- DASHBOARD --}}
             <a href="{{ route('wellbeing.hr.dashboard') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('wellbeing.hr.dashboard')
-                    ? 'bg-white/[0.12] text-white font-medium shadow-sm'
-                    : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
+            {{ request()->routeIs('wellbeing.hr.dashboard')
+                ? 'bg-white/[0.12] text-white font-medium shadow-sm'
+                : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
-                <span
-                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.hr.dashboard') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
-                    ▦
-                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-5 h-5 shrink-0 {{ request()->routeIs('wellbeing.hr.dashboard') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
 
                 <span>Dashboard</span>
 
@@ -49,14 +53,20 @@
             {{-- WELLBEING INSIGHTS --}}
             <a href="{{ route('wellbeing.hr.insights') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('wellbeing.hr.insights*')
-                    ? 'bg-white/[0.12] text-white font-medium shadow-sm'
-                    : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
+            {{ request()->routeIs('wellbeing.hr.insights*')
+                ? 'bg-white/[0.12] text-white font-medium shadow-sm'
+                : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
-                <span
-                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.hr.insights*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
-                    ⌁
-                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-5 h-5 shrink-0 {{ request()->routeIs('wellbeing.hr.insights*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    <path d="M3 3v18h18" />
+                    <path d="m7 14 4-4 4 3 5-7" />
+                    <circle cx="7" cy="14" r="1" />
+                    <circle cx="11" cy="10" r="1" />
+                    <circle cx="15" cy="13" r="1" />
+                    <circle cx="20" cy="6" r="1" />
+                </svg>
 
                 <span>Wellbeing Insights</span>
 
@@ -68,14 +78,19 @@
             {{-- REPORTS --}}
             <a href="{{ route('wellbeing.hr.reports') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('wellbeing.hr.reports*')
-                    ? 'bg-white/[0.12] text-white font-medium shadow-sm'
-                    : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
+            {{ request()->routeIs('wellbeing.hr.reports*')
+                ? 'bg-white/[0.12] text-white font-medium shadow-sm'
+                : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
-                <span
-                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.hr.reports*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
-                    ▤
-                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-5 h-5 shrink-0 {{ request()->routeIs('wellbeing.hr.reports*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 2v6h6" />
+                    <path d="M8 13h8" />
+                    <path d="M8 17h8" />
+                    <path d="M8 9h2" />
+                </svg>
 
                 <span>Reports</span>
 
@@ -87,14 +102,19 @@
             {{-- WELLBEING PROGRAMS --}}
             <a href="{{ route('wellbeing.hr.programs') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-                {{ request()->routeIs('wellbeing.hr.programs*')
-                    ? 'bg-white/[0.12] text-white font-medium shadow-sm'
-                    : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
+            {{ request()->routeIs('wellbeing.hr.programs*')
+                ? 'bg-white/[0.12] text-white font-medium shadow-sm'
+                : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
-                <span
-                    class="w-5 text-center text-base {{ request()->routeIs('wellbeing.hr.programs*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
-                    ✧
-                </span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-5 h-5 shrink-0 {{ request()->routeIs('wellbeing.hr.programs*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+                    <path d="M12 3v18" />
+                    <path d="M3 12h18" />
+                    <path d="m5.6 5.6 12.8 12.8" />
+                    <path d="m18.4 5.6-12.8 12.8" />
+                    <circle cx="12" cy="12" r="8.5" />
+                </svg>
 
                 <span>Wellbeing Programs</span>
 
@@ -102,13 +122,18 @@
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
-
         </nav>
-
         {{-- PRIVACY INFORMATION --}}
         <div class="mt-10 rounded-xl bg-white/[0.05] border border-white/[0.08] p-3">
             <div class="flex items-center gap-2 mb-2">
-                <span class="text-[#B9D4BD]">♧</span>
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    class="w-4 h-4 text-[#B9D4BD] shrink-0">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+
                 <p class="text-[11px] font-semibold text-white/85">
                     Employee Privacy
                 </p>
@@ -119,9 +144,9 @@
                 Only aggregated organizational insights are available.
             </p>
         </div>
-
         {{-- ACCOUNT --}}
         <div class="mt-8">
+
             <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
                 Account
             </p>
@@ -132,19 +157,22 @@
                 <button type="submit"
                     class="group w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white transition-all duration-200">
 
-                    <span class="w-5 text-center text-base text-[#91A99A] group-hover:text-[#B9D4BD]">
-                        ↪
-                    </span>
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                        class="w-5 h-5 shrink-0 text-[#91A99A] group-hover:text-[#B9D4BD]">
+                        <path d="M10 17l5-5-5-5" />
+                        <path d="M15 12H3" />
+                        <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+                    </svg>
 
                     <span>Sign out</span>
                 </button>
             </form>
         </div>
-
     </div>
-
     {{-- FOOTER --}}
     <div class="mt-auto px-5 pt-4 pb-5 border-t border-white/[0.08]">
+
         <div class="flex items-center gap-3 rounded-xl bg-white/[0.05] px-3 py-3">
 
             <div
@@ -168,5 +196,4 @@
             Your wellbeing matters.
         </p>
     </div>
-
 </aside>

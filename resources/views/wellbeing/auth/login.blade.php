@@ -60,12 +60,14 @@
                 <!-- Logo -->
                 <div class="relative z-10 flex items-center gap-3">
                     <div
-                        class="w-10 h-10 rounded-xl
-                                bg-white/10 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-[#B9D4BD]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
-                                d="M12 21C12 21 4 16 4 9a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 7-8 12-8 12Z" />
-                        </svg>
+                        class="w-11 h-11 rounded-2xl
+                bg-[#d6d6d6]
+                ring-1 ring-white/20
+                shadow-md
+                flex items-center justify-center">
+
+                        <img src="{{ asset('assets/img/icon.png') }}" alt="Wellbeing Logo"
+                            class="w-12 h-12 object-contain">
                     </div>
 
                     <span class="text-xl font-semibold tracking-tight">
@@ -160,7 +162,8 @@
                         <div class="mb-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-700">{{ session('info') }}</div>
                     @endif
                     @if (session('success'))
-                        <div class="mb-4 rounded-xl bg-green-50 p-3 text-sm text-green-700">{{ session('success') }}</div>
+                        <div class="mb-4 rounded-xl bg-green-50 p-3 text-sm text-green-700">{{ session('success') }}
+                        </div>
                     @endif
 
                     @if ($errors->any())
