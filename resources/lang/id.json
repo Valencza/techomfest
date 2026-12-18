@@ -16,6 +16,7 @@
     "yes": "Iya",
     "no": "Tidak",
     "Save Changes": "Simpan Perubahan",
+
     "dashboard": "Beranda",
     "user application": "Pengguna",
     "user": "Pengguna",
@@ -31,13 +32,16 @@
     "result viat map": "Hasil Viat Map",
     "result scratch exam 1": "Hasil Latihan Scratch 1",
     "result scratch exam 2": "Hasil Latihan Scratch 2",
+
     "english": "Inggris",
     "indonesian": "Indonesia",
     "login": "Masuk",
     "register": "Daftar",
     "logout": "Keluar",
+
     "pencarian": "Pencarian",
     "keyword": "Kata kunci",
+
     "list user application": "Daftar Pengguna",
     "add user": "Tambah Pengguna",
     "password": "Kata Sandi",
@@ -47,22 +51,26 @@
     "action": "Aksi",
     "edit pengguna": "Perbarui Pengguna",
     "note for change password": "Harap jangan mengubah kata sandi jika tidak ada perubahan",
+
     "list user siswa": "Daftar Pengguna Siswa",
     "upload file": "Unggah Dokumen",
     "kelas": "Kelas",
     "choose file": "Pilih Dokumen",
     "choose xls file": "Pilih Dokumen XLS",
     "download file": "Unduh Dokumen",
-    "edit peserta": "Ubah Data Peserta",
+    "edit peserta": "Edit Student",
     "nim": "NIM",
+
     "list lesson": "Daftar Mata Pelajaran",
     "add lesson": "Tambah Mata Pelajaran",
     "nama lesson": "Nama Mata Pelajaran",
     "edit lesson": "Perbarui Mata Pelajaran",
+
     "list material": "Daftar Materi",
     "add materials": "Tambah Materi",
     "nama materials": "Nama Materi",
     "edit materials": "Perbarui Materi",
+
     "list argument": "Daftar Argumentasi",
     "add argument": "Tambah Argumentasi",
     "edit argument": "Perbarui Argumentasi",
@@ -76,8 +84,9 @@
     "add": "Tambah",
     "rekomendasi text": "Rekomendasi Teks",
     "drop text here": "Seret Text di Sini",
-    "input the feedback": "Masukkan umpan balik di sini",
+    "input the feedback": "Masukkan Feedback di Sini",
     "claim": "Klaim",
+
     "list experiment": "Daftar Kelompok Eksperimen",
     "add experiment": "Tambah Kelompok Eksperimen",
     "nama experiment": "Nama Kelompok Eksperimen",
@@ -85,17 +94,21 @@
     "activated": "Aktif",
     "non activated": "Tidak Aktif",
     "detail test": "Detail Latihan",
+
     "type latihan": "Tipe Latihan",
     "edit experiment": "Perbarui Kelompok Eksperimen",
     "waktu pengerjaan": "Waktu Pengerjaan",
     "minute": "Menit",
+
     "eksperimen group": "Kelompok Eksperimen",
     "type experimen": "Tipe Eksperimen",
     "group": "Kelompok",
+
     "siswa group experiment": "Partisipan Kelompok Eksperimen",
     "partcipant": "Partisipan",
     "materials": "Materi",
     "detail group experiment": "Detail Kelompok Eksperimen",
+
     "add siswa": "Tambah Partisipan",
     "type": "Tipe",
     "belum dikerjakan": "Belum Dikerjakan",
@@ -104,6 +117,7 @@
     "nilai": "Nilai",
     "navigator nilai": "Navigator Nilai",
     "sentence": "Kalimat",
+
     "list material tes": "Daftar Materi Tes",
     "overlapping analysis": "Analisis Persimpangan",
     "student reflection": "Refleksi Siswa",
@@ -119,19 +133,24 @@
     "question": "Pertanyaan",
     "of": "dari",
     "show reading material": "Lihat Bahan Bacaan",
+
     "duration": "Durasi",
     "mistake": "Kesalahan",
+
     "list result test": "Daftar Hasil Tes",
     "time": "Waktu",
     "date": "Tanggal",
+
     "exam title": "Judul Latihan",
     "score": "Nilai",
     "ground action": "Aksi Ground",
     "warrant action": "Aksi Warrant",
     "claim action": "Aksi Claim",
     "end date": "Tanggal Akhir",
+
     "yakin": "Apakah kamu yakin",
     "no data found": "Tidak ada data yang tersedia",
+
     "test": "Tes",
     "SVM Test": "Tes SVM",
     "list test": "Daftar Tes SVM",
@@ -153,20 +172,24 @@
     "swal correct": "Jawaban Benar",
     "swal correct text": "Ground dan Warrant keduanya benar",
     "swal wrong": "Jawaban Salah",
+
     "write the answer": "Tulis Jawabanmu di Sini",
+
     "profile name": "Nama Profil",
     "prompt": "Prompt",
-    "model ai": "Model AI",
-    "Select Profile": "Pilih Profil",
+    "model ai" : "Model AI",
+    "Select Profile" : "Pilih Profil",
     "profile": "Profil",
     "Prompt Profile": "Profil Prompt",
     "required parameter": "Parameter yang Diperlukan",
     "template prompt": "Template Prompt",
     "placeholder prompt": "Ketik Prompt Anda Di Sini",
-    "add profile prompt": "Tambah Profil Prompt",
-    "edit profile prompt": "Ubah Profil Prompt",
-    "helper text": "Klik parameter di atas untuk menambahkannya ke dalam prompt.",
-    "list prompt ai": "Daftar Profil Prompt AI",
+    "add profile prompt": "Tambah Profile Prompt",
+    "edit profile prompt": "Ubah Profile Prompt",
+    "helper text" : "Klik parameter di atas untuk menambahkannya ke dalam prompt.",
+    "list prompt ai": "Daftar Profile Prompt AI",
+
+
     "gamification": "Gamifikasi",
     "gamification.title": "Gelar",
     "gamification.level": "Level",
@@ -175,27 +198,32 @@
     "gamification.task": "Tugas",
     "gamification.mission": "Misi",
     "gamification.leaderboard": "Peringkat",
+
     "gamification.title list": "Daftar Gelar",
     "gamification.add title": "Tambah Gelar",
     "gamification.title name": "Nama Gelar",
     "gamification.edit title": "Perbarui Gelar",
+
     "gamification.level list": "Daftar Level",
     "gamification.add level": "Tambah Level",
     "gamification.level name": "Nama Level",
     "gamification.edit level": "Perbarui Level",
     "gamification.required XP": "XP Dibutuhkan",
     "gamification.example": "Contoh",
+
     "gamification.avatar list": "Daftar Avatar",
     "gamification.add avatar": "Tambah Avatar",
     "gamification.avatar name": "Nama Avatar",
     "gamification.edit avatar": "Perbarui Avatar",
     "gamification.avatar picture": "Gambar Avatar",
+
     "gamification.badge list": "Daftar Lencana",
     "gamification.add badge": "Tambah Lencana",
     "gamification.badge name": "Nama Lencana",
     "gamification.edit badge": "Perbarui Lencana",
     "gamification.badge picture": "Gambar Lencana",
     "gamification.not badge": "Bukan Lencana Level",
+
     "gamification.setup point list": "Daftar Aturan Poin",
     "gamification.add setup point": "Tambah Aturan Poin",
     "gamification.edit setup point": "Perbarui Aturan Poin",
@@ -206,24 +234,27 @@
     "gamification.times": "Durasi",
     "gamification.point type": "Tipe Poin",
     "gamification.rules": "Aturan",
-    "gamification.second": "Detik",
-    "gamification.greater": "Lebih Besar",
-    "gamification.greater or equal": "Lebih Besar atau Sama Dengan",
-    "gamification.less": "Kurang Dari",
-    "gamification.less or equal": "Kurang Dari atau Sama Dengan",
+    "gamification.second" : "Detik",
+    "gamification.greater" : "Lebih Besar",
+    "gamification.greater or equal" : "Lebih Besar atau Sama Dengan",
+    "gamification.less" : "Kurang Dari",
+    "gamification.less or equal" : "Kurang Dari atau Sama Dengan",
+
     "gamification.task list": "Daftar Tugas",
     "gamification.add task": "Tambah Tugas",
     "gamification.edit task": "Perbarui Tugas",
     "gamification.task description": "Deskripsi Tugas",
+
     "gamification.mission list": "Daftar Misi",
     "gamification.add mission": "Tambah Misi",
     "gamification.edit mission": "Perbarui Misi",
     "gamification.mission description": "Deskripsi Misi",
-    "gamification.mission example time": "Kerjakan latihan dalam waktu kurang dari",
-    "gamification.mission example step": "Selesaikan soal dalam",
-    "gamification.mission desc title": "Deskripsi misi harus menyertakan angka yang diikuti dengan",
+    "gamification.mission example time" : "Kerjakan latihan dalam waktu kurang dari",
+    "gamification.mission example step" : "Selesaikan soal dalam",
+    "gamification.mission desc title" : "Deskripsi misi harus menyertakan angka yang diikuti dengan",
     "gamification.point": "Poin",
     "gamification.xp value": "Nilai XP",
+
     "gamification.xp point": "Poin XP",
     "gamification.total step": "Total Step",
     "gamification.record time": "Waktu Tercatat (Detik)",
@@ -231,6 +262,7 @@
     "gamification.total xp": "Total Poin XP",
     "gamification.fastest time": "Rekor Waktu Tercepat",
     "gamification.my rank": "Peringkat Saya",
+
     "gamification.claim": "Klaim",
     "gamification.highest level": "Kamu berada di level tertinggi!",
     "gamification.xp until level": "Poin XP untuk",
@@ -238,10 +270,13 @@
     "gamification.profile null": "Silakan mengerjakan tes untuk mengaktifkan gamifikasi!",
     "gamification.change avatar": "Ubah Avatar",
     "gamification.stars": "Bintang",
+
     "gamification.top 5 alert": "Yeay! 🎉 Kamu masuk Top 5",
     "gamification.ikuti alert": "Yuk, ikuti",
     "gamification.earn point alert": "dan kumpulkan lebih banyak poin XP.",
+
     "gamification.time up": "Waktu Habis! ⏳ Jawaban Anda telah dikirim secara otomatis.",
+
     "notification": {
         "score must be a number": "Nilai harus berupa angka",
         "score less than 0": "Nilai kurang dari 0",
@@ -254,6 +289,7 @@
         "not found": "tidak ditemukan",
         "unexpected error": "Terjadi Kesalahan"
     },
+
     "depan": {
         "kesalahan login": "Terjadi kesalahan login",
         "registrasi berhasil": "Registrasi berhasil",
@@ -279,9 +315,11 @@
         "mulai": "Mulai Coba",
         "title2": "Platform Pembelajaran"
     },
+
     "adaptive learning": "Pembelajaran Adaptif",
     "Yes": "Ya",
     "No": "Tidak",
+
     "Test": "Tes",
     "Test Type": "Tipe Tes",
     "Test Form": "Formulir Tes",
@@ -545,17 +583,19 @@
     "ke": "ke",
     "nilai akhir": "nilai akhir",
     ". Klik pita untuk daftar peserta di segmen tersebut.": ". Klik pita untuk daftar peserta di segmen tersebut.",
+
     "camera-setup.configuration": "Konfigurasi Kamera",
     "camera-setup.configuration description": "Berikut adalah pengaturan kamera dan deteksi ekspresi berdasarkan tipe latihan:",
     "camera-setup.configuration info": "Konfigurasi ini digunakan untuk mengatur interval deteksi wajah, batas confidence, interval penyimpanan ekspresi, dan jumlah percobaan ulang kamera.",
     "camera-setup.interval ms": "Interval (ms)",
     "camera-setup.score threshold": "Score Threshold",
     "camera-setup.min confidence": "Min Confidence",
-    "camera-setup.save interval ms": "Interval Penyimpanan (ms)",
+    "camera-setup.save interval ms": "Save Interval (ms)",
     "camera-setup.save on change only": "Simpan Hanya Saat Berubah",
     "camera-setup.max retry": "Maksimal Percobaan Ulang",
     "camera-setup.edit settings": "Edit Pengaturan",
     "camera-setup.no data": "Belum ada data konfigurasi kamera.",
+
     "camera-setup.validation.camera required": "Data camera configuration wajib diisi.",
     "camera-setup.validation.interval required": "Interval wajib diisi.",
     "camera-setup.validation.interval min": "Interval minimal 100 ms.",
@@ -571,12 +611,14 @@
     "camera-setup.validation.max retry min": "Max retry minimal 1.",
     "camera-setup.validation.max retry max": "Max retry maksimal 10.",
     "camera-setup.update success": "Camera configuration berhasil diperbarui.",
+
     "camera-setup.edit": "Edit Konfigurasi Kamera",
     "camera-setup.edit subtitle": "Pengaturan kamera dan deteksi ekspresi wajah pada setiap tipe latihan.",
     "camera-setup.setting note": "Catatan Pengaturan",
     "camera-setup.edit info": "Nilai pada halaman ini digunakan untuk mengatur interval deteksi wajah, batas kepercayaan ekspresi, penyimpanan data, dan percobaan ulang kamera.",
     "camera-setup.error occurred": "Terjadi kesalahan.",
     "camera-setup.unknown type description": "Konfigurasi tipe latihan tidak dikenali.",
+
     "camera-setup.type readonly note": "Jenis latihan tidak dapat diubah.",
     "camera-setup.interval detection": "Interval Deteksi",
     "camera-setup.interval detection note": "Jeda sistem mendeteksi wajah.",
@@ -585,22 +627,26 @@
     "camera-setup.score threshold note": "Batas minimal skor deteksi wajah.",
     "camera-setup.min confidence note": "Batas confidence ekspresi.",
     "camera-setup.max retry note": "Maksimal percobaan ulang kamera.",
-    "camera-setup.save on change": "Simpan Saat Ada Perubahan",
+
+    "camera-setup.save on change": "Save on Change",
     "camera-setup.save storage efficient": "Lebih hemat penyimpanan.",
     "camera-setup.save by interval": "Simpan sesuai interval.",
     "camera-setup.active": "Aktif",
     "camera-setup.inactive": "Nonaktif",
     "camera-setup.save changes": "Simpan Perubahan",
+
     "camera-setup.save expression image": "Simpan Gambar Ekspresi",
     "camera-setup.save expression image active": "Gambar wajah disimpan ke Google Drive",
     "camera-setup.save expression image inactive": "Gambar wajah tidak disimpan",
     "camera-setup.note save expression image": "Aktifkan untuk menyimpan gambar wajah ke Google Drive saat ekspresi terdeteksi",
+
     "camera-setup.note save on change only": "Kalau aktif, data cuma disimpan saat ekspresi berubah, bukan tiap interval.",
     "camera-setup.note interval ms": "Jeda waktu antar pengambilan frame wajah oleh sistem untuk dideteksi.",
     "camera-setup.note save interval ms": "Jeda waktu antar penyimpanan data ekspresi ke database.",
     "camera-setup.note score threshold": "Ambang batas skor minimum agar hasil deteksi wajah dianggap valid.",
     "camera-setup.note min confidence": "Ambang batas keyakinan minimum untuk hasil deteksi ekspresi.",
     "camera-setup.note max retry": "Jumlah maksimal percobaan ulang kamera saat gagal mendeteksi wajah.",
+
     "camera-setup.google credential changed": "Kredensial Google berubah. Silakan hubungkan kembali ke Google Drive.",
     "camera-setup.save storage success": "Setting penyimpanan berhasil disimpan.",
     "camera-setup.google drive not connected": "Google Drive belum terhubung. Refresh token tidak tersedia.",

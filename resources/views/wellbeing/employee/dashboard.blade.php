@@ -8,7 +8,7 @@
     {{-- WELCOME --}}
     <section class="mb-8">
         <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78947B] mb-2">
-            Your personal wellbeing space
+            Ruang kesejahteraan pribadi Anda
         </p>
 
         <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
@@ -16,7 +16,7 @@
         </h1>
 
         <p class="text-sm text-[#89948B] mt-2">
-            Take a moment for yourself. How are you feeling today?
+            Luangkan waktu sejenak untuk diri sendiri. Bagaimana perasaan Anda hari ini?
         </p>
     </section>
 
@@ -28,12 +28,12 @@
             <div class="inline-flex items-center gap-2 bg-white/70 rounded-full px-3 py-1.5 mb-5">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
                 <span class="text-[10px] font-semibold tracking-wide text-[#587A60] uppercase">
-                    Make time for yourself
+                    Luangkan waktu untuk diri sendiri
                 </span>
             </div>
 
             <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#263B32]">
-                How are you feeling today?
+                Bagaimana perasaan Anda hari ini?
             </h2>
 
             <p class="text-sm text-[#718078] mt-2 leading-relaxed max-w-md">
@@ -43,7 +43,7 @@
 
             <a href="{{ route('wellbeing.employee.checkin') }}"
                 class="group inline-flex items-center gap-3 mt-6 rounded-xl bg-emerald-800 px-5 py-3 text-xs font-semibold text-white hover:bg-[#345640] transition duration-200 shadow-sm">
-                Start wellbeing check-in
+                Mulai pemeriksaan kondisi
 
                 <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -66,10 +66,10 @@
         <div class="flex items-end justify-between mb-5">
             <div>
                 <h2 class="text-base font-semibold text-[#263B32]">
-                    Your wellbeing overview
+                    Ringkasan kesejahteraan Anda
                 </h2>
                 <p class="text-xs text-[#929B93] mt-1">
-                    A personal summary of your activity.
+                    Ringkasan aktivitas pribadi Anda.
                 </p>
             </div>
         </div>
@@ -80,7 +80,7 @@
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5 hover:border-[#C9D8CA] transition">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Total check-ins
+                        Total Pemeriksaan Kondisi
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
@@ -97,7 +97,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Your completed check-ins
+                    Pemeriksaan kondisi yang telah Anda selesaikan
                 </p>
             </div>
 
@@ -107,7 +107,7 @@
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5 hover:border-[#C9D8CA] transition">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Recommendations
+                        Rekomendasi
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
@@ -124,7 +124,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Suggestions for your wellbeing
+                    Saran untuk kesejahteraan Anda
                 </p>
             </div>
 
@@ -133,7 +133,7 @@
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5 hover:border-[#C9D8CA] transition">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Latest activity
+                        Aktivitas terbaru
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F3ECE8] flex items-center justify-center text-[#A47E68]">
@@ -154,12 +154,12 @@
                     </p>
                 @else
                     <p class="text-sm font-semibold text-[#263B32] mt-6">
-                        No activity yet
+                        Belum ada aktivitas
                     </p>
                 @endif
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Your latest wellbeing activity
+                    Aktivitas kesejahteraan terbaru Anda
                 </p>
             </div>
 
@@ -176,11 +176,11 @@
             <div class="flex items-start justify-between">
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Latest recommendation
+                        Rekomendasi terbaru
                     </h2>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        Your personalized wellbeing suggestions
+                        Saran kesejahteraan yang dipersonalisasi untuk Anda
                     </p>
                 </div>
 
@@ -195,7 +195,7 @@
 
                     <div class="mb-4 flex items-center justify-between">
                         <p class="text-xs text-[#929B93]">
-                            Recommendations from your latest session
+                            Rekomendasi dari sesi terbaru Anda
                         </p>
 
                         <span class="text-xs font-semibold text-[#78947B]">
@@ -205,7 +205,7 @@
 
                     <div class="space-y-3">
 
-                        @foreach ($latestRecommendations as $item)
+                        @foreach ($latestRekomendasi as $item)
                             <div class="flex items-start gap-3 p-3 rounded-xl bg-[#F8FAF7]">
 
                                 <div
@@ -247,11 +247,11 @@
                         </div>
 
                         <p class="text-sm font-semibold text-[#526257]">
-                            No recommendations yet
+                            Belum ada rekomendasi
                         </p>
 
                         <p class="text-xs text-[#89948B] mt-2">
-                            Complete a wellbeing check-in to receive personalized suggestions.
+                            Selesaikan pemeriksaan kondisi untuk mendapatkan saran yang dipersonalisasi.
                         </p>
                     </div>
 
@@ -268,18 +268,18 @@
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Recent check-ins
+                        Pemeriksaan kondisi terbaru
                     </h2>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        Your personal activity history
+                        Riwayat aktivitas pribadi Anda
                     </p>
                 </div>
 
                 <a href="{{ route('wellbeing.employee.history') }}"
                     class="group inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#64866B] hover:text-[#426B53] transition whitespace-nowrap">
 
-                    View history
+                    Lihat riwayat
 
                     <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -309,7 +309,7 @@
 
                                 <div class="min-w-0">
                                     <p class="text-xs font-semibold text-[#526257]">
-                                        Wellbeing Check-in
+                                        Pemeriksaan Kondisi
                                     </p>
 
                                     <p class="text-[10px] text-[#929B93] mt-1">
@@ -338,11 +338,11 @@
                     </div>
 
                     <p class="text-xs font-semibold text-[#526257]">
-                        No check-in history
+                        Belum ada riwayat pemeriksaan kondisi
                     </p>
 
                     <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
-                        Your completed wellbeing check-ins will appear here.
+                        Pemeriksaan kondisi yang telah Anda selesaikan akan ditampilkan di sini.
                     </p>
 
                 </div>
@@ -361,7 +361,7 @@
         </p>
 
         <p class="text-[10px] text-[#A0A9A1]">
-            Take care of yourself, one day at a time.
+            Jaga diri Anda, satu langkah setiap hari.
         </p>
 
     </footer>

@@ -7,15 +7,15 @@
     {{-- PAGE HEADER --}}
     <section class="mb-8">
         <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78947B] mb-2">
-            Reporting Center
+            Pusat Pelaporan
         </p>
 
         <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
-            Wellbeing Reports
+            Laporan Kesejahteraan
         </h1>
 
         <p class="text-sm text-[#89948B] mt-2">
-            Review and prepare organizational wellbeing reports.
+            Tinjau dan siapkan laporan kesejahteraan organisasi.
         </p>
     </section>
 
@@ -25,12 +25,12 @@
             <span class="inline-flex items-center gap-2 bg-white/70 rounded-full px-3 py-1.5 mb-5">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
                 <span class="text-[10px] font-semibold tracking-wide text-[#587A60] uppercase">
-                    Organization reporting
+                    Pelaporan Organisasi
                 </span>
             </span>
 
             <h2 class="text-xl sm:text-2xl font-semibold text-[#263B32]">
-                Clear reports for better workplace decisions.
+                Laporan yang jelas untuk mendukung keputusan tempat kerja yang lebih baik.
             </h2>
 
             <p class="text-sm text-[#718078] mt-3 leading-relaxed max-w-xl">
@@ -46,11 +46,11 @@
     <section class="mb-8">
         <div class="mb-5">
             <h2 class="text-base font-semibold text-[#263B32]">
-                Report overview
+                Ringkasan Laporan
             </h2>
 
             <p class="text-xs text-[#929B93] mt-1">
-                Summary of available organizational reports.
+                Ringkasan laporan organisasi yang tersedia.
             </p>
         </div>
 
@@ -58,7 +58,7 @@
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Total reports
+                        Total Laporan
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
@@ -70,13 +70,13 @@
                     {{ $totalReports }}
                 </p>
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Generated organization reports
+                    Laporan organisasi yang telah dibuat
                 </p>
             </div>
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Available reports
+                        Laporan Tersedia
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#EDF0F3] flex items-center justify-center text-[#72869A]">
@@ -89,13 +89,13 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Reports ready to access
+                    Laporan yang siap diakses
                 </p>
             </div>
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Last generated
+                        Terakhir Dibuat
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
@@ -108,7 +108,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Most recent report date
+                    Tanggal laporan terbaru
                 </p>
             </div>
         </div>
@@ -125,16 +125,16 @@
                     </div>
 
                     <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#78947B]">
-                        Analytics & Reports
+                        Analitik & Laporan
                     </span>
                 </div>
 
                 <h2 class="text-[15px] mt-3 font-semibold tracking-tight text-[#263B32]">
-                    Generate a report
+                    Buat Laporan
                 </h2>
 
                 <p class="text-[11px] text-[#929B93] mt-1.5 leading-relaxed">
-                    Select the report type and reporting period.
+                    Pilih jenis laporan dan periode pelaporan.
                 </p>
             </div>
 
@@ -153,18 +153,18 @@
                 <div>
                     <label class="flex items-center gap-2 text-xs font-semibold text-[#526257] mb-3">
                         <i data-lucide="layout-list" class="w-3.5 h-3.5 text-[#78947B]"></i>
-                        Report type
+                        Jenis laporan
                     </label>
 
                     <div class="relative">
                         <select name="report_type"
                             class="w-full appearance-none rounded-xl border border-[#E3EAE1] bg-[#F8FAF7] px-4 py-3.5 pr-11 text-xs font-medium text-[#526257] transition-all duration-200 hover:border-[#C8D7C4] focus:outline-none focus:bg-white focus:border-[#78947B] focus:ring-4 focus:ring-[#78947B]/10">
-                            <option value="">Select report type</option>
-                            <option value="wellbeing">Wellbeing Summary</option>
-                            <option value="participation">Participation Report</option>
-                            <option value="mood">Mood Distribution Report</option>
-                            <option value="department">Department Comparison Report</option>
-                            <option value="program">Wellbeing Program Report</option>
+                            <option value="">Pilih jenis laporan</option>
+                            <option value="wellbeing">Ringkasan Kesejahteraan</option>
+                            <option value="participation">Laporan Partisipasi</option>
+                            <option value="mood">Laporan Distribusi Suasana Hati</option>
+                            <option value="department">Laporan Perbandingan Departemen</option>
+                            <option value="program">Laporan Program Kesejahteraan</option>
                         </select>
 
                         <i data-lucide="chevron-down"
@@ -172,7 +172,7 @@
                     </div>
 
                     <p class="text-[10px] text-[#A0A9A1] mt-2">
-                        Choose the data you want to include.
+                        Pilih data yang ingin disertakan.
                     </p>
                 </div>
 
@@ -180,16 +180,16 @@
                 <div>
                     <label class="flex items-center gap-2 text-xs font-semibold text-[#526257] mb-3">
                         <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-[#78947B]"></i>
-                        Reporting period
+                        Periodee pelaporan
                     </label>
 
                     <div class="relative">
                         <select name="period"
                             class="w-full appearance-none rounded-xl border border-[#E3EAE1] bg-[#F8FAF7] px-4 py-3.5 pr-11 text-xs font-medium text-[#526257] transition-all duration-200 hover:border-[#C8D7C4] focus:outline-none focus:bg-white focus:border-[#78947B] focus:ring-4 focus:ring-[#78947B]/10">
-                            <option value="">Select reporting period</option>
-                            <option value="monthly">Monthly</option>
-                            <option value="quarterly">Quarterly</option>
-                            <option value="yearly">Yearly</option>
+                            <option value="">Pilih periode pelaporan</option>
+                            <option value="monthly">Bulanan</option>
+                            <option value="quarterly">Triwulanan</option>
+                            <option value="yearly">Tahunan</option>
                         </select>
 
                         <i data-lucide="chevron-down"
@@ -197,7 +197,7 @@
                     </div>
 
                     <p class="text-[10px] text-[#A0A9A1] mt-2">
-                        Define the timeframe for your report.
+                        Tentukan rentang waktu laporan Anda.
                     </p>
                 </div>
 
@@ -211,7 +211,7 @@
                     <i data-lucide="info" class="w-3.5 h-3.5 text-[#91A28E] shrink-0 mt-0.5"></i>
 
                     <p class="text-[10px] text-[#9AA39B] leading-relaxed max-w-sm">
-                        Reports are generated from aggregated organizational wellbeing data.
+                        Laporan are generated from aggregated organizational wellbeing data.
                     </p>
                 </div>
                 <button type="submit"
@@ -220,7 +220,7 @@
                     <i data-lucide="file-chart-column"
                         class="h-4 w-4 text-green-100 transition-transform duration-200 group-hover:scale-110"></i>
 
-                    <span>Generate Report</span>
+                    <span>Buat Laporan</span>
 
                     <i data-lucide="arrow-right"
                         class="h-4 w-4 text-green-200 transition-transform duration-200 group-hover:translate-x-1"></i>
@@ -245,11 +245,11 @@
 
                     <div>
                         <h2 class="text-sm font-semibold text-gray-800">
-                            Report History
+                            Riwayat Laporan
                         </h2>
 
                         <p class="text-xs text-gray-500 mt-0.5">
-                            Previously generated organizational reports
+                            Laporan organisasi yang pernah dibuat
                         </p>
                     </div>
                 </div>
@@ -258,7 +258,7 @@
             <span
                 class="inline-flex items-center gap-2 w-fit rounded-lg bg-gray-50 border border-gray-200 px-3 py-2 text-xs font-medium text-gray-600">
                 <span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>
-                Recent Reports
+                Laporan Terbaru
             </span>
 
         </div>
@@ -274,19 +274,19 @@
                     <tr class="border-b border-gray-200">
 
                         <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                            Report Name
+                            Nama Laporan
                         </th>
 
                         <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                            Report Type
+                            Jenis Laporan
                         </th>
 
                         <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                            Period
+                            Periode
                         </th>
 
                         <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                            Generated
+                            Dibuat
                         </th>
 
                         <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -294,7 +294,7 @@
                         </th>
 
                         <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500 text-right">
-                            Action
+                            Tindakan
                         </th>
 
                     </tr>
@@ -322,7 +322,7 @@
                                         </p>
 
                                         <p class="text-[11px] text-gray-400 mt-1">
-                                            Organizational report
+                                            Organisasial report
                                         </p>
                                     </div>
 
@@ -375,7 +375,7 @@
                                 <a href="{{ route('wellbeing.hr.reports.show', $report->id) }}"
                                     class="group inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700 transition duration-150 hover:border-green-800 hover:bg-green-900 hover:text-white">
 
-                                    View Details
+                                    Lihat Detail
 
                                     <i data-lucide="arrow-right"
                                         class="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"></i>
@@ -400,11 +400,11 @@
                                     </div>
 
                                     <p class="text-sm font-semibold text-gray-700">
-                                        No reports available
+                                        Belum ada laporan
                                     </p>
 
                                     <p class="text-xs text-gray-500 mt-1.5">
-                                        Generated reports will appear here.
+                                        Dibuat reports will appear here.
                                     </p>
 
                                 </div>
@@ -431,11 +431,11 @@
 
         <div>
             <p class="text-xs font-semibold text-[#526257]">
-                Privacy and data protection
+                Privasi dan perlindungan data
             </p>
 
             <p class="text-[11px] text-[#89948B] mt-1 leading-relaxed">
-                Reports must contain aggregated organizational information only.
+                Laporan must contain aggregated organizational information only.
                 Individual self-assessments, personal notes, and individual
                 face-analysis results must never be included in HR reports.
             </p>
@@ -449,7 +449,7 @@
         </p>
 
         <p class="text-[10px] text-[#A0A9A1]">
-            Supporting a healthier workplace, together.
+            Bersama-sama mendukung lingkungan kerja yang lebih sehat.
         </p>
     </footer>
 @endsection

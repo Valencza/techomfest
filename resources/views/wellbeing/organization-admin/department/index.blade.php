@@ -39,17 +39,17 @@
     {{-- PAGE HEADER --}}
     <section class="mb-8">
         <p class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#78947B] mb-3">
-            Organization Structure
+            Struktur Organisasi
         </p>
 
         <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5">
             <div>
                 <h1 class="text-2xl sm:text-[30px] font-semibold tracking-tight text-[#263B32]">
-                    Departments
+                    Departemen
                 </h1>
 
                 <p class="text-sm text-[#89948B] mt-2 leading-relaxed">
-                    Organize teams and manage your organization's department structure.
+                    Atur tim dan kelola struktur departemen organisasi Anda.
                 </p>
             </div>
 
@@ -61,7 +61,7 @@
                     <path d="M12 5v14M5 12h14" />
                 </svg>
 
-                Add Department
+                Tambah Departemen
             </a>
         </div>
     </section>
@@ -76,16 +76,16 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
 
                 <span class="text-[10px] font-semibold tracking-wide text-[#587A60] uppercase">
-                    Department management
+                    Pengelolaan Departemen
                 </span>
             </div>
 
             <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#263B32]">
-                Build a well-organized workplace structure.
+                Bangun struktur lingkungan kerja yang tertata dengan baik.
             </h2>
 
             <p class="text-sm text-[#718078] mt-3 leading-relaxed max-w-xl">
-                Manage departments, organize team structures, and
+                Kelola Departemen, organize team structures, and
                 maintain a clear organizational directory.
             </p>
         </div>
@@ -102,16 +102,16 @@
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
             <div>
                 <h2 class="text-base font-semibold text-[#263B32]">
-                    Department overview
+                    Ringkasan Departemen
                 </h2>
 
                 <p class="text-xs text-[#929B93] mt-1">
-                    Summary of your organization's department structure.
+                    Ringkasan struktur departemen organisasi Anda.
                 </p>
             </div>
 
             <span class="text-[10px] text-[#929B93]">
-                Organization summary
+                Ringkasan Organisasi
             </span>
         </div>
 
@@ -122,7 +122,7 @@
                 class="group bg-white border border-[#E6EBE5] rounded-2xl p-5 sm:p-6 hover:border-[#CFDCCB] hover:shadow-sm transition">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Total departments
+                        Total Departemen
                     </p>
 
                     <div class="w-10 h-10 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-emerald-800">
@@ -139,7 +139,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-2">
-                    All registered departments
+                    Seluruh departemen terdaftar
                 </p>
             </div>
 
@@ -149,7 +149,7 @@
                 class="group bg-white border border-[#E6EBE5] rounded-2xl p-5 sm:p-6 hover:border-[#CFDCCB] hover:shadow-sm transition">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Active departments
+                        Departemen Aktif
                     </p>
 
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-800">
@@ -166,7 +166,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-2">
-                    Currently active departments
+                    Departemen yang sedang aktif
                 </p>
             </div>
 
@@ -176,7 +176,7 @@
                 class="group bg-white border border-[#E6EBE5] rounded-2xl p-5 sm:p-6 hover:border-[#CFDCCB] hover:shadow-sm transition">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Assigned members
+                        Anggota yang Ditugaskan
                     </p>
 
                     <div class="w-10 h-10 rounded-xl bg-[#EDF0F3] flex items-center justify-center text-[#72869A]">
@@ -194,7 +194,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-2">
-                    Members across all departments
+                    Anggota di seluruh departemen
                 </p>
             </div>
 
@@ -212,18 +212,18 @@
 
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Department directory
+                        Daftar Departemen
                     </h2>
 
                     <p class="text-[11px] text-[#929B93] mt-1.5">
-                        View and manage departments in your organization.
+                        Lihat dan kelola departemen dalam organisasi Anda.
                     </p>
                 </div>
 
                 <span
                     class="inline-flex items-center gap-2 text-[10px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-100 rounded-full px-3 py-1.5 w-fit">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
-                    All departments
+                    Semua Departemen
                 </span>
 
             </div>
@@ -244,7 +244,7 @@
                     </svg>
 
                     <input type="text" name="search" value="{{ request('search') }}"
-                        placeholder="Search department name..."
+                        placeholder="Cari department name..."
                         class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] pl-11 pr-4 py-3 text-xs text-[#526257] placeholder:text-[#A0A9A1] focus:bg-white focus:border-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-800/10 transition">
                 </div>
 
@@ -255,7 +255,7 @@
                         <circle cx="11" cy="11" r="7" />
                         <path d="m20 20-4-4" />
                     </svg>
-                    Search
+                    Cari
                 </button>
 
                 @if (request('search'))
@@ -265,7 +265,7 @@
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M18 6 6 18M6 6l12 12" />
                         </svg>
-                        Reset
+                        Atur Ulang
                     </a>
                 @endif
             </form>
@@ -279,19 +279,19 @@
                 <thead>
                     <tr class="bg-[#FAFBF9] border-y border-[#EDF0EC]">
                         <th class="py-4 px-6 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93]">
-                            Department
+                            Departemen
                         </th>
 
                         <th class="py-4 px-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93]">
-                            Department Code
+                            Kode Departemen
                         </th>
 
                         <th class="py-4 px-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93]">
-                            Head of Department
+                            Kepala Departemen
                         </th>
 
                         <th class="py-4 px-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93]">
-                            Members
+                            Anggota
                         </th>
 
                         <th class="py-4 px-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93]">
@@ -300,7 +300,7 @@
 
                         <th
                             class="py-4 px-6 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93] text-right">
-                            Actions
+                            Tindakan
                         </th>
                     </tr>
                 </thead>
@@ -365,7 +365,7 @@
                                 <span
                                     class="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-2.5 py-1.5 text-[10px] font-semibold text-emerald-800">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
-                                    Active
+                                    Aktif
                                 </span>
                             </td>
 
@@ -384,7 +384,7 @@
                                             <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
                                         </svg>
 
-                                        Edit
+                                        Ubah
                                     </a>
 
                                     <form action="{{ route('wellbeing.admin.departments.destroy', $department->id) }}"
@@ -405,7 +405,7 @@
                                                 <path d="M10 11v5M14 11v5" />
                                             </svg>
 
-                                            Delete
+                                            Hapus
                                         </button>
 
                                     </form>
@@ -430,12 +430,12 @@
                                 </div>
 
                                 <p class="text-sm font-semibold text-[#35483B]">
-                                    No departments found
+                                    Departemen tidak ditemukan
                                 </p>
 
                                 <p class="text-xs text-[#9AA39B] mt-2">
                                     @if (request('search'))
-                                        No departments match your search.
+                                        Tidak ada departemens match your search.
                                     @else
                                         Your registered departments will appear here.
                                     @endif
@@ -448,7 +448,7 @@
                                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M12 5v14M5 12h14" />
                                         </svg>
-                                        Add your first department
+                                        Tambahkan departemen pertama Anda
                                     </a>
                                 @endif
 
@@ -486,7 +486,7 @@
                             <path d="m15 18-6-6 6-6" />
                         </svg>
 
-                        Previous
+                        Sebelumnya
                     </a>
                 @else
                     <button type="button" disabled
@@ -495,7 +495,7 @@
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m15 18-6-6 6-6" />
                         </svg>
-                        Previous
+                        Sebelumnya
                     </button>
                 @endif
 
@@ -503,7 +503,7 @@
                     <a href="{{ $departments->nextPageUrl() }}"
                         class="inline-flex items-center gap-2 rounded-lg border border-[#E3EAE1] bg-white px-3.5 py-2.5 text-[10px] font-semibold text-[#587A60] hover:bg-[#EDF3EC] transition">
 
-                        Next
+                        Berikutnya
 
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -513,7 +513,7 @@
                 @else
                     <button type="button" disabled
                         class="inline-flex items-center gap-2 rounded-lg border border-[#E9EDE8] bg-white px-3.5 py-2.5 text-[10px] font-semibold text-[#A0A9A1] opacity-50 cursor-not-allowed">
-                        Next
+                        Berikutnya
                         <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                             <path d="m9 18 6-6-6-6" />
@@ -541,7 +541,7 @@
 
         <div>
             <p class="text-xs font-semibold text-[#526257]">
-                Department structure management
+                Pengelolaan Struktur Departemen
             </p>
 
             <p class="text-[11px] text-[#89948B] mt-1.5 leading-relaxed max-w-2xl">
@@ -562,7 +562,7 @@
         </p>
 
         <p class="text-[10px] text-[#A0A9A1]">
-            Organization Management Workspace
+            Ruang Kerja Pengelolaan Organisasi
         </p>
 
     </footer>

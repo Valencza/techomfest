@@ -3,12 +3,12 @@
 
     <div>
         <label for="organization-name" class="mb-2 block text-xs font-semibold text-[#526257]">
-            Organization name
+            Nama Organisasi
             <span class="ml-0.5 text-[#B96D58]">*</span>
         </label>
 
         <input id="organization-name" type="text" name="name" value="{{ old('name', $organization->name ?? '') }}"
-            required maxlength="255" placeholder="Enter organization name"
+            required maxlength="255" placeholder="Masukkan nama organisasi"
             class="w-full rounded-xl border {{ $errors->has('name') ? 'border-[#D9A99A] bg-[#FFFAF8] focus:border-[#B96D58] focus:ring-[#B96D58]/10' : 'border-[#E3EAE1] bg-[#FAFBF9] focus:border-[#78947B] focus:ring-[#78947B]/10' }} px-4 py-3 text-sm text-[#263B32] placeholder:text-[#A0A9A1] transition focus:outline-none focus:ring-4">
 
         @error('name')
@@ -26,7 +26,7 @@
     {{-- ORGANIZATION CODE / SLUG --}}
     <div>
         <label for="organization-slug" class="mb-2 block text-xs font-semibold text-[#526257]">
-            Organization code / slug
+            Kode Organisasi / slug
             <span class="ml-0.5 text-[#B96D58]">*</span>
         </label>
 
@@ -40,7 +40,7 @@
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 11v5m0-8h.01" />
             </svg>
-            Use letters, numbers, hyphens, or underscores. This code must be unique.
+            Gunakan huruf, angka, tanda hubung, atau garis bawah. Kode ini harus unik.
         </p>
 
         @error('slug')
@@ -58,13 +58,13 @@
     {{-- ORGANIZATION EMAIL --}}
     <div>
         <label for="organization-email" class="mb-2 block text-xs font-semibold text-[#526257]">
-            Organization email
+            Surel Organisasi
             <span class="ml-0.5 text-[#B96D58]">*</span>
         </label>
 
         <input id="organization-email" type="email" name="email"
             value="{{ old('email', $organization->email ?? '') }}" required maxlength="255"
-            placeholder="e.g. admin@organization.com"
+            placeholder="contoh: admin@organisasi.com"
             class="w-full rounded-xl border {{ $errors->has('email') ? 'border-[#D9A99A] bg-[#FFFAF8] focus:border-[#B96D58] focus:ring-[#B96D58]/10' : 'border-[#E3EAE1] bg-[#FAFBF9] focus:border-[#78947B] focus:ring-[#78947B]/10' }} px-4 py-3 text-sm text-[#263B32] placeholder:text-[#A0A9A1] transition focus:outline-none focus:ring-4">
 
         @error('email')
@@ -82,7 +82,7 @@
     {{-- ORGANIZATION STATUS --}}
     <div>
         <label for="organization-status" class="mb-2 block text-xs font-semibold text-[#526257]">
-            Organization status
+            Status Organisasi
             <span class="ml-0.5 text-[#B96D58]">*</span>
         </label>
 
@@ -91,11 +91,11 @@
                 class="w-full appearance-none rounded-xl border {{ $errors->has('status') ? 'border-[#D9A99A] bg-[#FFFAF8] focus:border-[#B96D58] focus:ring-[#B96D58]/10' : 'border-[#E3EAE1] bg-[#FAFBF9] focus:border-[#78947B] focus:ring-[#78947B]/10' }} px-4 py-3 pr-10 text-sm text-[#263B32] transition focus:outline-none focus:ring-4">
                 <option value="active"
                     {{ old('status', $organization->status ?? 'active') === 'active' ? 'selected' : '' }}>
-                    Active
+                    Aktif
                 </option>
                 <option value="inactive"
                     {{ old('status', $organization->status ?? 'active') === 'inactive' ? 'selected' : '' }}>
-                    Inactive
+                    Tidak Aktif
                 </option>
             </select>
 
@@ -106,7 +106,7 @@
         </div>
 
         <p class="mt-2 text-[10px] leading-relaxed text-[#929B93]">
-            Choose whether this organization is currently active in the system.
+            Pilih apakah organisasi ini sedang aktif di dalam sistem.
         </p>
 
         @error('status')

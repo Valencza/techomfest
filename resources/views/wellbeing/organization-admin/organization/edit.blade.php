@@ -12,16 +12,16 @@
                 <div class="flex items-center gap-2 mb-3">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
                     <p class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#78947B]">
-                        Organization Management
+                        Pengelolaan Organisasi
                     </p>
                 </div>
 
                 <h1 class="text-2xl sm:text-[30px] font-semibold tracking-tight text-[#263B32]">
-                    Edit Organization
+                    Ubah Organisasi
                 </h1>
 
                 <p class="text-sm text-[#89948B] mt-2 leading-relaxed">
-                    Update organization profile information and maintain accurate records.
+                    Perbarui informasi profil organisasi dan jaga keakuratan catatan.
                 </p>
             </div>
 
@@ -33,7 +33,7 @@
                     <path d="m15 18-6-6 6-6" />
                 </svg>
 
-                Back to directory
+                Kembali ke daftar
             </a>
         </div>
     </section>
@@ -53,7 +53,7 @@
 
             <div class="min-w-0">
                 <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#78947B] mb-1">
-                    Organization Profile
+                    Profil Organisasi
                 </p>
 
                 <h2 class="text-base sm:text-lg font-semibold text-[#263B32] truncate">
@@ -61,7 +61,7 @@
                 </h2>
 
                 <p class="text-xs text-[#718078] mt-1">
-                    Review and modify this organization's information.
+                    Tinjau dan ubah informasi organisasi ini.
                 </p>
             </div>
         </div>
@@ -83,11 +83,11 @@
 
             <div>
                 <p class="text-xs font-semibold text-red-700">
-                    Please check your information
+                    Silakan periksa informasi Anda
                 </p>
 
                 <p class="text-[11px] text-red-600 mt-1 leading-relaxed">
-                    Some fields contain errors. Review the highlighted inputs and try again.
+                    Beberapa kolom berisi kesalahan. Periksa kolom yang ditandai, lalu coba kembali.
                 </p>
             </div>
         </div>
@@ -110,11 +110,11 @@
 
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Organization Details
+                        Detail Organisasi
                     </h2>
 
                     <p class="text-[11px] text-[#929C93] mt-1">
-                        Fill in the fields below to update the organization profile.
+                        Isi kolom berikut untuk memperbarui profil organisasi.
                     </p>
                 </div>
             </div>
@@ -135,13 +135,13 @@
                 class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 px-6 sm:px-8 py-5 bg-[#FAFBF9] border-t border-[#EDF0EC]">
 
                 <p class="text-[10px] text-[#929C93] leading-relaxed">
-                    Ensure all organization information is accurate before saving.
+                    Pastikan seluruh informasi organisasi sudah benar sebelum menyimpan.
                 </p>
 
                 <div class="flex items-center justify-end gap-3">
                     <a href="{{ route('wellbeing.admin.organizations.index') }}"
                         class="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-[#E3EAE1] bg-white text-xs font-semibold text-[#718078] hover:bg-[#F4F7F3] transition">
-                        Cancel
+                        Batal
                     </a>
 
                     <button type="submit"
@@ -153,7 +153,7 @@
                             <path d="M17 21v-8H7v8M7 3v5h8" />
                         </svg>
 
-                        Update Organization
+                        Perbarui Organisasi
                     </button>
                 </div>
             </div>

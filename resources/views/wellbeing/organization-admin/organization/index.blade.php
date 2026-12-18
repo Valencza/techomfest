@@ -14,7 +14,7 @@
                 </svg>
             </div>
             <div>
-                <p class="font-semibold">Success</p>
+                <p class="font-semibold">Berhasil</p>
                 <p class="mt-0.5 text-xs leading-relaxed">{{ session('success') }}</p>
             </div>
         </div>
@@ -29,7 +29,7 @@
                 </svg>
             </div>
             <div>
-                <p class="font-semibold">Something went wrong</p>
+                <p class="font-semibold">Terjadi kesalahan</p>
                 <p class="mt-0.5 text-xs leading-relaxed">{{ session('error') }}</p>
             </div>
         </div>
@@ -40,17 +40,17 @@
         <div class="mb-3 flex items-center gap-2">
             <span class="h-1.5 w-1.5 rounded-full bg-[#78947B]"></span>
             <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#78947B]">
-                Organization Management
+                Pengelolaan Organisasi
             </p>
         </div>
 
         <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
                 <h1 class="text-2xl font-semibold tracking-tight text-[#263B32] sm:text-[30px]">
-                    Organizations
+                    Organisasi
                 </h1>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#89948B]">
-                    Manage organization profiles, monitor their status, and keep your directory up to date.
+                    Kelola profil organisasi, pantau statusnya, dan perbarui daftar organisasi Anda.
                 </p>
             </div>
 
@@ -59,7 +59,7 @@
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <path d="M12 5v14M5 12h14"/>
                 </svg>
-                Add Organization
+                Tambah Organisasi
             </a>
         </div>
     </section>
@@ -72,12 +72,12 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
 
                 <span class="text-[10px] font-semibold tracking-wide text-[#587A60] uppercase">
-                    Organization directory
+                    Daftar Organisasi
                 </span>
             </div>
 
             <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#263B32]">
-                Keep your organization information organized.
+                Pastikan informasi organisasi Anda tertata.
             </h2>
 
             <p class="text-sm text-[#718078] mt-3 leading-relaxed max-w-xl">
@@ -97,14 +97,14 @@
         <div class="mb-5 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <h2 class="text-base font-semibold tracking-tight text-[#263B32]">
-                    Organization overview
+                    Ringkasan Organisasi
                 </h2>
                 <p class="mt-1 text-xs text-[#929B93]">
-                    A quick summary of your organization directory.
+                    Ringkasan singkat daftar organisasi Anda.
                 </p>
             </div>
             <span class="mt-2 text-[10px] font-medium text-[#89948B] sm:mt-0">
-                Live directory summary
+                Ringkasan Daftar Terkini
             </span>
         </div>
 
@@ -114,7 +114,7 @@
             <div class="group rounded-2xl border border-[#E7ECE5] bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#D6E2D4] hover:shadow-[0_10px_28px_rgba(38,59,50,0.05)]">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-xs font-medium text-[#7D897F]">Total organizations</p>
+                        <p class="text-xs font-medium text-[#7D897F]">Total Organisasi</p>
                         <p class="mt-4 text-3xl font-semibold tracking-tight text-[#263B32]">
                             {{ $totalOrganizations }}
                         </p>
@@ -127,7 +127,7 @@
                 </div>
                 <div class="mt-4 flex items-center gap-2 border-t border-[#F0F3EF] pt-3">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#78947B]"></span>
-                    <p class="text-[11px] text-[#A0A9A1]">All registered organizations</p>
+                    <p class="text-[11px] text-[#A0A9A1]">Seluruh organisasi terdaftar</p>
                 </div>
             </div>
 
@@ -135,7 +135,7 @@
             <div class="group rounded-2xl border border-[#E7ECE5] bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#D6E2D4] hover:shadow-[0_10px_28px_rgba(38,59,50,0.05)]">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-xs font-medium text-[#7D897F]">Active organizations</p>
+                        <p class="text-xs font-medium text-[#7D897F]">Organisasi Aktif</p>
                         <p class="mt-4 text-3xl font-semibold tracking-tight text-[#263B32]">
                             {{ $activeOrganizations }}
                         </p>
@@ -149,7 +149,7 @@
                 </div>
                 <div class="mt-4 flex items-center gap-2 border-t border-[#F0F3EF] pt-3">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#587A60]"></span>
-                    <p class="text-[11px] text-[#A0A9A1]">Currently active organizations</p>
+                    <p class="text-[11px] text-[#A0A9A1]">Organisasi yang sedang aktif</p>
                 </div>
             </div>
 
@@ -157,7 +157,7 @@
             <div class="group rounded-2xl border border-[#E7ECE5] bg-white p-5 transition duration-200 hover:-translate-y-0.5 hover:border-[#E7D9D2] hover:shadow-[0_10px_28px_rgba(38,59,50,0.05)]">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-xs font-medium text-[#7D897F]">Inactive organizations</p>
+                        <p class="text-xs font-medium text-[#7D897F]">Organisasi Tidak Aktif</p>
                         <p class="mt-4 text-3xl font-semibold tracking-tight text-[#263B32]">
                             {{ $inactiveOrganizations }}
                         </p>
@@ -171,7 +171,7 @@
                 </div>
                 <div class="mt-4 flex items-center gap-2 border-t border-[#F0F3EF] pt-3">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#A47E68]"></span>
-                    <p class="text-[11px] text-[#A0A9A1]">Currently inactive organizations</p>
+                    <p class="text-[11px] text-[#A0A9A1]">Organisasi yang sedang tidak aktif</p>
                 </div>
             </div>
 
@@ -193,9 +193,9 @@
                     </svg>
                 </div>
                 <div>
-                    <h2 class="text-sm font-semibold text-[#263B32]">Organization directory</h2>
+                    <h2 class="text-sm font-semibold text-[#263B32]">Daftar Organisasi</h2>
                     <p class="mt-1 text-[11px] text-[#929B93]">
-                        Browse, search, and manage registered organization profiles.
+                        Jelajahi, cari, dan kelola profil organisasi yang terdaftar.
                     </p>
                 </div>
             </div>
@@ -218,16 +218,16 @@
                         <path d="m16 16 4.5 4.5"/>
                     </svg>
                     <input type="text" name="search" value="{{ $search }}"
-                        placeholder="Search organization name or code..."
+                        placeholder="Cari nama atau kode organisasi..."
                         class="w-full rounded-xl border border-[#E3EAE1] bg-white py-3 pl-11 pr-4 text-xs text-[#526257] placeholder:text-[#A0A9A1] transition focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
                 </div>
 
                 <div class="relative lg:w-48">
                     <select name="status"
                         class="w-full appearance-none rounded-xl border border-[#E3EAE1] bg-white px-4 py-3 pr-10 text-xs text-[#526257] transition focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
-                        <option value="">All statuses</option>
-                        <option value="active" {{ $status === 'active' ? 'selected' : '' }}>Active</option>
-                        <option value="inactive" {{ $status === 'inactive' ? 'selected' : '' }}>Inactive</option>
+                        <option value="">Semua Status</option>
+                        <option value="active" {{ $status === 'active' ? 'selected' : '' }}>Aktif</option>
+                        <option value="inactive" {{ $status === 'inactive' ? 'selected' : '' }}>Tidak Aktif</option>
                     </select>
                     <svg class="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#89948B]"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -241,13 +241,13 @@
                         <circle cx="10.8" cy="10.8" r="6.8"/>
                         <path d="m16 16 4.5 4.5"/>
                     </svg>
-                    Apply filters
+                    Terapkan Penyaring
                 </button>
 
                 @if ($search || $status)
                     <a href="{{ route('wellbeing.admin.organizations.index') }}"
                         class="inline-flex items-center justify-center gap-2 rounded-xl border border-[#E3EAE1] bg-white px-4 py-3 text-xs font-semibold text-[#718078] transition hover:bg-[#F3F6F2]">
-                        Reset
+                        Atur Ulang
                     </a>
                 @endif
             </form>
@@ -259,22 +259,22 @@
                 <thead>
                     <tr class="border-y border-[#EDF0EC] bg-[#F8FAF7]">
                         <th class="px-6 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#929B93]">
-                            Organization
+                            Organisasi
                         </th>
                         <th class="px-4 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#929B93]">
-                            Organization code
+                            Kode Organisasi
                         </th>
                         <th class="px-4 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#929B93]">
-                            Email
+                            Surel
                         </th>
                         <th class="px-4 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#929B93]">
-                            Members
+                            Anggota
                         </th>
                         <th class="px-4 py-3.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#929B93]">
                             Status
                         </th>
                         <th class="px-6 py-3.5 text-right text-[10px] font-bold uppercase tracking-[0.12em] text-[#929B93]">
-                            Actions
+                            Tindakan
                         </th>
                     </tr>
                 </thead>
@@ -291,7 +291,7 @@
                                         <p class="text-xs font-semibold text-[#35483B]">
                                             {{ $organization->name }}
                                         </p>
-                                        <p class="mt-1 text-[10px] text-[#A0A9A1]">Organization profile</p>
+                                        <p class="mt-1 text-[10px] text-[#A0A9A1]">Profil Organisasi</p>
                                     </div>
                                 </div>
                             </td>
@@ -323,7 +323,7 @@
                                 @if ($organization->status === 'active')
                                     <span class="inline-flex items-center gap-1.5 rounded-full border border-[#DCE8DA] bg-[#EDF3EC] px-2.5 py-1 text-[10px] font-semibold text-[#587A60]">
                                         <span class="h-1.5 w-1.5 rounded-full bg-[#78947B]"></span>
-                                        Active
+                                        Aktif
                                     </span>
                                 @else
                                     <span class="inline-flex items-center gap-1.5 rounded-full border border-[#EADBD3] bg-[#F5EEEA] px-2.5 py-1 text-[10px] font-semibold text-[#A47E68]">
@@ -342,7 +342,7 @@
                                             <path d="M12 20h9"/>
                                             <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z"/>
                                         </svg>
-                                        Edit
+                                        Ubah
                                     </a>
 
                                     {{-- DELETE --}}
@@ -357,7 +357,7 @@
                                             <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                                 <path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 10v6m4-6v6"/>
                                             </svg>
-                                            Delete
+                                            Hapus
                                         </button>
                                     </form>
                                 </div>
@@ -371,14 +371,14 @@
                                         <path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2M10 21v-3h4v3"/>
                                     </svg>
                                 </div>
-                                <p class="text-sm font-semibold text-[#526257]">No organizations found</p>
+                                <p class="text-sm font-semibold text-[#526257]">Organisasi tidak ditemukan</p>
                                 <p class="mx-auto mt-2 max-w-xs text-xs leading-relaxed text-[#9AA39B]">
-                                    No organizations match your current search or status filter. Try adjusting your filters.
+                                    Tidak ada organisasi yang sesuai dengan pencarian atau penyaring status saat ini. Coba sesuaikan penyaring Anda.
                                 </p>
                                 @if ($search || $status)
                                     <a href="{{ route('wellbeing.admin.organizations.index') }}"
                                         class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#587A60] hover:text-[#263B32]">
-                                        Clear filters
+                                        Hapus Penyaring
                                         <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <path d="M5 12h14m-6-6 6 6-6 6"/>
                                         </svg>
@@ -415,9 +415,9 @@
             </svg>
         </div>
         <div>
-            <p class="text-xs font-semibold text-[#526257]">Organization data management</p>
+            <p class="text-xs font-semibold text-[#526257]">Pengelolaan Data Organisasi</p>
             <p class="mt-1 text-[11px] leading-relaxed text-[#89948B]">
-                Keep organization information accurate and up to date. Access and management actions must remain within the administrator's authorized scope.
+                Pastikan informasi organisasi akurat dan selalu diperbarui. Akses serta tindakan pengelolaan harus sesuai dengan kewenangan administrator.
             </p>
         </div>
     </section>
@@ -428,7 +428,7 @@
             © {{ date('Y') }} Wellbeing Assistant
         </p>
         <p class="text-[10px] text-[#A0A9A1]">
-            Organization Management Workspace
+            Ruang Kerja Pengelolaan Organisasi
         </p>
     </footer>
 

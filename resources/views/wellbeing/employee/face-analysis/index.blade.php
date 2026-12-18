@@ -10,12 +10,12 @@
         <div class="flex items-center gap-2 mb-3">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
             <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-800">
-                Optional Reflection
+                Refleksi Opsional
             </p>
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263B32]">
-            A little more insight, if you wish.
+            Tambahkan informasi lebih lanjut jika Anda berkenan.
         </h1>
 
         <p class="text-sm text-[#89948B] mt-3 leading-relaxed max-w-2xl">
@@ -31,16 +31,16 @@
         <div class="flex items-center justify-between gap-4 mb-4">
             <div>
                 <p class="text-sm font-semibold text-[#263B32]">
-                    Your check-in progress
+                    Progres pemeriksaan kondisi Anda
                 </p>
                 <p class="text-xs text-[#929B93] mt-1.5">
-                    Step 3 of 4 · Face Analysis
+                    Langkah 3 dari 4 · Analisis Wajah
                 </p>
             </div>
 
             <div class="flex flex-col items-end">
                 <span class="text-lg font-semibold text-emerald-800">75%</span>
-                <span class="text-[10px] text-[#929B93]">Completed</span>
+                <span class="text-[10px] text-[#929B93]">Selesai</span>
             </div>
         </div>
 
@@ -49,10 +49,10 @@
         </div>
 
         <div class="grid grid-cols-4 gap-2 mt-5">
-            <div class="min-w-0 text-[10px] sm:text-xs text-emerald-800">Daily Mood</div>
-            <div class="min-w-0 text-[10px] sm:text-xs text-emerald-800">Assessment</div>
-            <div class="min-w-0 text-[10px] sm:text-xs font-semibold text-emerald-800">Face Analysis</div>
-            <div class="min-w-0 text-[10px] sm:text-xs text-[#A0A9A1] text-right">Result</div>
+            <div class="min-w-0 text-[10px] sm:text-xs text-emerald-800">Suasana Hati Harian</div>
+            <div class="min-w-0 text-[10px] sm:text-xs text-emerald-800">Penilaian</div>
+            <div class="min-w-0 text-[10px] sm:text-xs font-semibold text-emerald-800">Analisis Wajah</div>
+            <div class="min-w-0 text-[10px] sm:text-xs text-[#A0A9A1] text-right">Hasil</div>
         </div>
     </section>
 
@@ -63,7 +63,7 @@
         <div class="flex items-start justify-between gap-4 mb-6">
             <div>
                 <h2 class="text-lg sm:text-xl font-semibold text-[#263B32]">
-                    Facial Expression Analysis
+                    Analisis Ekspresi Wajah
                 </h2>
 
                 <p class="text-xs sm:text-sm text-[#929B93] mt-2 leading-relaxed">
@@ -99,11 +99,11 @@
                     </div>
 
                     <h3 class="text-sm font-semibold text-white">
-                        Camera preview
+                        Pratinjau Kamera
                     </h3>
 
                     <p class="text-[11px] text-[#C5D1C7] mt-2 max-w-xs leading-relaxed">
-                        Enable your camera to start the live preview.
+                        Aktifkan kamera untuk memulai pratinjau langsung.
                     </p>
 
                 </div>
@@ -113,7 +113,7 @@
                     <span id="cameraStatusDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
 
                     <span id="cameraStatus" class="text-[10px] font-medium text-white">
-                        Camera inactive
+                        Kamera tidak aktif
                     </span>
                 </div>
 
@@ -124,7 +124,7 @@
                     <span id="faceDetectionDot" class="w-2 h-2 rounded-full bg-gray-400"></span>
 
                     <span id="faceDetectionText" class="text-[10px] font-medium text-white">
-                        Waiting for camera
+                        Menunggu kamera
                     </span>
                 </div>
 
@@ -134,15 +134,15 @@
             <div class="bg-[#F6F8F5] border-t border-[#E5EBE4] px-4 py-4 flex items-center justify-between gap-3">
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-wider text-[#89948B]">
-                        Detected Expression
+                        Ekspresi Terdeteksi
                     </p>
 
                     <p id="expressionResult" class="text-sm font-semibold text-[#263B32] mt-1">
-                        Waiting for detection
+                        Menunggu deteksi
                     </p>
 
                     <p id="expressionLastDetected" class="text-[10px] text-[#89948B] mt-1">
-                        Last detected: --
+                        Deteksi terakhir: --
                     </p>
                 </div>
 
@@ -155,19 +155,19 @@
             <div class="bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
 
                 <p id="cameraMessage" class="text-[11px] text-[#89948B] text-center sm:text-left">
-                    Your camera has not been activated.
+                    Kamera Anda belum diaktifkan.
                 </p>
 
                 <div class="flex items-center gap-2">
 
                     <button type="button" id="startCamera"
                         class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 text-xs font-semibold text-white hover:bg-emerald-900 active:scale-[0.98] transition-all shadow-sm">
-                        Enable Camera
+                        Aktifkan Kamera
                     </button>
 
                     <button type="button" id="stopCamera" disabled
                         class="inline-flex items-center justify-center rounded-xl border border-[#DDE5DC] bg-white px-5 py-3 text-xs font-semibold text-[#647368] hover:bg-[#F6F8F5] hover:border-[#C8D6C7] transition disabled:opacity-40 disabled:cursor-not-allowed">
-                        Stop Camera
+                        Hentikan Kamera
                     </button>
                 </div>
             </div>
@@ -180,7 +180,7 @@
                 <span class="text-[#587A60]">♧</span>
 
                 <h3 class="text-xs font-semibold text-[#34443A]">
-                    Your privacy matters
+                    Privasi Anda penting
                 </h3>
             </div>
 
@@ -188,22 +188,22 @@
 
                 <li class="flex items-start gap-2">
                     <span class="text-[#78947B]">✓</span>
-                    <span>Camera access requires your explicit permission.</span>
+                    <span>Akses kamera memerlukan izin langsung dari Anda.</span>
                 </li>
 
                 <li class="flex items-start gap-2">
                     <span class="text-[#78947B]">✓</span>
-                    <span>Facial images are processed locally in your browser and are not uploaded or stored.</span>
+                    <span>Citra wajah diproses secara lokal di peramban Anda dan tidak diunggah maupun disimpan.</span>
                 </li>
 
                 <li class="flex items-start gap-2">
                     <span class="text-[#78947B]">✓</span>
-                    <span>Only permitted expression analysis metadata may be submitted to the system.</span>
+                    <span>Hanya metadata analisis ekspresi yang diizinkan yang dapat dikirimkan ke sistem.</span>
                 </li>
 
                 <li class="flex items-start gap-2">
                     <span class="text-[#78947B]">✓</span>
-                    <span>Your individual analysis is not accessible to your HR team.</span>
+                    <span>Hasil analisis pribadi Anda tidak dapat diakses oleh tim SDM.</span>
                 </li>
             </ul>
         </div>
@@ -232,7 +232,7 @@
                 <a href="{{ route('wellbeing.employee.recommendation') }}"
                     class="inline-flex items-center gap-2 text-xs font-medium text-[#89948B] hover:text-emerald-800 transition py-2">
 
-                    Skip face analysis
+                    Lewati analisis wajah
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
                         stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -244,7 +244,7 @@
                 <button type="submit"
                     class="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-xl bg-emerald-800 px-6 py-3.5 text-xs font-semibold text-white hover:bg-emerald-900 active:scale-[0.98] transition-all shadow-sm shadow-emerald-900/10">
 
-                    Continue with face analysis
+                    Lanjutkan dengan analisis wajah
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -329,10 +329,10 @@
 
             if (detected) {
                 dot.className = "w-2 h-2 rounded-full bg-green-400";
-                text.textContent = "Face detected";
+                text.textContent = "Wajah terdeteksi";
             } else {
                 dot.className = "w-2 h-2 rounded-full bg-yellow-400";
-                text.textContent = "No face detected";
+                text.textContent = "Wajah tidak terdeteksi";
             }
         }
 
@@ -570,9 +570,9 @@
                 !navigator.mediaDevices.getUserMedia
             ) {
                 updateStatus(
-                    "Camera unavailable",
+                    "Kamera tidak tersedia",
                     "bg-red-400",
-                    "Please open this application using HTTPS or localhost."
+                    "Silakan buka aplikasi ini menggunakan HTTPS atau localhost."
                 );
 
                 startButton.disabled = false;
@@ -585,7 +585,7 @@
                 updateStatus(
                     "Requesting permission",
                     "bg-yellow-400",
-                    "Please allow camera access in your browser."
+                    "Silakan izinkan akses kamera melalui peramban Anda."
                 );
 
                 manager = new FaceExpressionManager({
@@ -639,9 +639,9 @@
                 stopButton.disabled = false;
 
                 updateStatus(
-                    "Camera active",
+                    "Kamera aktif",
                     "bg-yellow-400",
-                    "Camera is active. Preparing face analysis models..."
+                    "Kamera aktif. Menyiapkan model analisis wajah..."
                 );
 
                 // 2. Siapkan backend TensorFlow.js.
@@ -654,9 +654,9 @@
                 manager.start();
 
                 updateStatus(
-                    "Camera active",
+                    "Kamera aktif",
                     "bg-green-400",
-                    "Face analysis is running locally in your browser."
+                    "Analisis wajah berjalan secara lokal di peramban Anda."
                 );
 
                 console.log(
@@ -685,9 +685,9 @@
                 stopButton.disabled = true;
 
                 updateStatus(
-                    "Camera unavailable",
+                    "Kamera tidak tersedia",
                     "bg-red-400",
-                    error.message || "Unable to initialize face analysis."
+                    error.message || "Tidak dapat memulai analisis wajah."
                 );
             }
         }
@@ -727,7 +727,7 @@
             faceCurrentlyDetected = false;
             currentSessionExpression = null;
 
-            expressionLastDetected.textContent = "Last detected: --";
+            expressionLastDetected.textContent = "Deteksi terakhir: --";
 
             updateExpressionDisplay(null);
             updateFaceStatus(false);
@@ -738,9 +738,9 @@
             stopButton.disabled = true;
 
             updateStatus(
-                "Camera inactive",
+                "Kamera tidak aktif",
                 "bg-gray-400",
-                "Your camera has been turned off."
+                "Kamera Anda telah dimatikan."
             );
         }
 

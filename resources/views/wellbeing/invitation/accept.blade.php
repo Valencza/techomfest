@@ -24,7 +24,7 @@
 
                     <div>
                         <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#89948B]">
-                            Organization Invitation
+                            Organisasi Invitation
                         </p>
 
                         <h1 class="mt-1 text-lg font-semibold text-[#35443B]">
@@ -55,7 +55,7 @@
 
                         <div>
                             <p class="text-[10px] font-semibold uppercase tracking-wider text-[#89948B]">
-                                Organization
+                                Organisasi
                             </p>
                             <p class="mt-1 text-base font-semibold text-[#35483B]">
                                 {{ $invitation->organization->name }}
@@ -78,7 +78,7 @@
 
                         <div>
                             <p class="text-[10px] font-semibold uppercase tracking-wider text-[#89948B]">
-                                Invitation Email
+                                Invitation Surel
                             </p>
 
                             <p class="mt-2 break-all text-sm font-medium text-[#35483B]">

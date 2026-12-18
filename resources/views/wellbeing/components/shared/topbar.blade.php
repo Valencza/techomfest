@@ -46,7 +46,7 @@
             <div class="flex items-center gap-2 mb-1">
 
                 <span class="text-[10px] font-medium uppercase tracking-[0.13em] text-[#91A99A]">
-                    Workspace
+                    Ruang Kerja
                 </span>
 
                 <span class="text-[10px] text-[#C5CEC6]">/</span>
@@ -58,7 +58,7 @@
             </div>
 
             <h1 class="text-[16px] font-semibold tracking-tight text-[#263B32] truncate">
-                @yield('page-title', 'Dashboard')
+                @yield('page-title', 'Dasbor')
             </h1>
 
         </div>

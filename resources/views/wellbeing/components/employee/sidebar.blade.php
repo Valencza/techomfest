@@ -21,7 +21,7 @@
                     wellbeing<span class="text-[#A9C5AD]">.</span>
                 </h1>
                 <p class="text-[10px] tracking-[0.12em] uppercase text-[#AFC0B1] mt-0.5">
-                    Employee Assistant
+                    Asisten Karyawan
                 </p>
             </div>
         </div>
@@ -32,7 +32,7 @@
 
         {{-- WORKSPACE --}}
         <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
-            Workspace
+            Ruang Kerja
         </p>
 
         <nav class="space-y-1">
@@ -58,7 +58,7 @@
 
                 </svg>
 
-                <span>Dashboard</span>
+                <span>Dasbor</span>
 
                 @if (request()->routeIs('wellbeing.employee.dashboard'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -86,7 +86,7 @@
 
                 </svg>
 
-                <span>Wellbeing Check-in</span>
+                <span>Pemeriksaan Kondisi</span>
 
                 @if (request()->routeIs('wellbeing.employee.checkin*') || request()->routeIs('wellbeing.employee.assessment*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -114,7 +114,7 @@
 
                 </svg>
 
-                <span>Recommendations</span>
+                <span>Rekomendasi</span>
 
                 @if (request()->routeIs('wellbeing.employee.recommendation*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -142,7 +142,7 @@
 
                 </svg>
 
-                <span>Wellbeing Programs</span>
+                <span>Program Kesejahteraan</span>
 
                 @if (request()->routeIs('wellbeing.employee.programs*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -172,7 +172,7 @@
 
                 </svg>
 
-                <span>My History</span>
+                <span>Riwayat Saya</span>
 
                 @if (request()->routeIs('wellbeing.employee.history*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -189,7 +189,7 @@
         <div class="mt-10">
 
             <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
-                Account
+                Akun
             </p>
 
             <form action="{{ route('wellbeing.logout') }}" method="POST">
@@ -209,7 +209,7 @@
 
                     </svg>
 
-                    <span>Sign out</span>
+                    <span>Keluar</span>
 
                 </button>
             </form>
@@ -240,7 +240,7 @@
                 </p>
 
                 <p class="text-[10px] text-[#AFC0B1] mt-0.5">
-                    Employee Account
+                    Karyawan Akun
                 </p>
 
             </div>

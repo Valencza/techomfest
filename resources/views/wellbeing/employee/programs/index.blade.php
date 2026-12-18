@@ -12,15 +12,15 @@
             <div>
                 <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#78947B]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#78947B]"></span>
-                    Employee Wellness
+                    Kesejahteraan Karyawan
                 </div>
 
                 <h1 class="mt-2 text-2xl font-semibold tracking-tight text-[#263B32]">
-                    Wellbeing Programs
+                    Program Kesejahteraan
                 </h1>
 
                 <p class="mt-2 text-sm text-[#879387]">
-                    Explore activities designed to support your wellbeing.
+                    Jelajahi kegiatan yang dirancang untuk mendukung kesejahteraan Anda.
                 </p>
             </div>
 
@@ -33,10 +33,10 @@
                 </div>
                 <div>
                     <p class="text-[10px] font-medium uppercase tracking-wider text-[#91A095]">
-                        Your Workspace
+                        Ruang Kerja Anda
                     </p>
                     <p class="text-sm font-semibold text-[#354A3B]">
-                        Wellness Activities
+                        Kegiatan Kesejahteraan
                     </p>
                 </div>
             </div>
@@ -65,14 +65,14 @@
                         <path d="m20 20-4-4" />
                     </svg>
 
-                    <input name="search" value="{{ request('search') }}" placeholder="Search wellbeing programs..."
+                    <input name="search" value="{{ request('search') }}" placeholder="Cari program kesejahteraan..."
                         class="w-full rounded-xl border border-[#DDE5DD] bg-[#FAFCFA] py-3 pl-11 pr-4 text-sm text-[#263B32] placeholder:text-[#A5B0A6] transition focus:border-[#78947B] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
                 </div>
 
                 <div class="relative lg:w-52">
                     <select name="status"
                         class="w-full cursor-pointer appearance-none rounded-xl border border-[#DDE5DD] bg-[#FAFCFA] px-4 py-3 pr-10 text-sm text-[#354A3B] transition focus:border-[#78947B] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
-                        <option value="">All Programs</option>
+                        <option value="">Semua Program</option>
 
                         @foreach (['upcoming' => 'Upcoming', 'active' => 'Ongoing', 'completed' => 'Completed'] as $key => $label)
                             <option value="{{ $key }}" {{ request('status') === $key ? 'selected' : '' }}>
@@ -92,7 +92,7 @@
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <path d="M4 4h16l-6 7v6l-4 3v-9L4 4Z" />
                     </svg>
-                    Search
+                    Cari
                 </button>
             </div>
         </form>
@@ -102,10 +102,10 @@
             <div class="mb-5 flex items-center justify-between">
                 <div>
                     <h2 class="text-base font-semibold text-[#263B32]">
-                        Discover Programs
+                        Temukan Program
                     </h2>
                     <p class="mt-1 text-xs text-[#89968B]">
-                        Browse activities available in your organization.
+                        Jelajahi kegiatan yang tersedia di organisasi Anda.
                     </p>
                 </div>
             </div>
@@ -128,19 +128,19 @@
                                     <span
                                         class="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700">
                                         <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                        Ongoing
+                                        Sedang Berlangsung
                                     </span>
                                 @elseif($program->status === 'upcoming')
                                     <span
                                         class="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700">
                                         <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-                                        Upcoming
+                                        Akan Datang
                                     </span>
                                 @else
                                     <span
                                         class="inline-flex items-center gap-2 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600">
                                         <span class="h-1.5 w-1.5 rounded-full bg-gray-400"></span>
-                                        Completed
+                                        Selesai
                                     </span>
                                 @endif
 
@@ -150,7 +150,7 @@
                                             stroke-width="1.8">
                                             <path d="m5 12 4 4L19 6" />
                                         </svg>
-                                        Joined
+                                        Diikuti
                                     </span>
                                 @endif
                             </div>
@@ -179,7 +179,7 @@
 
                                 <div>
                                     <p class="text-[10px] font-medium uppercase tracking-wider text-[#96A197]">
-                                        Program Schedule
+                                        Jadwal Program
                                     </p>
                                     <p class="mt-1 text-xs font-semibold text-[#354A3B]">
                                         {{ $program->start_date->format('d M Y') }}
@@ -192,7 +192,7 @@
                             {{-- DETAIL --}}
                             <a href="{{ route('wellbeing.employee.programs.show', $program->id) }}"
                                 class="mt-5 inline-flex w-full cursor-pointer items-center justify-between rounded-xl bg-emerald-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900">
-                                <span>Explore Program</span>
+                                <span>Jelajahi Program</span>
 
                                 <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24"
                                     fill="none" stroke="currentColor" stroke-width="1.8">
@@ -217,7 +217,7 @@
                         </div>
 
                         <h3 class="mt-4 text-base font-semibold text-[#354A3B]">
-                            No programs found
+                            Program tidak ditemukan
                         </h3>
 
                         <p class="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#89968B]">

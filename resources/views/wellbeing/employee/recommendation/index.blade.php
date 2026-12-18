@@ -10,16 +10,16 @@
         <div class="flex items-center gap-2 mb-3">
             <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
             <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#78947B]">
-                Your personal wellbeing
+                Kesejahteraan pribadi Anda
             </p>
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263B32]">
-            A little care goes a long way.
+            Perhatian kecil dapat membawa perubahan besar.
         </h1>
 
         <p class="text-sm text-[#89948B] mt-2 leading-relaxed">
-            Explore small activities that may support your daily wellbeing.
+            Jelajahi kegiatan sederhana yang dapat mendukung kesejahteraan harian Anda.
         </p>
     </section>
 
@@ -35,12 +35,12 @@
                     <path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z" />
                 </svg>
                 <span class="text-[10px] font-semibold uppercase tracking-wider text-[#587A60]">
-                    Your daily insight
+                    Wawasan harian Anda
                 </span>
             </div>
 
             <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#263B32] mt-4">
-                Small steps matter.
+                Langkah kecil tetap berarti.
             </h2>
 
             <p class="text-sm text-[#718078] mt-2 leading-relaxed max-w-xl">
@@ -73,11 +73,11 @@
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div>
                 <h2 class="text-base font-semibold text-[#263B32]">
-                    Recommended activities
+                    Kegiatan yang Direkomendasikan
                 </h2>
 
                 <p class="text-xs text-[#929B93] mt-1.5">
-                    Simple activities you can try throughout your day.
+                    Kegiatan sederhana yang dapat Anda coba sepanjang hari.
                 </p>
             </div>
 
@@ -178,7 +178,7 @@
                             </svg>
 
                             <p class="text-[10px] font-semibold uppercase tracking-wider text-[#587A60]">
-                                How to do it
+                                Cara melakukannya
                             </p>
                         </div>
 
@@ -234,7 +234,7 @@
 
                         <div>
                             <h3 class="text-sm font-semibold text-[#263B32]">
-                                Was this activity helpful?
+                                Apakah kegiatan ini bermanfaat?
                             </h3>
 
                             <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
@@ -259,7 +259,7 @@
 
                             <div>
                                 <p class="text-[10px] font-semibold text-[#587A60]">
-                                    Feedback submitted
+                                    Umpan balik berhasil dikirim
                                 </p>
 
                                 <p class="text-[11px] text-[#718078] mt-0.5">
@@ -290,7 +290,7 @@
                                     </svg>
 
                                     <span class="text-[11px] font-semibold">
-                                        Helpful
+                                        Bermanfaat
                                     </span>
                                 </div>
                             </label>
@@ -311,7 +311,7 @@
                                     </svg>
 
                                     <span class="text-[11px] font-semibold">
-                                        Somewhat helpful
+                                        Cukup Bermanfaat
                                     </span>
                                 </div>
                             </label>
@@ -331,7 +331,7 @@
                                     </svg>
 
                                     <span class="text-[11px] font-semibold">
-                                        Not helpful
+                                        Tidak Bermanfaat
                                     </span>
                                 </div>
                             </label>
@@ -352,7 +352,7 @@
                                     </svg>
 
                                     <span class="text-[11px] font-semibold">
-                                        Not tried yet
+                                        Belum Dicoba
                                     </span>
                                 </div>
                             </label>
@@ -363,7 +363,7 @@
                         <div class="mt-4">
                             <label for="feedback-comment-{{ $item->id }}"
                                 class="block text-[11px] font-medium text-[#526257] mb-2">
-                                Additional comment
+                                Komentar tambahan
                                 <span class="text-[#A0A9A1] font-normal">(optional)</span>
                             </label>
 
@@ -384,7 +384,7 @@
                                 class="inline-flex items-center bg-emerald-800 justify-center gap-2 rounded-xl px-5 py-3 text-xs font-semibold text-white transition hover:opacity-90"
                                >
 
-                                Submit feedback
+                                Kirim Umpan Balik
 
                                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -413,7 +413,7 @@
                 </div>
 
                 <p class="text-sm font-semibold text-[#526257]">
-                    No recommendations available yet
+                    Belum ada rekomendasi
                 </p>
 
                 <p class="text-xs text-[#9AA39B] mt-2 leading-relaxed max-w-sm mx-auto">

@@ -62,18 +62,18 @@
                         <span
                             class="inline-flex items-center gap-2 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
                             <span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span>
-                            Active
+                            Aktif
                         </span>
                     @elseif($program->status === 'upcoming')
                         <span
                             class="inline-flex items-center gap-2 rounded-full border border-[#DCE8DC] bg-[#E8EFE7] px-3 py-1 text-xs font-medium text-[#426B53]">
                             <span class="h-1.5 w-1.5 rounded-full bg-[#587A60]"></span>
-                            Upcoming
+                            Akan Datang
                         </span>
                     @else
                         <span
                             class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-500">
-                            Completed
+                            Selesai
                         </span>
                     @endif
 
@@ -114,7 +114,7 @@
                         </div>
 
                         <div>
-                            <p class="text-xs text-gray-500">Start date</p>
+                            <p class="text-xs text-gray-500">Tanggal mulai</p>
                             <p class="mt-1 text-sm font-semibold text-[#263B32]">
                                 {{ $program->start_date->format('d M Y') }}
                             </p>
@@ -137,7 +137,7 @@
                         </div>
 
                         <div>
-                            <p class="text-xs text-gray-500">End date</p>
+                            <p class="text-xs text-gray-500">Tanggal selesai</p>
                             <p class="mt-1 text-sm font-semibold text-[#263B32]">
                                 {{ $program->end_date->format('d M Y') }}
                             </p>
@@ -156,7 +156,7 @@
                         <span class="h-5 w-1 rounded-full bg-emerald-800"></span>
 
                         <h2 class="text-sm font-semibold text-[#263B32]">
-                            About this program
+                            Tentang program ini
                         </h2>
 
                     </div>
@@ -177,7 +177,7 @@
 
                             <div>
                                 <h3 class="text-sm font-semibold text-[#263B32]">
-                                    Join this program
+                                    Ikuti program ini
                                 </h3>
 
                                 <p class="mt-1 text-xs text-[#839084]">
@@ -218,7 +218,7 @@
 
                             <div class="min-w-0">
                                 <p class="text-xs text-[#758575]">
-                                    Participation status
+                                    Status keikutsertaan
                                 </p>
 
                                 <p class="mt-1 text-sm font-semibold text-[#263B32]">
@@ -286,7 +286,7 @@
 
                         <div>
                             <h2 class="text-base font-semibold text-[#263B32]">
-                                Program Evaluation
+                                Evaluasi Program
                             </h2>
 
                             <p class="mt-1 text-xs text-[#839084]">
@@ -319,7 +319,7 @@
                         <div>
 
                             <label for="rating" class="block text-sm font-medium text-[#263B32]">
-                                Rating <span class="text-red-500">*</span>
+                                Penilaian <span class="text-red-500">*</span>
                             </label>
 
                             <p class="mt-1 text-xs text-[#839084]">
@@ -346,8 +346,8 @@
                         <div>
 
                             <label for="feedback" class="block text-sm font-medium text-[#263B32]">
-                                Feedback
-                                <span class="font-normal text-[#9AA69A]">(Optional)</span>
+                                Umpan Balik
+                                <span class="font-normal text-[#9AA69A]">(Opsional)</span>
                             </label>
 
                             <p class="mt-1 text-xs text-[#839084]">

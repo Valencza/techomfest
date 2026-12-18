@@ -8,7 +8,7 @@
     {{-- BREADCRUMB --}}
     <nav class="flex items-center gap-2 text-xs mb-6">
         <a href="{{ route('wellbeing.admin.departments.index') }}" class="text-[#89948B] hover:text-emerald-800 transition">
-            Departments
+            Departemen
         </a>
 
         <svg class="w-3.5 h-3.5 text-[#B5BDB5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -16,7 +16,7 @@
             <path d="m9 18 6-6-6-6" />
         </svg>
 
-        <span class="font-semibold text-[#35483B]">Edit Department</span>
+        <span class="font-semibold text-[#35483B]">Ubah Departemen</span>
     </nav>
 
     {{-- PAGE HEADER --}}
@@ -24,15 +24,15 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78947B] mb-2">
-                    Organization Structure
+                    Struktur Organisasi
                 </p>
 
                 <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
-                    Edit Department
+                    Ubah Departemen
                 </h1>
 
                 <p class="text-sm text-[#89948B] mt-2">
-                    Update department information and organizational assignment.
+                    Perbarui informasi departemen dan penempatan organisasinya.
                 </p>
             </div>
 
@@ -40,7 +40,7 @@
                 class="inline-flex items-center gap-2 self-start rounded-full bg-[#FFF7E8] border border-[#F2E5C8] px-3 py-1.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#C99A43]"></span>
                 <span class="text-[10px] font-semibold text-[#9A7533]">
-                    Editing Department
+                    Mengubah Departemen
                 </span>
             </div>
         </div>
@@ -65,10 +65,10 @@
 
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Department Information
+                        Informasi Departemen
                     </h2>
                     <p class="text-[11px] text-[#929D93] mt-1">
-                        Modify the details of this department.
+                        Ubah detail departemen ini.
                     </p>
                 </div>
             </div>
@@ -83,7 +83,7 @@
                 {{-- ORGANIZATION --}}
                 <div>
                     <label for="organization_id" class="block text-xs font-semibold text-[#526257] mb-2">
-                        Organization
+                        Organisasi
                         <span class="text-red-400">*</span>
                     </label>
 
@@ -112,19 +112,19 @@
                     @enderror
 
                     <p class="text-[11px] text-[#929D93] mt-2">
-                        Select the organization this department belongs to.
+                        Pilih organisasi tempat departemen ini berada.
                     </p>
                 </div>
 
                 {{-- DEPARTMENT NAME --}}
                 <div>
                     <label for="name" class="block text-xs font-semibold text-[#526257] mb-2">
-                        Department Name
+                        Nama Departemen
                         <span class="text-red-400">*</span>
                     </label>
 
                     <input id="name" type="text" name="name" value="{{ old('name', $department->name) }}"
-                        required maxlength="100" placeholder="e.g. Human Resources"
+                        required maxlength="100" placeholder="e.g. Sumber Daya Manusia"
                         class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3.5 text-sm text-[#35483B] placeholder:text-[#B2BBB2] transition focus:bg-white focus:outline-none focus:border-[#78947B] focus:ring-4 focus:ring-[#78947B]/10">
 
                     @error('name')
@@ -132,7 +132,7 @@
                     @enderror
 
                     <p class="text-[11px] text-[#929D93] mt-2">
-                        Use a clear and recognizable department name.
+                        Gunakan nama departemen yang jelas dan mudah dikenali.
                     </p>
                 </div>
 
@@ -144,7 +144,7 @@
 
                 <p class="text-[11px] text-[#929D93]">
                     <span class="text-red-400">*</span>
-                    Required fields
+                    Kolom wajib diisi
                 </p>
 
                 <div class="flex items-center justify-end gap-3">
@@ -157,7 +157,7 @@
                             <path d="m15 18-6-6 6-6" />
                         </svg>
 
-                        Cancel
+                        Batal
                     </a>
 
                     <button type="submit"
@@ -168,7 +168,7 @@
                             <path d="M20 6 9 17l-5-5" />
                         </svg>
 
-                        Update Department
+                        Perbarui Departemen
                     </button>
 
                 </div>

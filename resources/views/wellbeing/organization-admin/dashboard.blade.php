@@ -11,16 +11,16 @@
                 <div class="inline-flex items-center gap-2 mb-3">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-800"></span>
                     <p class="text-[10px] font-bold tracking-[0.16em] uppercase text-emerald-800">
-                        Organization Management
+                        Pengelolaan Organisasi
                     </p>
                 </div>
 
                 <h1 class="text-2xl sm:text-[30px] font-semibold tracking-tight text-[#263B32]">
-                    Organization Dashboard
+                    Dasbor Organisasi
                 </h1>
 
                 <p class="text-sm text-[#89948B] mt-2 max-w-2xl leading-relaxed">
-                    Manage your organization, departments, and members from one centralized workspace.
+                    Kelola organisasi, departemen, dan anggota melalui satu ruang kerja terpusat.
                 </p>
             </div>
 
@@ -30,7 +30,7 @@
                     <span class="absolute inline-flex h-full w-full rounded-full bg-emerald-700/30 animate-ping"></span>
                     <span class="relative inline-flex rounded-full w-2 h-2 bg-emerald-800"></span>
                 </span>
-                <span class="text-[11px] font-medium text-[#526257]">Organization Overview</span>
+                <span class="text-[11px] font-medium text-[#526257]">Ringkasan Organisasi</span>
             </div>
         </div>
     </section>
@@ -53,13 +53,13 @@
                             d="M12 3 14.8 8.7 21 9.6l-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z" />
                     </svg>
                     <span class="text-[10px] font-semibold tracking-[0.12em] uppercase text-[#C8D9CB]">
-                        Administration workspace
+                        Ruang Kerja Administratoristrasi
                     </span>
                 </div>
 
                 <h2 class="text-xl sm:text-2xl xl:text-[27px] font-semibold tracking-tight text-white leading-snug">
-                    Everything your organization needs,<br class="hidden sm:block">
-                    <span class="text-[#B9D4BD]">in one place.</span>
+                    Semua yang dibutuhkan organisasi Anda,<br class="hidden sm:block">
+                    <span class="text-[#B9D4BD]">dalam satu tempat.</span>
                 </h2>
 
                 <p class="text-sm text-[#C5D1C7] mt-3 leading-relaxed max-w-xl">
@@ -86,10 +86,10 @@
     <section class="mb-8">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5">
             <div>
-                <h2 class="text-base font-semibold text-[#263B32]">Organization overview</h2>
-                <p class="text-xs text-[#929B93] mt-1">A snapshot of your organization's structure and membership.</p>
+                <h2 class="text-base font-semibold text-[#263B32]">Ringkasan Organisasi</h2>
+                <p class="text-xs text-[#929B93] mt-1">Gambaran struktur dan keanggotaan organisasi Anda.</p>
             </div>
-            <span class="text-[10px] text-[#A0A9A1]">Key metrics</span>
+            <span class="text-[10px] text-[#A0A9A1]">Metrik Utama</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -97,7 +97,7 @@
             <div
                 class="group bg-white border border-[#E5EBE4] rounded-2xl p-5 hover:border-emerald-200 hover:shadow-[0_8px_24px_rgba(38,59,50,0.05)] transition-all duration-200">
                 <div class="flex items-center justify-between">
-                    <p class="text-xs font-medium text-[#7D897F]">Organizations</p>
+                    <p class="text-xs font-medium text-[#7D897F]">Organisasi</p>
                     <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-800">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M3 21h18M5 21V5l7-2 7 2v16M9 8h.01M15 8h.01M9 12h.01M15 12h.01M9 16h.01M15 16h.01" />
@@ -105,14 +105,14 @@
                     </div>
                 </div>
                 <p class="text-[28px] font-semibold tracking-tight text-[#263B32] mt-5">{{ $totalOrganizations }}</p>
-                <p class="text-[11px] text-[#A0A9A1] mt-1">Registered organizations</p>
+                <p class="text-[11px] text-[#A0A9A1] mt-1">Organisasi terdaftar</p>
             </div>
 
             {{-- TOTAL DEPARTMENTS --}}
             <div
                 class="group bg-white border border-[#E5EBE4] rounded-2xl p-5 hover:border-emerald-200 hover:shadow-[0_8px_24px_rgba(38,59,50,0.05)] transition-all duration-200">
                 <div class="flex items-center justify-between">
-                    <p class="text-xs font-medium text-[#7D897F]">Departments</p>
+                    <p class="text-xs font-medium text-[#7D897F]">Departemen</p>
                     <div class="w-10 h-10 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <rect x="3" y="4" width="18" height="6" rx="1.5" />
@@ -122,14 +122,14 @@
                     </div>
                 </div>
                 <p class="text-[28px] font-semibold tracking-tight text-[#263B32] mt-5">{{ $totalDepartments }}</p>
-                <p class="text-[11px] text-[#A0A9A1] mt-1">Total organization departments</p>
+                <p class="text-[11px] text-[#A0A9A1] mt-1">Total departemen organisasi</p>
             </div>
 
             {{-- TOTAL MEMBERS --}}
             <div
                 class="group bg-white border border-[#E5EBE4] rounded-2xl p-5 hover:border-emerald-200 hover:shadow-[0_8px_24px_rgba(38,59,50,0.05)] transition-all duration-200">
                 <div class="flex items-center justify-between">
-                    <p class="text-xs font-medium text-[#7D897F]">Total members</p>
+                    <p class="text-xs font-medium text-[#7D897F]">Total anggota</p>
                     <div class="w-10 h-10 rounded-xl bg-[#EDF0F3] flex items-center justify-center text-[#72869A]">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <circle cx="9" cy="8" r="3.5" />
@@ -139,14 +139,14 @@
                     </div>
                 </div>
                 <p class="text-[28px] font-semibold tracking-tight text-[#263B32] mt-5">{{ $totalMembers }}</p>
-                <p class="text-[11px] text-[#A0A9A1] mt-1">Registered organization members</p>
+                <p class="text-[11px] text-[#A0A9A1] mt-1">Anggota organisasi terdaftar</p>
             </div>
 
             {{-- ACTIVE MEMBERS --}}
             <div
                 class="group bg-white border border-[#E5EBE4] rounded-2xl p-5 hover:border-emerald-200 hover:shadow-[0_8px_24px_rgba(38,59,50,0.05)] transition-all duration-200">
                 <div class="flex items-center justify-between">
-                    <p class="text-xs font-medium text-[#7D897F]">Active members</p>
+                    <p class="text-xs font-medium text-[#7D897F]">Anggota Aktif</p>
                     <div class="w-10 h-10 rounded-xl bg-[#F3ECE8] flex items-center justify-center text-[#A47E68]">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.7">
@@ -156,7 +156,7 @@
                     </div>
                 </div>
                 <p class="text-[28px] font-semibold tracking-tight text-[#263B32] mt-5">{{ $activeMembers }}</p>
-                <p class="text-[11px] text-[#A0A9A1] mt-1">Currently active members</p>
+                <p class="text-[11px] text-[#A0A9A1] mt-1">Anggota yang sedang aktif</p>
             </div>
         </div>
     </section>
@@ -167,8 +167,8 @@
         <div class="xl:col-span-2 bg-white border border-[#E5EBE4] rounded-2xl p-5 sm:p-6">
             <div class="flex items-start justify-between gap-4 mb-6">
                 <div>
-                    <h2 class="text-sm font-semibold text-[#263B32]">Organization information</h2>
-                    <p class="text-[11px] text-[#929B93] mt-1">Basic information about your organization.</p>
+                    <h2 class="text-sm font-semibold text-[#263B32]">Informasi Organisasi</h2>
+                    <p class="text-[11px] text-[#929B93] mt-1">Informasi dasar mengenai organisasi Anda.</p>
                 </div>
                 <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-800">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -179,20 +179,20 @@
 
             <div class="divide-y divide-[#F0F2EF]">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-4 first:pt-0">
-                    <p class="text-xs text-[#929B93]">Organization name</p>
+                    <p class="text-xs text-[#929B93]">Nama Organisasi</p>
                     <p class="text-xs font-semibold text-[#526257] sm:text-right break-words">{{ $organization->name }}</p>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-4">
-                    <p class="text-xs text-[#929B93]">Organization code</p>
+                    <p class="text-xs text-[#929B93]">Kode Organisasi</p>
                     <p class="text-xs font-semibold text-[#526257] sm:text-right break-words">{{ $organization->slug }}</p>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-4">
-                    <p class="text-xs text-[#929B93]">Organization email</p>
+                    <p class="text-xs text-[#929B93]">Surel Organisasi</p>
                     <p class="text-xs font-semibold text-[#526257] sm:text-right break-all">
                         {{ $organization->email ?? 'Not provided' }}</p>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-4">
-                    <p class="text-xs text-[#929B93]">Organization status</p>
+                    <p class="text-xs text-[#929B93]">Status Organisasi</p>
                     <span
                         class="inline-flex items-center gap-2 text-[10px] font-semibold rounded-full px-3 py-1.5 w-fit
                         {{ $organization->status === 'active' ? 'text-emerald-800 bg-emerald-50' : 'text-[#929B93] bg-[#F3F5F2]' }}">
@@ -207,8 +207,8 @@
         {{-- QUICK ACTIONS --}}
         <div class="bg-white border border-[#E5EBE4] rounded-2xl p-5 sm:p-6">
             <div class="mb-5">
-                <h2 class="text-sm font-semibold text-[#263B32]">Quick actions</h2>
-                <p class="text-[11px] text-[#929B93] mt-1">Jump directly to organization management.</p>
+                <h2 class="text-sm font-semibold text-[#263B32]">Aksi Cepat</h2>
+                <p class="text-[11px] text-[#929B93] mt-1">Akses langsung ke pengelolaan organisasi.</p>
             </div>
 
             <div class="space-y-2.5">
@@ -222,9 +222,9 @@
                         </svg>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-xs font-semibold text-[#526257] group-hover:text-emerald-900">Manage organization
+                        <p class="text-xs font-semibold text-[#526257] group-hover:text-emerald-900">Kelola Organisasi
                         </p>
-                        <p class="text-[10px] text-[#929B93] mt-0.5">Organization profile</p>
+                        <p class="text-[10px] text-[#929B93] mt-0.5">Profil Organisasi</p>
                     </div>
                     <svg class="w-4 h-4 text-[#A0A9A1] group-hover:text-emerald-800 group-hover:translate-x-0.5 transition-all"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -244,8 +244,8 @@
                         </svg>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-xs font-semibold text-[#526257] group-hover:text-emerald-900">Manage departments</p>
-                        <p class="text-[10px] text-[#929B93] mt-0.5">Organization structure</p>
+                        <p class="text-xs font-semibold text-[#526257] group-hover:text-emerald-900">Kelola Departemen</p>
+                        <p class="text-[10px] text-[#929B93] mt-0.5">Struktur Organisasi</p>
                     </div>
                     <svg class="w-4 h-4 text-[#A0A9A1] group-hover:text-emerald-800 group-hover:translate-x-0.5 transition-all"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -265,8 +265,8 @@
                         </svg>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-xs font-semibold text-[#526257] group-hover:text-emerald-900">Manage members</p>
-                        <p class="text-[10px] text-[#929B93] mt-0.5">Member directory</p>
+                        <p class="text-xs font-semibold text-[#526257] group-hover:text-emerald-900">Kelola Anggota</p>
+                        <p class="text-[10px] text-[#929B93] mt-0.5">Daftar Anggota</p>
                     </div>
                     <svg class="w-4 h-4 text-[#A0A9A1] group-hover:text-emerald-800 group-hover:translate-x-0.5 transition-all"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -286,9 +286,9 @@
                         </svg>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="text-xs font-semibold text-[#526257] group-hover:text-emerald-900">Organization settings
+                        <p class="text-xs font-semibold text-[#526257] group-hover:text-emerald-900">Pengaturan Organisasi
                         </p>
-                        <p class="text-[10px] text-[#929B93] mt-0.5">Configure preferences</p>
+                        <p class="text-[10px] text-[#929B93] mt-0.5">Atur preferensi</p>
                     </div>
                     <svg class="w-4 h-4 text-[#A0A9A1] group-hover:text-emerald-800 group-hover:translate-x-0.5 transition-all"
                         viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -305,12 +305,12 @@
         <div class="bg-white border border-[#E5EBE4] rounded-2xl p-5 sm:p-6">
             <div class="flex items-start justify-between gap-4 mb-6">
                 <div>
-                    <h2 class="text-sm font-semibold text-[#263B32]">Department overview</h2>
-                    <p class="text-[11px] text-[#929B93] mt-1">Overview of your organization departments.</p>
+                    <h2 class="text-sm font-semibold text-[#263B32]">Ringkasan Departemen</h2>
+                    <p class="text-[11px] text-[#929B93] mt-1">Ringkasan departemen organisasi Anda.</p>
                 </div>
                 <a href="{{ route('wellbeing.admin.departments.index') }}"
                     class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 transition shrink-0">
-                    View all
+                    Lihat Semua
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
@@ -343,7 +343,7 @@
                             </div>
                             <span
                                 class="text-[10px] font-medium text-emerald-800 bg-emerald-50 border border-emerald-100 rounded-full px-3 py-1.5 shrink-0">
-                                Department
+                                Departemen
                             </span>
                         </div>
                     @endforeach
@@ -360,9 +360,9 @@
                             <path d="M7 7h.01M7 17h.01" />
                         </svg>
                     </div>
-                    <p class="text-xs font-semibold text-[#526257]">No departments available</p>
+                    <p class="text-xs font-semibold text-[#526257]">Belum ada departemen</p>
                     <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[240px] leading-relaxed">
-                        Your organization departments will appear here after they have been created.
+                        Departemen organisasi akan ditampilkan di sini setelah dibuat.
                     </p>
                 </div>
             @endif
@@ -372,12 +372,12 @@
         <div class="bg-white border border-[#E5EBE4] rounded-2xl p-5 sm:p-6">
             <div class="flex items-start justify-between gap-4 mb-6">
                 <div>
-                    <h2 class="text-sm font-semibold text-[#263B32]">Recent members</h2>
-                    <p class="text-[11px] text-[#929B93] mt-1">Recently registered organization members.</p>
+                    <h2 class="text-sm font-semibold text-[#263B32]">Anggota Terbaru</h2>
+                    <p class="text-[11px] text-[#929B93] mt-1">Anggota organisasi yang baru terdaftar.</p>
                 </div>
                 <a href="{{ route('wellbeing.admin.members.index') }}"
                     class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 hover:text-emerald-950 transition shrink-0">
-                    View all
+                    Lihat Semua
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="1.8">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6" />
@@ -387,7 +387,7 @@
 
             @if ($recentMembers->isNotEmpty())
                 <div class="space-y-2.5">
-                    @foreach ($recentMembers as $member)
+                    @foreach ($recentAnggota as $member)
                         <div
                             class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[#EEF2EC] bg-[#FAFBF9] hover:bg-emerald-50/40 transition">
                             <div class="flex items-center gap-3 min-w-0">
@@ -426,9 +426,9 @@
                             <path d="M2.5 20v-1.5A4.5 4.5 0 0 1 7 14h4a4.5 4.5 0 0 1 4.5 4.5V20" />
                         </svg>
                     </div>
-                    <p class="text-xs font-semibold text-[#526257]">No members available</p>
+                    <p class="text-xs font-semibold text-[#526257]">Belum ada anggota</p>
                     <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[240px] leading-relaxed">
-                        Recently registered members will appear here.
+                        Anggota yang baru terdaftar akan ditampilkan di sini.
                     </p>
                 </div>
             @endif
@@ -445,9 +445,9 @@
             </svg>
         </div>
         <div>
-            <p class="text-xs font-semibold text-[#526257]">Organization administration</p>
+            <p class="text-xs font-semibold text-[#526257]">Administratoristrasi Organisasi</p>
             <p class="text-[11px] text-[#89948B] mt-1.5 leading-relaxed">
-                Organization Administrators are responsible for maintaining organization information,
+                Administratoristrator Organisasis are responsible for maintaining organization information,
                 managing departments, and controlling member access within their authorized organization.
             </p>
         </div>
@@ -459,7 +459,7 @@
             © {{ date('Y') }} Wellbeing Assistant
         </p>
         <p class="text-[10px] text-[#A0A9A1]">
-            Organization Management Workspace
+            Ruang Kerja Pengelolaan Organisasi
         </p>
     </footer>
 @endsection

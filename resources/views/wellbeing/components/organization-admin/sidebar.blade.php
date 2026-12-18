@@ -22,7 +22,7 @@
                     wellbeing<span class="text-[#A9C5AD]">.</span>
                 </h1>
                 <p class="text-[10px] tracking-[0.12em] uppercase text-[#AFC0B1] mt-0.5">
-                    ORGANIZATION ADMIN
+                    ADMINISTRATOR ORGANISASI
                 </p>
             </div>
         </div>
@@ -32,7 +32,7 @@
     <div class="flex-1 px-4 py-8">
 
         <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
-            Workspace
+            Ruang Kerja
         </p>
 
         <nav class="space-y-1">
@@ -53,7 +53,7 @@
                     <rect x="14" y="14" width="7" height="7" rx="1.5" />
                 </svg>
 
-                <span>Dashboard</span>
+                <span>Dasbor</span>
 
                 @if (request()->routeIs('wellbeing.admin.dashboard'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -80,7 +80,7 @@
                     <path d="M15 16h2" />
                 </svg>
 
-                <span>Organizations</span>
+                <span>Organisasi</span>
 
                 @if (request()->routeIs('wellbeing.admin.organizations.*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -103,7 +103,7 @@
                     <path d="M15 9v12" />
                 </svg>
 
-                <span>Departments</span>
+                <span>Departemen</span>
 
                 @if (request()->routeIs('wellbeing.admin.departments.*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -126,7 +126,7 @@
                     <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
 
-                <span>Members</span>
+                <span>Anggota</span>
 
                 @if (request()->routeIs('wellbeing.admin.members.*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -139,7 +139,7 @@
         <div class="mt-10">
 
             <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
-                Configuration
+                Konfigurasi
             </p>
 
             <a href="{{ route('wellbeing.admin.settings') }}"
@@ -156,7 +156,7 @@
                         d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06-1.7 2.94-.08-.02a1.65 1.65 0 0 0-1.77.5l-.05.07h-3.4l-.05-.07a1.65 1.65 0 0 0-1.77-.5l-.08.02-1.7-2.94.06-.06A1.65 1.65 0 0 0 7.6 15l-.07-.04v-3.4L7.6 11.5a1.65 1.65 0 0 0-.33-1.82l-.06-.06 1.7-2.94.08.02a1.65 1.65 0 0 0 1.77-.5l.05-.07h3.4l.05.07a1.65 1.65 0 0 0 1.77.5l.08-.02 1.7 2.94-.06.06A1.65 1.65 0 0 0 19.4 11.5l.07.04v3.4z" />
                 </svg>
 
-                <span>Organization Settings</span>
+                <span>Pengaturan Organisasi</span>
 
                 @if (request()->routeIs('wellbeing.admin.settings*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -169,7 +169,7 @@
         <div class="mt-8">
 
             <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
-                Account
+                Akun
             </p>
 
             <form action="{{ route('wellbeing.logout') }}" method="POST">
@@ -186,7 +186,7 @@
                         <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
                     </svg>
 
-                    <span>Sign out</span>
+                    <span>Keluar</span>
                 </button>
             </form>
 
@@ -210,7 +210,7 @@
                 </p>
 
                 <p class="text-[10px] text-[#AFC0B1] mt-0.5">
-                    Organization Administrator
+                    Administratoristrator Organisasi
                 </p>
             </div>
 

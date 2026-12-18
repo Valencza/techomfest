@@ -8,15 +8,15 @@
     {{-- WELCOME --}}
     <section class="mb-8">
         <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78947B] mb-2">
-            Organization wellbeing
+            Kesejahteraan Organisasi
         </p>
 
         <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
-            Welcome to your HR workspace.
+            Selamat datang di ruang kerja SDM Anda.
         </h1>
 
         <p class="text-sm text-[#89948B] mt-2">
-            Monitor organizational wellbeing and employee participation.
+            Pantau kesejahteraan organisasi dan partisipasi karyawan.
         </p>
     </section>
 
@@ -29,12 +29,12 @@
                 <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
 
                 <span class="text-[10px] font-semibold tracking-wide text-[#587A60] uppercase">
-                    Organization overview
+                    Ringkasan Organisasi
                 </span>
             </div>
 
             <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-[#263B32]">
-                Building a healthier workplace.
+                Mewujudkan lingkungan kerja yang lebih sehat.
             </h2>
 
             <p class="text-sm text-[#718078] mt-2 leading-relaxed max-w-md">
@@ -54,11 +54,11 @@
     <section class="mb-8">
         <div class="mb-5">
             <h2 class="text-base font-semibold text-[#263B32]">
-                Organization overview
+                Ringkasan Organisasi
             </h2>
 
             <p class="text-xs text-[#929B93] mt-1">
-                A summary of organizational wellbeing activities.
+                Ringkasan kegiatan kesejahteraan organisasi.
             </p>
         </div>
 
@@ -67,7 +67,7 @@
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Total employees
+                        Total Karyawan
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
@@ -79,7 +79,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Registered organization members
+                    Anggota organisasi terdaftar
                 </p>
             </div>
 
@@ -88,7 +88,7 @@
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Check-in participation
+                        Partisipasi Pemeriksaan Kondisi
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
@@ -101,7 +101,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Participation rate
+                    Tingkat Partisipasi
                 </p>
             </div>
 
@@ -110,7 +110,7 @@
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Total check-ins
+                        Total Pemeriksaan Kondisi
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F3ECE8] flex items-center justify-center text-[#A47E68]">
@@ -123,7 +123,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Recorded check-in sessions
+                    Sesi pemeriksaan kondisi tercatat
                 </p>
             </div>
 
@@ -132,7 +132,7 @@
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Wellbeing programs
+                        Program Kesejahteraan
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#EDF0F3] flex items-center justify-center text-[#72869A]">
@@ -143,7 +143,7 @@
                 <p class="text-2xl font-semibold text-[#263B32] mt-5"> {{ $totalPrograms }}</p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-1">
-                    Available organization programs
+                    Program organisasi yang tersedia
                 </p>
             </div>
         </div>
@@ -158,16 +158,16 @@
 
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Wellbeing trends
+                        Tren Kesejahteraan
                     </h2>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        Aggregated self-assessment trends
+                        Tren penilaian mandiri secara gabungan
                     </p>
                 </div>
 
                 <span class="text-[10px] font-medium text-[#78947B] bg-[#EDF3EC] rounded-full px-3 py-1.5">
-                    Monthly
+                    Bulanan
                 </span>
             </div>
 
@@ -189,28 +189,28 @@
                                 <div class="grid grid-cols-4 gap-3 text-center">
 
                                     <div>
-                                        <p class="text-[10px] text-[#929B93]">Mood</p>
+                                        <p class="text-[10px] text-[#929B93]">Suasana Hati</p>
                                         <p class="text-sm font-semibold text-[#78947B]">
                                             {{ number_format($trend->mood, 1) }}
                                         </p>
                                     </div>
 
                                     <div>
-                                        <p class="text-[10px] text-[#929B93]">Stress</p>
+                                        <p class="text-[10px] text-[#929B93]">Stres</p>
                                         <p class="text-sm font-semibold text-[#C59B83]">
                                             {{ number_format($trend->stress, 1) }}
                                         </p>
                                     </div>
 
                                     <div>
-                                        <p class="text-[10px] text-[#929B93]">Energy</p>
+                                        <p class="text-[10px] text-[#929B93]">Energi</p>
                                         <p class="text-sm font-semibold text-[#A4B99F]">
                                             {{ number_format($trend->energy, 1) }}
                                         </p>
                                     </div>
 
                                     <div>
-                                        <p class="text-[10px] text-[#929B93]">Sleep</p>
+                                        <p class="text-[10px] text-[#929B93]">Tidur</p>
                                         <p class="text-sm font-semibold text-[#8B8967]">
                                             {{ number_format($trend->sleep, 1) }}
                                         </p>
@@ -230,11 +230,11 @@
                         </div>
 
                         <p class="text-xs font-semibold text-[#526257]">
-                            No trend data available
+                            Data tren belum tersedia
                         </p>
 
                         <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
-                            Organizational trends will appear here when sufficient
+                            Organisasial trends will appear here when sufficient
                             aggregated check-in data is available.
                         </p>
                     </div>
@@ -248,11 +248,11 @@
             <div class="flex items-start justify-between mb-6">
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Mood distribution
+                        Distribusi Suasana Hati
                     </h2>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        Aggregated employee mood check-ins
+                        Data gabungan suasana hati karyawan
                     </p>
                 </div>
 
@@ -306,11 +306,11 @@
             <div class="flex items-start justify-between">
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Organization insights
+                        Wawasan Organisasi
                     </h2>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        Key observations from organizational data
+                        Temuan utama dari data organisasi
                     </p>
                 </div>
 
@@ -348,11 +348,11 @@
                         </div>
 
                         <p class="text-xs font-semibold text-[#526257]">
-                            Insights are not available yet
+                            Wawasan belum tersedia
                         </p>
 
                         <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
-                            Organization-level insights will be generated
+                            Organisasi-level insights will be generated
                             when sufficient aggregated data is available.
                         </p>
                     </div>
@@ -366,11 +366,11 @@
             <div class="flex items-start justify-between">
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Wellbeing programs
+                        Program Kesejahteraan
                     </h2>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        Organization wellbeing initiatives
+                        Inisiatif kesejahteraan organisasi
                     </p>
                 </div>
 
@@ -425,11 +425,11 @@
                         </div>
 
                         <p class="text-xs font-semibold text-[#526257]">
-                            No programs available
+                            Belum ada program
                         </p>
 
                         <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
-                            Organization wellbeing programs will appear here
+                            Kesejahteraan Organisasi programs will appear here
                             once they have been created.
                         </p>
                     </div>
@@ -446,7 +446,7 @@
         </div>
         <div>
             <p class="text-xs font-semibold text-[#526257]">
-                Employee privacy matters
+                Privasi karyawan adalah hal penting
             </p>
 
             <p class="text-[11px] text-[#89948B] mt-1 leading-relaxed">
@@ -465,7 +465,7 @@
         </p>
 
         <p class="text-[10px] text-[#A0A9A1]">
-            Supporting a healthier workplace, together.
+            Bersama-sama mendukung lingkungan kerja yang lebih sehat.
         </p>
     </footer>
 @endsection

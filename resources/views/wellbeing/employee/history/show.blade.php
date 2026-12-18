@@ -60,7 +60,7 @@
                 </svg>
             </span>
 
-            Back to history
+            Kembali ke riwayat
         </a>
 
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
@@ -70,16 +70,16 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-[#587A60]"></span>
 
                     <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#78947B]">
-                        Your wellbeing journey
+                        Perjalanan kesejahteraan Anda
                     </p>
                 </div>
 
                 <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263B32]">
-                    Check-in details
+                    Detail pemeriksaan kondisi
                 </h1>
 
                 <p class="text-sm text-[#89948B] mt-2 leading-relaxed">
-                    Review your wellbeing session and personal reflections.
+                    Tinjau sesi kesejahteraan dan refleksi pribadi Anda.
                 </p>
             </div>
 
@@ -88,13 +88,13 @@
                 <span
                     class="inline-flex w-fit items-center gap-2 rounded-full bg-[#EDF3EC] px-3.5 py-2 text-[10px] font-semibold text-[#587A60]">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
-                    Completed
+                    Selesai
                 </span>
             @else
                 <span
                     class="inline-flex w-fit items-center gap-2 rounded-full bg-[#F8F2EE] px-3.5 py-2 text-[10px] font-semibold text-[#A47E68]">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#A47E68]"></span>
-                    In progress
+                    Sedang berlangsung
                 </span>
             @endif
 
@@ -120,11 +120,11 @@
 
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Session information
+                        Informasi sesi
                     </h2>
 
                     <p class="text-[10px] text-[#718078] mt-0.5">
-                        Basic information about your session
+                        Informasi dasar mengenai sesi Anda
                     </p>
                 </div>
             </div>
@@ -134,7 +134,7 @@
                 {{-- SESSION ID --}}
                 <div class="bg-white/65 rounded-xl p-4">
                     <p class="text-[10px] font-medium text-[#718078]">
-                        Session ID
+                        ID Sesi
                     </p>
 
                     <p class="text-sm font-semibold text-[#263B32] mt-2">
@@ -145,7 +145,7 @@
                 {{-- DATE --}}
                 <div class="bg-white/65 rounded-xl p-4">
                     <p class="text-[10px] font-medium text-[#718078]">
-                        Date
+                        Tanggal
                     </p>
 
                     <p class="text-sm font-semibold text-[#263B32] mt-2">
@@ -156,7 +156,7 @@
                 {{-- TIME --}}
                 <div class="bg-white/65 rounded-xl p-4">
                     <p class="text-[10px] font-medium text-[#718078]">
-                        Time
+                        Waktu
                     </p>
 
                     <p class="text-sm font-semibold text-[#263B32] mt-2">
@@ -185,11 +185,11 @@
 
             <div>
                 <h2 class="text-sm font-semibold text-[#263B32]">
-                    Daily mood
+                    Suasana hati harian
                 </h2>
 
                 <p class="text-[11px] text-[#929B93] mt-1">
-                    How you felt during this check-in
+                    Perasaan Anda selama pemeriksaan kondisi ini
                 </p>
             </div>
 
@@ -205,7 +205,7 @@
 
                 <div>
                     <p class="text-[10px] font-medium text-[#89948B] mb-1">
-                        Recorded mood
+                        Suasana hati yang tercatat
                     </p>
 
                     <h3 class="text-xl font-semibold tracking-tight" style="color: {{ $mood['color'] }};">
@@ -213,7 +213,7 @@
                     </h3>
 
                     <p class="text-[11px] text-[#89948B] mt-2 leading-relaxed">
-                        Your personal mood reflection for this session.
+                        Refleksi suasana hati pribadi Anda untuk sesi ini.
                     </p>
                 </div>
 
@@ -222,7 +222,7 @@
                         class="inline-flex items-center gap-1.5 rounded-full bg-white/70 px-3 py-1.5 text-[10px] font-medium"
                         style="color: {{ $mood['color'] }};">
                         <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                        Recorded
+                        Tercatat
                     </span>
                 </div>
 
@@ -240,11 +240,11 @@
 
                 <div>
                     <p class="text-xs font-semibold text-[#526257]">
-                        No mood assessment
+                        Tidak ada penilaian suasana hati
                     </p>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        No mood assessment recorded for this session.
+                        Tidak ada penilaian suasana hati yang tercatat pada sesi ini.
                     </p>
                 </div>
             </div>
@@ -268,11 +268,11 @@
 
             <div>
                 <h2 class="text-sm font-semibold text-[#263B32]">
-                    Self-assessment
+                    Penilaian Mandiri
                 </h2>
 
                 <p class="text-[11px] text-[#929B93] mt-1">
-                    Your personal wellbeing assessment
+                    Penilaian kesejahteraan pribadi Anda
                 </p>
             </div>
 
@@ -317,9 +317,9 @@
 
                         {{-- SCALE --}}
                         <div class="flex justify-between mt-2">
-                            <span class="text-[9px] text-[#A0A9A1]">Low</span>
-                            <span class="text-[9px] text-[#A0A9A1]">Moderate</span>
-                            <span class="text-[9px] text-[#A0A9A1]">High</span>
+                            <span class="text-[9px] text-[#A0A9A1]">Rendah</span>
+                            <span class="text-[9px] text-[#A0A9A1]">Sedang</span>
+                            <span class="text-[9px] text-[#A0A9A1]">Tinggi</span>
                         </div>
 
                     </div>
@@ -340,7 +340,7 @@
                     </svg>
 
                     <p class="text-xs font-semibold text-[#526257]">
-                        Personal reflection
+                        Refleksi Pribadi
                     </p>
                 </div>
 
@@ -367,11 +367,11 @@
 
                 <div>
                     <p class="text-xs font-semibold text-[#526257]">
-                        No self-assessment
+                        Tidak ada penilaian mandiri
                     </p>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        No self-assessment recorded for this session.
+                        Tidak ada penilaian mandiri yang tercatat pada sesi ini.
                     </p>
                 </div>
 
@@ -400,11 +400,11 @@
 
             <div>
                 <h2 class="text-sm font-semibold text-[#263B32]">
-                    Face analysis
+                    Analisis wajah
                 </h2>
 
                 <p class="text-[11px] text-[#929B93] mt-1">
-                    Optional facial expression analysis
+                    Analisis ekspresi wajah (opsional)
                 </p>
             </div>
 
@@ -429,11 +429,11 @@
 
                         <div>
                             <p class="text-xs font-semibold text-[#263B32]">
-                                Analysis recorded
+                                Analisis tercatat
                             </p>
 
                             <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
-                                Facial expression metadata was available for this session.
+                                Metadata ekspresi wajah tersedia untuk sesi ini.
                             </p>
                         </div>
 
@@ -444,7 +444,7 @@
 
                         <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
 
-                        Available
+                        Tersedia
                     </span>
 
                 </div>
@@ -456,7 +456,7 @@
                     <div class="bg-white rounded-xl p-4">
 
                         <p class="text-[10px] font-medium text-[#929B93]">
-                            Detected expression
+                            Ekspresi terdeteksi
                         </p>
 
                         <p class="text-sm font-semibold text-[#263B32] mt-2">
@@ -468,7 +468,7 @@
                     <div class="bg-white rounded-xl p-4">
 
                         <p class="text-[10px] font-medium text-[#929B93]">
-                            Model version
+                            Versi model
                         </p>
 
                         <p class="text-sm font-semibold text-[#263B32] mt-2">
@@ -493,11 +493,11 @@
 
                     <div>
                         <p class="text-xs font-semibold text-[#526257]">
-                            No face analysis
+                            Tidak ada analisis wajah
                         </p>
 
                         <p class="text-[11px] text-[#929B93] mt-2 leading-relaxed">
-                            Face analysis was skipped or not available during this session.
+                            Analisis wajah dilewati atau tidak tersedia selama sesi ini.
                         </p>
                     </div>
 
@@ -542,11 +542,11 @@
 
             <div>
                 <h2 class="text-sm font-semibold text-[#263B32]">
-                    Recommendations received
+                    Rekomendasi yang diterima
                 </h2>
 
                 <p class="text-[11px] text-[#929B93] mt-1">
-                    Suggestions associated with this session
+                    Saran yang terkait dengan sesi ini
                 </p>
             </div>
 
@@ -618,11 +618,11 @@
                     </div>
 
                     <p class="text-xs font-semibold text-[#526257]">
-                        No recommendations yet
+                        Belum ada rekomendasi
                     </p>
 
                     <p class="text-[11px] text-[#929B93] mt-2">
-                        No recommendations recorded for this session.
+                        Tidak ada rekomendasi yang tercatat pada sesi ini.
                     </p>
 
                 </div>
@@ -650,7 +650,7 @@
                 <path d="m12 19-7-7 7-7" />
             </svg>
 
-            Back to my history
+            Kembali to my history
         </a>
 
     </footer>

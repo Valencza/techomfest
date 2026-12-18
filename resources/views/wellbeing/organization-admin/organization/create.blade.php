@@ -10,17 +10,17 @@
         <div class="mb-3 flex items-center gap-2">
             <span class="h-1.5 w-1.5 rounded-full bg-[#78947B]"></span>
             <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-[#78947B]">
-                Organization Management
+                Pengelolaan Organisasi
             </p>
         </div>
 
         <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <h1 class="text-2xl font-semibold tracking-tight text-[#263B32] sm:text-[30px]">
-                    Create Organization
+                    Buat Organisasi
                 </h1>
                 <p class="mt-2 max-w-xl text-sm leading-relaxed text-[#89948B]">
-                    Add a new organization profile and configure its basic information.
+                    Tambahkan profil organisasi baru dan atur informasi dasarnya.
                 </p>
             </div>
 
@@ -29,7 +29,7 @@
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                     <path d="M19 12H5m7 7-7-7 7-7" />
                 </svg>
-                Back to directory
+                Kembali ke daftar
             </a>
         </div>
     </section>
@@ -44,7 +44,7 @@
                 </svg>
             </div>
             <div>
-                <p class="text-sm font-semibold text-[#35483B]">New organization profile</p>
+                <p class="text-sm font-semibold text-[#35483B]">Profil organisasi baru</p>
                 <p class="mt-1 max-w-2xl text-xs leading-relaxed text-[#7D897F]">
                     Enter the organization details below. Make sure the information is accurate before saving the new
                     profile.
@@ -65,9 +65,9 @@
                 </svg>
             </div>
             <div>
-                <p class="text-xs font-semibold">Please review your information</p>
+                <p class="text-xs font-semibold">Silakan periksa informasi Anda</p>
                 <p class="mt-1 text-[11px] leading-relaxed">
-                    Some fields need your attention. Check the form below and try submitting it again.
+                    Beberapa kolom perlu diperiksa. Periksa formulir di bawah, lalu kirim kembali.
                 </p>
                 <ul class="mt-2 list-inside list-disc space-y-1 text-[11px]">
                     @foreach ($errors->all() as $error)
@@ -90,8 +90,8 @@
                 </svg>
             </div>
             <div>
-                <h2 class="text-sm font-semibold text-[#263B32]">Organization details</h2>
-                <p class="mt-1 text-[11px] text-[#929B93]">Complete the required profile fields.</p>
+                <h2 class="text-sm font-semibold text-[#263B32]">Detail Organisasi</h2>
+                <p class="mt-1 text-[11px] text-[#929B93]">Lengkapi kolom profil yang diwajibkan.</p>
             </div>
         </div>
 
@@ -106,13 +106,13 @@
             <div
                 class="flex flex-col-reverse gap-3 border-t border-[#EDF0EC] bg-[#FBFCFA] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
                 <p class="text-[10px] leading-relaxed text-[#A0A9A1]">
-                    Please review the entered information before creating the organization.
+                    Periksa kembali informasi yang dimasukkan sebelum membuat organisasi.
                 </p>
 
                 <div class="flex items-center justify-end gap-3">
                     <a href="{{ route('wellbeing.admin.organizations.index') }}"
                         class="inline-flex items-center justify-center rounded-xl border border-[#E3EAE1] bg-white px-5 py-3 text-xs font-semibold text-[#718078] transition hover:bg-[#F3F6F2]">
-                        Cancel
+                        Batal
                     </a>
 
                     <button type="submit"
@@ -120,7 +120,7 @@
                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                             <path d="M12 5v14M5 12h14" />
                         </svg>
-                        Create Organization
+                        Buat Organisasi
                     </button>
                 </div>
             </div>
@@ -136,9 +136,9 @@
             </svg>
         </div>
         <div>
-            <p class="text-xs font-semibold text-[#526257]">A quick reminder</p>
+            <p class="text-xs font-semibold text-[#526257]">Pengingat Singkat</p>
             <p class="mt-1 text-[11px] leading-relaxed text-[#89948B]">
-                Organization profiles are managed within the administrator workspace. Keep profile information accurate and
+                Profil Organisasis are managed within the administrator workspace. Keep profile information accurate and
                 up to date.
             </p>
         </div>

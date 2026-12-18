@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Wellbeing Report</title>
+    <title>Laporan Kesejahteraan</title>
 
     <style>
         @page {
@@ -319,22 +319,22 @@
                     <tr>
                         <td width="65%">
                             <div class="brand">
-                                Employee Wellbeing
+                                Kesejahteraan Karyawan
                             </div>
 
                             <h1 class="header-title">
-                                Organizational<br>
-                                Wellbeing Report
+                                Organisasial<br>
+                                Laporan Kesejahteraan
                             </h1>
 
                             <div class="header-subtitle">
-                                Employee wellbeing overview and reporting insights
+                                Karyawan wellbeing overview and reporting insights
                             </div>
                         </td>
 
                         <td width="35%">
                             <div class="header-label">
-                                Reporting Period
+                                Periodee Pelaporan
                             </div>
 
                             <div class="header-period">
@@ -360,11 +360,11 @@
 
         <div class="section-header">
             <h2 class="section-title">
-                Report Information
+                Informasi Laporan
             </h2>
 
             <div class="section-description">
-                Report details and generation information
+                Detail laporan dan informasi pembuatannya
             </div>
 
             <div class="section-line"></div>
@@ -374,7 +374,7 @@
             <tr>
                 <td>
                     <div class="info-label">
-                        Report Type
+                        Jenis Laporan
                     </div>
 
                     <div class="info-value">
@@ -384,7 +384,7 @@
 
                 <td>
                     <div class="info-label">
-                        Reporting Period
+                        Periodee Pelaporan
                     </div>
 
                     <div class="info-value">
@@ -396,7 +396,7 @@
             <tr>
                 <td>
                     <div class="info-label">
-                        Start Date
+                        Tanggal Mulai
                     </div>
 
                     <div class="info-value">
@@ -406,7 +406,7 @@
 
                 <td>
                     <div class="info-label">
-                        End Date
+                        Tanggal Selesai
                     </div>
 
                     <div class="info-value">
@@ -418,7 +418,7 @@
             <tr>
                 <td>
                     <div class="info-label">
-                        Generated At
+                        Dibuat Pada
                     </div>
 
                     <div class="info-value">
@@ -428,7 +428,7 @@
 
                 <td>
                     <div class="info-label">
-                        Report Status
+                        Status Laporan
                     </div>
 
                     <div class="info-value green">
@@ -449,11 +449,11 @@
 
         <div class="section-header">
             <h2 class="section-title">
-                Report Summary
+                Ringkasan Laporan
             </h2>
 
             <div class="section-description">
-                Key metrics based on aggregated employee wellbeing data
+                Metrik utama berdasarkan data kesejahteraan karyawan secara gabungan
             </div>
 
             <div class="section-line"></div>
@@ -463,11 +463,11 @@
             <thead>
                 <tr>
                     <th width="65%">
-                        Metric
+                        Metrik
                     </th>
 
                     <th width="35%" style="text-align: right;">
-                        Result
+                        Hasil
                     </th>
                 </tr>
             </thead>
@@ -478,7 +478,7 @@
                 <tr>
                     <td>
                         <div class="summary-label">
-                            Total Check-ins
+                            Total Pemeriksaan Kondisi
                         </div>
                     </td>
 
@@ -493,7 +493,7 @@
                 <tr>
                     <td>
                         <div class="summary-label">
-                            Total Assessments
+                            Total Penilaian
                         </div>
                     </td>
 
@@ -510,7 +510,7 @@
                     <tr>
                         <td>
                             <div class="summary-label">
-                                Average Mood
+                                Average Suasana Hati
                             </div>
                         </td>
 
@@ -530,7 +530,7 @@
                     <tr>
                         <td>
                             <div class="summary-label">
-                                Average Stress
+                                Rata-rata Stres
                             </div>
                         </td>
 
@@ -550,7 +550,7 @@
                     <tr>
                         <td>
                             <div class="summary-label">
-                                Average Energy
+                                Rata-rata Energi
                             </div>
                         </td>
 
@@ -570,7 +570,7 @@
                     <tr>
                         <td>
                             <div class="summary-label">
-                                Average Sleep Quality
+                                Rata-rata Kualitas Tidur
                             </div>
                         </td>
 
@@ -601,7 +601,7 @@
 
     <div class="note keep-together">
         <div class="note-title">
-            Report Overview
+            Ringkasan Laporan
         </div>
 
         <div class="note-text">
@@ -622,7 +622,7 @@
             <tr>
                 <td width="65%">
                     <div class="footer-title">
-                        CONFIDENTIAL REPORT
+                        LAPORAN RAHASIA
                     </div>
 
                     <div class="footer-text">
@@ -633,7 +633,7 @@
 
                 <td width="35%">
                     <div class="footer-right">
-                        Employee Wellbeing System
+                        Sistem Kesejahteraan Karyawan
                     </div>
 
                     <div class="footer-right" style="margin-top: 4px;">

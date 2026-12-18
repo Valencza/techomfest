@@ -21,7 +21,7 @@
                 </div>
 
                 <p class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#78947B]">
-                    Reporting Center
+                    Pusat Pelaporan
                 </p>
             </div>
 
@@ -30,7 +30,7 @@
             </h1>
 
             <p class="text-[13px] text-[#89948B] mt-2 leading-relaxed">
-                Organizational wellbeing report for the selected reporting period.
+                Laporan kesejahteraan organisasi untuk periode pelaporan yang dipilih.
             </p>
         </div>
 
@@ -44,10 +44,10 @@
 
             <div>
                 <p class="text-[11px] font-semibold text-[#526C54]">
-                    Generated Successfully
+                    Berhasil Dibuat
                 </p>
                 <p class="text-[10px] text-[#829482] mt-0.5">
-                    Report is ready to download
+                    Laporan siap diunduh
                 </p>
             </div>
         </div>
@@ -69,10 +69,10 @@
 
             <div>
                 <h2 class="text-sm font-semibold text-[#263B32]">
-                    Report Information
+                    Informasi Laporan
                 </h2>
                 <p class="text-[11px] text-[#929B93] mt-1">
-                    Overview of the generated report and its coverage.
+                    Ringkasan laporan yang dibuat beserta cakupannya.
                 </p>
             </div>
         </div>
@@ -81,7 +81,7 @@
 
             <div class="rounded-xl border border-[#EEF1EC] bg-[#FAFBF9] p-4">
                 <p class="text-[10px] font-medium uppercase tracking-wide text-[#929B93]">
-                    Report Type
+                    Jenis Laporan
                 </p>
                 <p class="text-sm font-semibold text-[#526257] mt-2">
                     {{ ucfirst($reportData['report_type']) }}
@@ -90,7 +90,7 @@
 
             <div class="rounded-xl border border-[#EEF1EC] bg-[#FAFBF9] p-4">
                 <p class="text-[10px] font-medium uppercase tracking-wide text-[#929B93]">
-                    Reporting Period
+                    Periodee Pelaporan
                 </p>
                 <p class="text-sm font-semibold text-[#526257] mt-2">
                     {{ ucfirst($reportData['period']) }}
@@ -99,7 +99,7 @@
 
             <div class="rounded-xl border border-[#EEF1EC] bg-[#FAFBF9] p-4">
                 <p class="text-[10px] font-medium uppercase tracking-wide text-[#929B93]">
-                    Start Date
+                    Tanggal Mulai
                 </p>
                 <div class="flex items-center gap-2 mt-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -118,7 +118,7 @@
 
             <div class="rounded-xl border border-[#EEF1EC] bg-[#FAFBF9] p-4">
                 <p class="text-[10px] font-medium uppercase tracking-wide text-[#929B93]">
-                    End Date
+                    Tanggal Selesai
                 </p>
                 <div class="flex items-center gap-2 mt-2">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
@@ -153,10 +153,10 @@
 
             <div>
                 <h2 class="text-sm font-semibold text-[#263B32]">
-                    Report Summary
+                    Ringkasan Laporan
                 </h2>
                 <p class="text-[11px] text-[#929B93] mt-1">
-                    Key metrics collected during the reporting period.
+                    Metrik utama yang dikumpulkan selama periode pelaporan.
                 </p>
             </div>
         </div>
@@ -167,7 +167,7 @@
             <div class="relative overflow-hidden rounded-xl border border-[#E8EEE5] bg-[#F8FAF7] p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Completed Check-ins
+                        Pemeriksaan Kondisi Selesai
                     </p>
 
                     <div class="flex items-center justify-center w-9 h-9 rounded-lg bg-[#E7EFE4] text-[#587A60]">
@@ -188,7 +188,7 @@
                 </p>
 
                 <p class="text-[10px] text-[#929B93] mt-2">
-                    Recorded employee check-ins
+                    Pemeriksaan kondisi karyawan yang tercatat
                 </p>
             </div>
 
@@ -196,7 +196,7 @@
             <div class="relative overflow-hidden rounded-xl border border-[#E8EEE5] bg-[#F8FAF7] p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Self Assessments
+                        Penilaian Mandiri
                     </p>
 
                     <div class="flex items-center justify-center w-9 h-9 rounded-lg bg-[#E7EFE4] text-[#587A60]">
@@ -216,7 +216,7 @@
                 </p>
 
                 <p class="text-[10px] text-[#929B93] mt-2">
-                    Completed wellbeing assessments
+                    Penilaian kesejahteraan yang telah diselesaikan
                 </p>
             </div>
 
@@ -253,7 +253,7 @@
                         </p>
 
                         <p class="text-[10px] text-[#929B93] mt-2">
-                            Average score for the selected period
+                            Skor rata-rata untuk periode yang dipilih
                         </p>
                     </div>
                 @endforeach
@@ -281,7 +281,7 @@
 
                     <div>
                         <h2 class="text-sm font-semibold text-[#263B32]">
-                            Organizational Insights
+                            Wawasan Organisasi
                         </h2>
 
                         <p class="text-[11px] text-[#929B93] mt-1">
@@ -308,7 +308,7 @@
 
                             <div>
                                 <p class="text-xs font-semibold text-[#526257]">
-                                    Positive Mood
+                                    Suasana Hati Positif
                                 </p>
                                 <p class="text-[11px] text-[#7D897E] mt-1 leading-relaxed">
                                     Average employee mood is positive during the selected reporting period.
@@ -331,10 +331,10 @@
 
                             <div>
                                 <p class="text-xs font-semibold text-[#526257]">
-                                    Mood Improvement Opportunity
+                                    Peluang Peningkatan Suasana Hati
                                 </p>
                                 <p class="text-[11px] text-[#7D897E] mt-1 leading-relaxed">
-                                    Average mood indicates an opportunity to strengthen employee wellbeing support.
+                                    Rata-rata suasana hati indicates an opportunity to strengthen employee wellbeing support.
                                 </p>
                             </div>
                         </div>
@@ -357,7 +357,7 @@
 
                             <div>
                                 <p class="text-xs font-semibold text-[#526257]">
-                                    Stress Attention
+                                    Perhatian terhadap Stres
                                 </p>
                                 <p class="text-[11px] text-[#7D897E] mt-1 leading-relaxed">
                                     Average stress is elevated. Consider reviewing workplace support and stress management
@@ -381,7 +381,7 @@
 
                             <div>
                                 <p class="text-xs font-semibold text-[#526257]">
-                                    Low Energy Indicator
+                                    Indikator Energi Rendah
                                 </p>
                                 <p class="text-[11px] text-[#7D897E] mt-1 leading-relaxed">
                                     Average energy is low. Consider promoting recovery, rest, and healthy work routines.
@@ -422,7 +422,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-7 pt-6 border-t border-[#E9EDE8]">
 
             <p class="text-[11px] text-[#929B93] leading-relaxed">
-                Your report is ready. Download a PDF copy for your records.
+                Laporan Anda siap. Unduh salinan PDF untuk dokumentasi.
             </p>
 
             <div class="flex flex-wrap items-center gap-3">
@@ -437,7 +437,7 @@
                         <path d="M9 12h12" />
                     </svg>
 
-                    Back to Reports
+                    Kembali ke Laporan
                 </a>
 
                 <a href="{{ route('wellbeing.hr.reports.pdf', $report->id) }}"
@@ -452,7 +452,7 @@
                         <line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
 
-                    Download PDF
+                    Unduh PDF
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"

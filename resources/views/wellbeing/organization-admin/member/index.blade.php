@@ -9,27 +9,27 @@
 
         {{-- BREADCRUMB --}}
         <nav class="flex items-center gap-2 text-xs">
-            <span class="text-[#89948B]">Organization Management</span>
+            <span class="text-[#89948B]">Pengelolaan Organisasi</span>
             <svg class="w-3.5 h-3.5 text-[#B5BDB5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                 stroke-linecap="round" stroke-linejoin="round">
                 <path d="m9 18 6-6-6-6" />
             </svg>
-            <span class="font-semibold text-[#35483B]">Members</span>
+            <span class="font-semibold text-[#35483B]">Anggota</span>
         </nav>
 
         {{-- PAGE HEADER --}}
         <section class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#78947B]">
-                    Organization Management
+                    Pengelolaan Organisasi
                 </p>
 
                 <h1 class="mt-2 text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
-                    Members
+                    Anggota
                 </h1>
 
                 <p class="mt-2 text-sm text-[#89948B]">
-                    Manage your organization members, roles, and department assignments.
+                    Kelola anggota organisasi, peran, dan penempatan departemen.
                 </p>
             </div>
 
@@ -43,7 +43,7 @@
                     <path d="M20 8v6M23 11h-6" />
                 </svg>
 
-                Add Member
+                Tambah Anggota
             </button>
         </section>
 
@@ -57,7 +57,7 @@
                     </svg>
                 </div>
                 <div>
-                    <p class="text-sm font-semibold text-emerald-800">Success</p>
+                    <p class="text-sm font-semibold text-emerald-800">Berhasil</p>
                     <p class="mt-1 text-xs text-emerald-700">{{ session('success') }}</p>
                 </div>
             </div>
@@ -66,7 +66,7 @@
         {{-- WARNING MESSAGE --}}
         @if (session('warning'))
             <div class="rounded-2xl border border-amber-100 bg-amber-50 p-4">
-                <p class="text-sm font-semibold text-amber-800">Notice</p>
+                <p class="text-sm font-semibold text-amber-800">Pemberitahuan</p>
                 <p class="mt-1 text-xs text-amber-700">{{ session('warning') }}</p>
             </div>
         @endif
@@ -82,7 +82,7 @@
                     </svg>
 
                     <div>
-                        <p class="text-sm font-semibold text-red-800">Please check the following</p>
+                        <p class="text-sm font-semibold text-red-800">Silakan periksa hal berikut</p>
                         <ul class="mt-2 space-y-1 text-xs text-red-700">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -99,7 +99,7 @@
             {{-- TOTAL --}}
             <div class="rounded-2xl border border-[#E9EDE8] bg-white p-5 sm:p-6 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <p class="text-xs font-medium text-[#89948B]">Total Members</p>
+                    <p class="text-xs font-medium text-[#89948B]">Total Anggota</p>
                     <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E8EFE7]">
                         <svg class="w-4 h-4 text-[#587A60]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -110,13 +110,13 @@
                     </div>
                 </div>
                 <p class="mt-4 text-2xl font-semibold tracking-tight text-[#263B32]">{{ $totalMembers }}</p>
-                <p class="mt-1 text-[11px] text-[#929D93]">All registered members</p>
+                <p class="mt-1 text-[11px] text-[#929D93]">Seluruh anggota terdaftar</p>
             </div>
 
             {{-- ACTIVE --}}
             <div class="rounded-2xl border border-[#E9EDE8] bg-white p-5 sm:p-6 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <p class="text-xs font-medium text-[#89948B]">Active Members</p>
+                    <p class="text-xs font-medium text-[#89948B]">Anggota Aktif</p>
                     <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50">
                         <svg class="w-4 h-4 text-emerald-700" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -126,13 +126,13 @@
                     </div>
                 </div>
                 <p class="mt-4 text-2xl font-semibold tracking-tight text-[#263B32]">{{ $activeMembers }}</p>
-                <p class="mt-1 text-[11px] text-[#929D93]">Currently active</p>
+                <p class="mt-1 text-[11px] text-[#929D93]">Sedang aktif</p>
             </div>
 
             {{-- PENDING --}}
             <div class="rounded-2xl border border-[#E9EDE8] bg-white p-5 sm:p-6 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <p class="text-xs font-medium text-[#89948B]">Pending Members</p>
+                    <p class="text-xs font-medium text-[#89948B]">Anggota Menunggu</p>
                     <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50">
                         <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -142,13 +142,13 @@
                     </div>
                 </div>
                 <p class="mt-4 text-2xl font-semibold tracking-tight text-[#263B32]">{{ $pendingMembers }}</p>
-                <p class="mt-1 text-[11px] text-[#929D93]">Awaiting activation</p>
+                <p class="mt-1 text-[11px] text-[#929D93]">Menunggu aktivasi</p>
             </div>
 
             {{-- DEPARTMENTS --}}
             <div class="rounded-2xl border border-[#E9EDE8] bg-white p-5 sm:p-6 shadow-sm">
                 <div class="flex items-center justify-between">
-                    <p class="text-xs font-medium text-[#89948B]">Assigned Departments</p>
+                    <p class="text-xs font-medium text-[#89948B]">Departemen yang Memiliki Anggota</p>
                     <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50">
                         <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -160,7 +160,7 @@
                     </div>
                 </div>
                 <p class="mt-4 text-2xl font-semibold tracking-tight text-[#263B32]">{{ $assignedDepartments }}</p>
-                <p class="mt-1 text-[11px] text-[#929D93]">Departments with members</p>
+                <p class="mt-1 text-[11px] text-[#929D93]">Departemen yang memiliki anggota</p>
             </div>
 
         </div>
@@ -171,8 +171,8 @@
             <div
                 class="flex flex-col gap-3 border-b border-[#EDF0EC] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div>
-                    <h2 class="text-sm font-semibold text-[#263B32]">Invitation History</h2>
-                    <p class="mt-1 text-xs text-[#929D93]">Track and manage invitations sent to new members.</p>
+                    <h2 class="text-sm font-semibold text-[#263B32]">Riwayat Undangan</h2>
+                    <p class="mt-1 text-xs text-[#929D93]">Pantau dan kelola undangan yang dikirim kepada anggota baru.</p>
                 </div>
 
                 <button type="button" onclick="openMemberModal('invite')"
@@ -182,7 +182,7 @@
                         <path d="M22 2 11 13" />
                         <path d="m22 2-7 20-4-9-9-4Z" />
                     </svg>
-                    Invite by Email
+                    Undang melalui Surel
                 </button>
             </div>
 
@@ -190,11 +190,11 @@
                 <table class="w-full text-left text-xs">
                     <thead>
                         <tr class="bg-[#FAFBF9] text-[10px] uppercase tracking-wider text-[#929D93]">
-                            <th class="px-6 py-4 font-semibold">Email</th>
-                            <th class="px-6 py-4 font-semibold">Role</th>
+                            <th class="px-6 py-4 font-semibold">Surel</th>
+                            <th class="px-6 py-4 font-semibold">Peran</th>
                             <th class="px-6 py-4 font-semibold">Status</th>
-                            <th class="px-6 py-4 font-semibold">Expires</th>
-                            <th class="px-6 py-4 font-semibold text-right">Actions</th>
+                            <th class="px-6 py-4 font-semibold">Kedaluwarsa</th>
+                            <th class="px-6 py-4 font-semibold text-right">Tindakan</th>
                         </tr>
                     </thead>
 
@@ -214,13 +214,13 @@
                                         <span
                                             class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-700">
                                             <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                                            Pending
+                                            Menunggu
                                         </span>
                                     @elseif($invitation->status === 'accepted')
                                         <span
                                             class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">
                                             <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                            Accepted
+                                            Diterima
                                         </span>
                                     @else
                                         <span
@@ -242,7 +242,7 @@
                                                 @csrf
                                                 <button type="submit"
                                                     class="text-[11px] font-semibold text-[#426B50] hover:text-emerald-900 transition">
-                                                    Resend
+                                                    Kirim Ulang
                                                 </button>
                                             </form>
 
@@ -252,7 +252,7 @@
                                                 @method('DELETE')
                                                 <button type="submit" onclick="return confirm('Cancel this invitation?')"
                                                     class="text-[11px] font-semibold text-red-500 hover:text-red-700 transition">
-                                                    Cancel
+                                                    Batal
                                                 </button>
                                             </form>
                                         @else
@@ -273,8 +273,8 @@
                                             <path d="m22 2-7 20-4-9-9-4Z" />
                                         </svg>
                                     </div>
-                                    <p class="mt-3 text-sm font-semibold text-[#526257]">No invitations yet</p>
-                                    <p class="mt-1 text-xs text-[#929D93]">Invitations sent to members will appear here.
+                                    <p class="mt-3 text-sm font-semibold text-[#526257]">Belum ada undangan</p>
+                                    <p class="mt-1 text-xs text-[#929D93]">Undangan yang dikirim kepada anggota akan ditampilkan di sini.
                                     </p>
                                 </td>
                             </tr>
@@ -288,8 +288,8 @@
         <section class="overflow-hidden rounded-2xl border border-[#E9EDE8] bg-white shadow-sm">
 
             <div class="border-b border-[#EDF0EC] px-5 py-5 sm:px-6">
-                <h2 class="text-sm font-semibold text-[#263B32]">Member Directory</h2>
-                <p class="mt-1 text-xs text-[#929D93]">Manage roles, departments, and member access.</p>
+                <h2 class="text-sm font-semibold text-[#263B32]">Daftar Anggota</h2>
+                <p class="mt-1 text-xs text-[#929D93]">Kelola peran, departemen, dan akses anggota.</p>
             </div>
 
             {{-- FILTER --}}
@@ -304,13 +304,13 @@
                         <path d="m21 21-4.35-4.35" />
                     </svg>
 
-                    <input name="search" value="{{ request('search') }}" placeholder="Search name or email"
+                    <input name="search" value="{{ request('search') }}" placeholder="Cari nama atau surel"
                         class="w-full rounded-xl border border-[#E3EAE1] bg-white py-2.5 pl-10 pr-3 text-xs text-[#35483B] placeholder:text-[#AAB3AA] focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
                 </div>
 
                 <select name="department_id"
                     class="w-full rounded-xl border border-[#E3EAE1] bg-white px-3 py-2.5 text-xs text-[#526257] focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
-                    <option value="">All Departments</option>
+                    <option value="">Semua Departemen</option>
                     @foreach ($departments as $department)
                         <option value="{{ $department->id }}"
                             {{ request('department_id') == $department->id ? 'selected' : '' }}>
@@ -321,7 +321,7 @@
 
                 <select name="role"
                     class="w-full rounded-xl border border-[#E3EAE1] bg-white px-3 py-2.5 text-xs text-[#526257] focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
-                    <option value="">All Roles</option>
+                    <option value="">Semua Peran</option>
                     @foreach (['employee', 'hr', 'admin'] as $role)
                         <option value="{{ $role }}" {{ request('role') === $role ? 'selected' : '' }}>
                             {{ ucfirst($role) }}
@@ -332,7 +332,7 @@
                 <div class="flex gap-2">
                     <select name="status"
                         class="min-w-0 flex-1 rounded-xl border border-[#E3EAE1] bg-white px-3 py-2.5 text-xs text-[#526257] focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
-                        <option value="">All Status</option>
+                        <option value="">Semua Status</option>
                         @foreach (['active', 'pending', 'inactive'] as $status)
                             <option value="{{ $status }}" {{ request('status') === $status ? 'selected' : '' }}>
                                 {{ ucfirst($status) }}
@@ -342,7 +342,7 @@
 
                     <button type="submit"
                         class="rounded-xl bg-emerald-800 px-4 py-2.5 text-xs font-semibold text-white hover:bg-emerald-900 transition">
-                        Filter
+                        Saring
                     </button>
                 </div>
             </form>
@@ -352,11 +352,11 @@
                 <table class="w-full text-left text-sm">
                     <thead>
                         <tr class="bg-white text-[10px] uppercase tracking-wider text-[#929D93]">
-                            <th class="px-5 py-4 font-semibold sm:px-6">Member</th>
-                            <th class="px-5 py-4 font-semibold">Role</th>
-                            <th class="px-5 py-4 font-semibold">Department</th>
+                            <th class="px-5 py-4 font-semibold sm:px-6">Anggota</th>
+                            <th class="px-5 py-4 font-semibold">Peran</th>
+                            <th class="px-5 py-4 font-semibold">Departemen</th>
                             <th class="px-5 py-4 font-semibold">Status</th>
-                            <th class="px-5 py-4 font-semibold">Actions</th>
+                            <th class="px-5 py-4 font-semibold">Tindakan</th>
                         </tr>
                     </thead>
 
@@ -402,13 +402,13 @@
                                         <span
                                             class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">
                                             <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                                            Active
+                                            Aktif
                                         </span>
                                     @elseif($member->status === 'pending')
                                         <span
                                             class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-700">
                                             <span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>
-                                            Pending
+                                            Menunggu
                                         </span>
                                     @else
                                         <span
@@ -426,7 +426,7 @@
 
                                         {{-- EDIT MEMBER --}}
                                         <button type="button" onclick="openMemberModal('{{ $member->id }}')"
-                                            title="Edit Member"
+                                            title="Ubah Anggota"
                                             class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E3EAE1] bg-white text-[#587A60] transition hover:border-[#C9D8C8] hover:bg-[#F3F7F1]">
 
                                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
@@ -445,7 +445,7 @@
                                             @csrf
                                             @method('DELETE')
 
-                                            <button type="submit" title="Delete Member"
+                                            <button type="submit" title="Hapus Anggota"
                                                 class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#F0DFDF] bg-white text-[#B66B6B] transition hover:border-red-200 hover:bg-red-50 hover:text-red-600">
 
                                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"
@@ -486,15 +486,15 @@
                                                 <div>
                                                     <p
                                                         class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#89948B]">
-                                                        Organization Members
+                                                        Anggota Organisasi
                                                     </p>
 
                                                     <h3 class="mt-1 text-lg font-semibold text-[#35443B]">
-                                                        Manage Member
+                                                        Kelola Anggota
                                                     </h3>
 
                                                     <p class="mt-1 text-xs text-[#929D93]">
-                                                        Update member access and organization details.
+                                                        Perbarui akses anggota dan detail organisasi.
                                                     </p>
                                                 </div>
                                             </div>
@@ -544,7 +544,7 @@
                                                 {{-- ROLE --}}
                                                 <div>
                                                     <label class="mb-2 block text-xs font-semibold text-[#526257]">
-                                                        Member Role <span class="text-red-400">*</span>
+                                                        Peran Anggota <span class="text-red-400">*</span>
                                                     </label>
 
                                                     <select name="role" required
@@ -562,13 +562,13 @@
                                                 {{-- DEPARTMENT --}}
                                                 <div>
                                                     <label class="mb-2 block text-xs font-semibold text-[#526257]">
-                                                        Department
+                                                        Departemen
                                                     </label>
 
                                                     <select name="department_id"
                                                         class="w-full rounded-xl border border-[#E3EAE1] bg-white px-4 py-3 text-sm text-[#35483B] transition focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
 
-                                                        <option value="">No department assigned</option>
+                                                        <option value="">Belum ada departemen yang ditetapkan</option>
 
                                                         @foreach ($departments as $department)
                                                             <option value="{{ $department->id }}"
@@ -582,7 +582,7 @@
                                                 {{-- STATUS --}}
                                                 <div>
                                                     <label class="mb-2 block text-xs font-semibold text-[#526257]">
-                                                        Membership Status <span class="text-red-400">*</span>
+                                                        Status Keanggotaan <span class="text-red-400">*</span>
                                                     </label>
 
                                                     <select name="status" required
@@ -613,7 +613,7 @@
 
                                                 <button type="button" onclick="closeMemberModal('{{ $member->id }}')"
                                                     class="rounded-xl border border-[#E3EAE1] bg-white px-5 py-3 text-xs font-semibold text-[#526257] transition hover:bg-[#F5F7F4]">
-                                                    Cancel
+                                                    Batal
                                                 </button>
 
                                                 <button type="submit"
@@ -625,7 +625,7 @@
                                                         <path d="m5 12 4 4L19 6" />
                                                     </svg>
 
-                                                    Save Changes
+                                                    Simpan Perubahan
                                                 </button>
                                             </div>
                                         </form>
@@ -646,11 +646,11 @@
                                     </div>
 
                                     <p class="mt-3 text-sm font-semibold text-[#526257]">
-                                        No members found
+                                        Anggota tidak ditemukan
                                     </p>
 
                                     <p class="mt-1 text-xs text-[#929D93]">
-                                        Try adjusting your filters or add a new member.
+                                        Coba sesuaikan penyaring atau tambahkan anggota baru.
                                     </p>
                                 </td>
                             </tr>
@@ -698,13 +698,13 @@
 
                         <div>
                             <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#B8CEB8]">
-                                Organization Members
+                                Anggota Organisasi
                             </p>
                             <h2 class="mt-1 text-lg font-semibold text-white">
-                                Add a new member
+                                Tambahkan anggota baru
                             </h2>
                             <p class="mt-1.5 text-xs text-white/65">
-                                Add an existing account or invite someone new.
+                                Tambahkan akun yang sudah ada atau undang anggota baru.
                             </p>
                         </div>
                     </div>
@@ -735,7 +735,7 @@
                             <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
                         </svg>
 
-                        Existing Account
+                        Akun yang Sudah Ada
                     </button>
 
                     <button type="button" id="inviteTab" onclick="switchMemberMode('invite')"
@@ -747,7 +747,7 @@
                             <path d="m3 7 9 6 9-6" />
                         </svg>
 
-                        Invite by Email
+                        Undang melalui Surel
                     </button>
 
                 </div>
@@ -767,9 +767,9 @@
                             </div>
 
                             <div>
-                                <p class="text-xs font-semibold text-[#35483B]">Already registered?</p>
+                                <p class="text-xs font-semibold text-[#35483B]">Sudah terdaftar?</p>
                                 <p class="mt-1 text-[11px] leading-5 text-[#89948B]">
-                                    Add an existing user account to your organization using their registered email address.
+                                    Tambahkan akun pengguna yang sudah ada ke organisasi menggunakan alamat surel terdaftarnya.
                                 </p>
                             </div>
                         </div>
@@ -782,7 +782,7 @@
 
                             <div>
                                 <label for="member_email" class="mb-2 block text-xs font-semibold text-[#526257]">
-                                    Account Email <span class="text-red-400">*</span>
+                                    Surel Akun <span class="text-red-400">*</span>
                                 </label>
 
                                 <div class="relative">
@@ -794,32 +794,32 @@
                                     </svg>
 
                                     <input id="member_email" type="email" name="email" value="{{ old('email') }}"
-                                        required placeholder="name@company.com"
+                                        required placeholder="nama@perusahaan.com"
                                         class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] py-3.5 pl-11 pr-4 text-sm text-[#35483B] placeholder:text-[#B2BBB2] focus:bg-white focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10 transition">
                                 </div>
                             </div>
 
                             <div>
                                 <label for="member_role" class="mb-2 block text-xs font-semibold text-[#526257]">
-                                    Member Role <span class="text-red-400">*</span>
+                                    Peran Anggota <span class="text-red-400">*</span>
                                 </label>
 
                                 <select id="member_role" name="role" required
                                     class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3.5 text-sm text-[#35483B] focus:bg-white focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10 transition">
-                                    <option value="employee">Employee</option>
+                                    <option value="employee">Karyawan</option>
                                     <option value="hr">HR</option>
-                                    <option value="admin">Admin</option>
+                                    <option value="admin">Administrator</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label for="member_department" class="mb-2 block text-xs font-semibold text-[#526257]">
-                                    Department
+                                    Departemen
                                 </label>
 
                                 <select id="member_department" name="department_id"
                                     class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3.5 text-sm text-[#35483B] focus:bg-white focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10 transition">
-                                    <option value="">Not assigned</option>
+                                    <option value="">Belum ditetapkan</option>
 
                                     @foreach ($departments as $department)
                                         <option value="{{ $department->id }}">
@@ -835,7 +835,7 @@
                         <div class="mt-7 flex items-center justify-end gap-3 border-t border-[#EDF0EC] pt-5">
                             <button type="button" onclick="closeMemberModal()"
                                 class="rounded-xl border border-[#E3EAE1] bg-white px-5 py-3 text-xs font-semibold text-[#587A60] hover:bg-[#EDF3EC] transition">
-                                Cancel
+                                Batal
                             </button>
 
                             <button type="submit"
@@ -846,7 +846,7 @@
                                     <circle cx="10" cy="7" r="4" />
                                     <path d="M20 8v6M23 11h-6" />
                                 </svg>
-                                Add Member
+                                Tambah Anggota
                             </button>
                         </div>
 
@@ -868,9 +868,9 @@
                             </div>
 
                             <div>
-                                <p class="text-xs font-semibold text-[#35483B]">Invite someone new</p>
+                                <p class="text-xs font-semibold text-[#35483B]">Undang Anggota Baru</p>
                                 <p class="mt-1 text-[11px] leading-5 text-[#89948B]">
-                                    Send an invitation to an email address so they can join your organization.
+                                    Kirim undangan ke alamat surel agar penerima dapat bergabung dengan organisasi Anda.
                                 </p>
                             </div>
                         </div>
@@ -883,7 +883,7 @@
 
                             <div>
                                 <label for="invite_email" class="mb-2 block text-xs font-semibold text-[#526257]">
-                                    Email Address <span class="text-red-400">*</span>
+                                    Alamat Surel <span class="text-red-400">*</span>
                                 </label>
 
                                 <div class="relative">
@@ -895,31 +895,31 @@
                                     </svg>
 
                                     <input id="invite_email" type="email" name="email" required
-                                        placeholder="name@company.com"
+                                        placeholder="nama@perusahaan.com"
                                         class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] py-3.5 pl-11 pr-4 text-sm text-[#35483B] placeholder:text-[#B2BBB2] focus:bg-white focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10 transition">
                                 </div>
                             </div>
 
                             <div>
                                 <label for="invite_role" class="mb-2 block text-xs font-semibold text-[#526257]">
-                                    Role <span class="text-red-400">*</span>
+                                    Peran <span class="text-red-400">*</span>
                                 </label>
 
                                 <select id="invite_role" name="role" required
                                     class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3.5 text-sm text-[#35483B] focus:bg-white focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10 transition">
-                                    <option value="employee">Employee</option>
+                                    <option value="employee">Karyawan</option>
                                     <option value="hr">HR</option>
                                 </select>
                             </div>
 
                             <div>
                                 <label for="invite_department" class="mb-2 block text-xs font-semibold text-[#526257]">
-                                    Department
+                                    Departemen
                                 </label>
 
                                 <select id="invite_department" name="department_id"
                                     class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3.5 text-sm text-[#35483B] focus:bg-white focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10 transition">
-                                    <option value="">No department</option>
+                                    <option value="">Tidak ada departemen</option>
 
                                     @foreach ($departments as $department)
                                         <option value="{{ $department->id }}">
@@ -935,7 +935,7 @@
                         <div class="mt-7 flex items-center justify-end gap-3 border-t border-[#EDF0EC] pt-5">
                             <button type="button" onclick="closeMemberModal()"
                                 class="rounded-xl border border-[#E3EAE1] bg-white px-5 py-3 text-xs font-semibold text-[#587A60] hover:bg-[#EDF3EC] transition">
-                                Cancel
+                                Batal
                             </button>
 
                             <button type="submit"
@@ -945,7 +945,7 @@
                                     <path d="M22 2 11 13" />
                                     <path d="m22 2-7 20-4-9-9-4Z" />
                                 </svg>
-                                Send Invitation
+                                Kirim Undangan
                             </button>
                         </div>
 

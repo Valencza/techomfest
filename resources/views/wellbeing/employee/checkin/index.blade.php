@@ -10,12 +10,12 @@
         <div class="flex items-center gap-2 mb-3">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
             <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-800">
-                Daily Reflection
+                Refleksi Harian
             </p>
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263B32]">
-            Let's check in with yourself.
+            Mari periksa kondisi diri Anda.
         </h1>
 
         <p class="text-sm text-[#89948B] mt-3 leading-relaxed max-w-2xl">
@@ -31,11 +31,11 @@
         <div class="flex items-center justify-between gap-4 mb-4">
             <div>
                 <p class="text-sm font-semibold text-[#263B32]">
-                    Your check-in progress
+                    Progres pemeriksaan kondisi Anda
                 </p>
 
                 <p class="text-xs text-[#929B93] mt-1.5">
-                    Step 1 of 4 · Daily Mood
+                    Langkah 1 dari 4 · Suasana Hati Harian
                 </p>
             </div>
 
@@ -44,7 +44,7 @@
                     25%
                 </span>
                 <span class="text-[10px] text-[#929B93]">
-                    Completed
+                    Selesai
                 </span>
             </div>
         </div>
@@ -56,25 +56,25 @@
         <div class="grid grid-cols-4 gap-2 mt-5">
             <div class="min-w-0">
                 <p class="text-[10px] sm:text-xs font-semibold text-emerald-800">
-                    Daily Mood
+                    Suasana Hati Harian
                 </p>
             </div>
 
             <div class="min-w-0">
                 <p class="text-[10px] sm:text-xs text-[#A0A9A1]">
-                    Assessment
+                    Penilaian
                 </p>
             </div>
 
             <div class="min-w-0">
                 <p class="text-[10px] sm:text-xs text-[#A0A9A1]">
-                    Face Analysis
+                    Analisis Wajah
                 </p>
             </div>
 
             <div class="min-w-0 text-right">
                 <p class="text-[10px] sm:text-xs text-[#A0A9A1]">
-                    Result
+                    Hasil
                 </p>
             </div>
         </div>
@@ -101,11 +101,11 @@
                 </div>
 
                 <h2 class="text-lg sm:text-xl font-semibold text-[#263B32]">
-                    How are you feeling today?
+                    Bagaimana perasaan Anda hari ini?
                 </h2>
 
                 <p class="text-xs sm:text-sm text-[#929B93] mt-2 leading-relaxed">
-                    Choose the option that best describes your mood right now.
+                    Pilih opsi yang paling menggambarkan suasana hati Anda saat ini.
                 </p>
             </div>
 
@@ -127,8 +127,8 @@
             peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500">
 
                         <span class="text-3xl mb-3 transition-transform duration-200 group-hover:scale-110">😊</span>
-                        <span class="text-xs font-semibold text-[#34443A]">Very Good</span>
-                        <span class="text-[10px] text-[#929B93] mt-1.5">Feeling great</span>
+                        <span class="text-xs font-semibold text-[#34443A]">Sangat Baik</span>
+                        <span class="text-[10px] text-[#929B93] mt-1.5">Merasa sangat baik</span>
 
                         <span
                             class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full border border-[#DCE5DA]
@@ -156,8 +156,8 @@
             has-[:checked]:ring-1 has-[:checked]:ring-emerald-700">
 
                         <span class="text-3xl mb-3 transition-transform duration-200 group-hover:scale-110">🙂</span>
-                        <span class="text-xs font-semibold text-[#34443A]">Good</span>
-                        <span class="text-[10px] text-[#929B93] mt-1.5">Feeling positive</span>
+                        <span class="text-xs font-semibold text-[#34443A]">Baik</span>
+                        <span class="text-[10px] text-[#929B93] mt-1.5">Merasa positif</span>
 
                         <span
                             class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full border border-[#DCE5DA]
@@ -185,8 +185,8 @@
             has-[:checked]:ring-1 has-[:checked]:ring-emerald-700">
 
                         <span class="text-3xl mb-3 transition-transform duration-200 group-hover:scale-110">😐</span>
-                        <span class="text-xs font-semibold text-[#34443A]">Okay</span>
-                        <span class="text-[10px] text-[#929B93] mt-1.5">Just alright</span>
+                        <span class="text-xs font-semibold text-[#34443A]">Cukup Baik</span>
+                        <span class="text-[10px] text-[#929B93] mt-1.5">Biasa saja</span>
 
                         <span
                             class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full border border-[#DCE5DA]
@@ -214,8 +214,8 @@
             has-[:checked]:ring-1 has-[:checked]:ring-emerald-700">
 
                         <span class="text-3xl mb-3 transition-transform duration-200 group-hover:scale-110">😔</span>
-                        <span class="text-xs font-semibold text-[#34443A]">Not Good</span>
-                        <span class="text-[10px] text-[#929B93] mt-1.5">Feeling low</span>
+                        <span class="text-xs font-semibold text-[#34443A]">Kurang Baik</span>
+                        <span class="text-[10px] text-[#929B93] mt-1.5">Merasa kurang bersemangat</span>
 
                         <span
                             class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full border border-[#DCE5DA]
@@ -243,8 +243,8 @@
             has-[:checked]:ring-1 has-[:checked]:ring-emerald-700">
 
                         <span class="text-3xl mb-3 transition-transform duration-200 group-hover:scale-110">😞</span>
-                        <span class="text-xs font-semibold text-[#34443A]">Bad</span>
-                        <span class="text-[10px] text-[#929B93] mt-1.5">Having a hard day</span>
+                        <span class="text-xs font-semibold text-[#34443A]">Buruk</span>
+                        <span class="text-[10px] text-[#929B93] mt-1.5">Sedang menjalani hari yang berat</span>
 
                         <span
                             class="absolute top-2.5 right-2.5 w-4 h-4 rounded-full border border-[#DCE5DA]
@@ -295,7 +295,7 @@
 
                 <div>
                     <p class="text-xs font-semibold text-[#526B57]">
-                        Your privacy matters
+                        Privasi Anda penting
                     </p>
 
                     <p class="text-[11px] text-[#7D897F] leading-relaxed mt-1">
@@ -321,7 +321,7 @@
                         <path d="m15 18-6-6 6-6"></path>
                     </svg>
 
-                    Back to dashboard
+                    Kembali ke dasbor
                 </a>
 
                 <button type="submit"
@@ -334,7 +334,7 @@
                     transition-all duration-200
                     shadow-sm shadow-emerald-900/10">
 
-                    Continue
+                    Lanjutkan
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"

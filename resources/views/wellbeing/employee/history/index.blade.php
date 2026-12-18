@@ -12,16 +12,16 @@
                 <div class="flex items-center gap-2 mb-3">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#587A60]"></span>
                     <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#78947B]">
-                        Your wellbeing journey
+                        Perjalanan kesejahteraan Anda
                     </p>
                 </div>
 
                 <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263B32]">
-                    My History
+                    Riwayat Saya
                 </h1>
 
                 <p class="text-sm text-[#89948B] mt-2 leading-relaxed">
-                    Look back at your wellbeing check-ins and personal reflections.
+                    Lihat kembali pemeriksaan kondisi dan refleksi pribadi Anda.
                 </p>
             </div>
 
@@ -33,7 +33,7 @@
                     <path d="M12 5v14M5 12h14" />
                 </svg>
 
-                New Check-in
+                Pemeriksaan Kondisi Baru
             </a>
         </div>
     </section>
@@ -48,7 +48,7 @@
                 class="group bg-white border border-[#E8EDE7] rounded-2xl p-5 sm:p-6 hover:border-[#C8D8C8] hover:shadow-[0_8px_24px_rgba(38,59,50,0.04)] transition duration-200">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Total check-ins
+                        Total Pemeriksaan Kondisi
                     </p>
 
                     <div class="w-10 h-10 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
@@ -69,7 +69,7 @@
                 </div>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-2">
-                    Your completed wellbeing journey
+                    Perjalanan kesejahteraan yang telah Anda jalani
                 </p>
             </div>
 
@@ -79,7 +79,7 @@
                 class="group bg-white border border-[#E8EDE7] rounded-2xl p-5 sm:p-6 hover:border-[#D8D5C3] hover:shadow-[0_8px_24px_rgba(38,59,50,0.04)] transition duration-200">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Recommendations
+                        Rekomendasi
                     </p>
 
                     <div class="w-10 h-10 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
@@ -100,7 +100,7 @@
                 </div>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-2">
-                    Wellbeing recommendations received
+                    Rekomendasi kesejahteraan yang diterima
                 </p>
             </div>
 
@@ -110,7 +110,7 @@
                 class="group bg-white border border-[#E8EDE7] rounded-2xl p-5 sm:p-6 hover:border-[#DCCFC6] hover:shadow-[0_8px_24px_rgba(38,59,50,0.04)] transition duration-200">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
-                        Last check-in
+                        Pemeriksaan kondisi terakhir
                     </p>
 
                     <div class="w-10 h-10 rounded-xl bg-[#F3ECE8] flex items-center justify-center text-[#A47E68]">
@@ -130,7 +130,7 @@
                 </p>
 
                 <p class="text-[11px] text-[#A0A9A1] mt-2">
-                    Your most recent session
+                    Sesi terbaru Anda
                 </p>
             </div>
 
@@ -143,17 +143,17 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
                 <h2 class="text-base font-semibold text-[#263B32]">
-                    Check-in history
+                    Riwayat pemeriksaan kondisi
                 </h2>
 
                 <p class="text-xs text-[#929B93] mt-1.5">
-                    A record of your previous wellbeing sessions.
+                    Catatan sesi kesejahteraan Anda sebelumnya.
                 </p>
             </div>
 
             <div class="inline-flex items-center gap-2 text-[10px] text-[#8A968B]">
                 <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
-                Personal activity log
+                Catatan aktivitas pribadi
             </div>
         </div>
     </section>
@@ -224,7 +224,7 @@
                             <p class="text-[11px] text-[#929B93] mt-1.5">
                                 {{ \Carbon\Carbon::parse($checkin->started_at)->format('h:i A') }}
                                 <span class="mx-1 text-[#C6CEC6]">•</span>
-                                Wellbeing check-in
+                                Pemeriksaan kondisi
                             </p>
 
                             {{-- MOOD & ASSESSMENT BADGES --}}
@@ -238,7 +238,7 @@
                                     </span>
                                 @endif
 
-                                @if ($hasAssessment)
+                                @if ($hasPenilaian)
                                     <span
                                         class="inline-flex items-center gap-1.5 text-[10px] font-medium bg-[#F1F0E9] text-[#8B8967] rounded-full px-3 py-1.5">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
@@ -247,7 +247,7 @@
                                             <path d="m9 12 2 2 4-4" />
                                             <circle cx="12" cy="12" r="9" />
                                         </svg>
-                                        Assessment completed
+                                        Penilaian selesai
                                     </span>
                                 @endif
 
@@ -262,10 +262,10 @@
                         {{-- STATUS --}}
                         <div class="sm:text-right">
                             <p class="text-[9px] text-[#A0A9A1]">
-                                Session status
+                                Status sesi
                             </p>
 
-                            @if ($isCompleted)
+                            @if ($isSelesai)
                                 <span
                                     class="inline-flex items-center gap-1.5 mt-2 text-[10px] font-semibold text-[#587A60] bg-[#EDF3EC] rounded-full px-3 py-1.5">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
@@ -273,13 +273,13 @@
                                         stroke-linecap="round" stroke-linejoin="round">
                                         <path d="m5 12 4 4L19 6" />
                                     </svg>
-                                    Completed
+                                    Selesai
                                 </span>
                             @else
                                 <span
                                     class="inline-flex items-center gap-1.5 mt-2 text-[10px] font-semibold text-[#A47E68] bg-[#F8F2EE] rounded-full px-3 py-1.5">
                                     <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
-                                    In progress
+                                    Sedang berlangsung
                                 </span>
                             @endif
                         </div>
@@ -289,7 +289,7 @@
                         <a href="{{ route('wellbeing.employee.history.show', $checkin->id) }}"
                             class="group inline-flex items-center gap-2 whitespace-nowrap text-[11px] font-semibold text-[#587A60] hover:text-[#263B32] transition duration-200">
 
-                            View details
+                            Lihat detail
 
                             <span
                                 class="w-7 h-7 rounded-lg flex items-center justify-center group-hover:bg-[#EDF3EC] group-hover:border-[#D6E2D5] transition duration-200">
@@ -325,18 +325,18 @@
                 </div>
 
                 <h3 class="text-sm font-semibold text-[#263B32]">
-                    No check-in history yet
+                    Belum ada riwayat pemeriksaan kondisi
                 </h3>
 
                 <p class="text-xs text-[#929B93] mt-2 max-w-sm mx-auto leading-relaxed">
-                    Your wellbeing journey starts with your first check-in.
+                    Perjalanan kesejahteraan Anda starts with your first check-in.
                     Complete a session to see your progress here.
                 </p>
 
                 <a href="{{ route('wellbeing.employee.checkin') }}"
                     class="inline-flex items-center justify-center gap-2 mt-6 px-5 py-3 rounded-xl bg-[#426B53] text-white text-xs font-semibold hover:bg-[#304F3C] transition duration-200 shadow-sm">
 
-                    Start a check-in
+                    Mulai pemeriksaan kondisi
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -373,7 +373,7 @@
                                     </span>
                                 </p>
                                 <p class="text-[10px] text-[#9AA59C] mt-0.5">
-                                    Check-in history overview
+                                    Ringkasan riwayat pemeriksaan kondisi
                                 </p>
                             </div>
                         </div>
@@ -393,7 +393,7 @@
                             @else
                                 <a href="{{ $checkins->previousPageUrl() }}"
                                     class="w-9 h-9 flex items-center justify-center rounded-xl border border-[#DCE5DB] bg-white text-emerald-800 hover:bg-emerald-50 hover:border-emerald-200 transition"
-                                    aria-label="Previous page">
+                                    aria-label="Sebelumnya page">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                         stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -420,7 +420,7 @@
                             @if ($checkins->hasMorePages())
                                 <a href="{{ $checkins->nextPageUrl() }}"
                                     class="w-9 h-9 flex items-center justify-center rounded-xl border border-[#DCE5DB] bg-white text-emerald-800 hover:bg-emerald-50 hover:border-emerald-200 transition"
-                                    aria-label="Next page">
+                                    aria-label="Berikutnya page">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
                                         stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -454,7 +454,7 @@
         </p>
 
         <p class="text-[10px] text-[#A0A9A1]">
-            Every small step is part of your journey.
+            Setiap langkah kecil merupakan bagian dari perjalanan Anda.
         </p>
 
     </footer>

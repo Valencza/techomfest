@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In | Wellbeing Assistant</title>
+    <title>Masuk | Asisten Kesejahteraan</title>
 
     <link rel="stylesheet" href="{{ mix('css/app.css') }}">
 
@@ -77,16 +77,16 @@
                     <p
                         class="text-[10px] font-semibold uppercase
                               tracking-[0.2em] text-[#AFC9B3] mb-6">
-                        Employee Wellbeing Assistant
+                        Asisten Kesejahteraan Karyawan
                     </p>
 
                     <h1
                         class="text-4xl xl:text-[42px]
                                font-semibold leading-[1.2]
                                tracking-tight">
-                        A healthier workplace
+                        Lingkungan kerja yang lebih sehat
                         <span class="text-[#AFC9B3]">
-                            starts with you.
+                            dimulai dari Anda.
                         </span>
                     </h1>
 
@@ -100,7 +100,7 @@
 
                 <!-- Footer -->
                 <p class="relative z-10 text-xs text-[#AFC0B1]">
-                    Your wellbeing matters. Every day.
+                    Kesejahteraan Anda penting. Setiap hari.
                 </p>
 
             </section>
@@ -138,13 +138,13 @@
                             class="text-[10px] font-semibold
                                   uppercase tracking-[0.18em]
                                   text-[#78947B] mb-3">
-                            Welcome back
+                            Selamat datang kembali
                         </p>
 
                         <h2
                             class="text-3xl font-semibold
                                    tracking-tight text-[#263B32]">
-                            Sign in to your account
+                            Masuk ke akun Anda
                         </h2>
 
                         <p class="mt-3 text-sm leading-6 text-[#849087]">
@@ -195,11 +195,11 @@
                             <label for="email"
                                 class="block text-xs font-semibold
                                           text-[#34443A] mb-2">
-                                Email address
+                                Alamat surel
                             </label>
 
                             <input type="email" name="email" id="email" value="{{ old('email') }}"
-                                placeholder="name@company.com" autocomplete="email" required
+                                placeholder="nama@perusahaan.com" autocomplete="email" required
                                 class="block w-full h-12 rounded-lg
                                        border border-[#E1E7E1]
                                        bg-[#FCFDFC] px-4
@@ -217,7 +217,7 @@
                             <label for="password"
                                 class="block text-xs font-semibold
                                           text-[#34443A] mb-2">
-                                Password
+                                Kata sandi
                             </label>
 
                             <div class="relative">
@@ -252,7 +252,7 @@
                             <input type="checkbox" name="remember" id="remember" value="1"
                                 class="rounded border-[#E1E7E1] text-[#426B53]">
                             <label for="remember" class="text-xs text-[#849087]">
-                                Remember me
+                                Ingat saya
                             </label>
                         </div>
 
@@ -281,7 +281,7 @@
                                 </path>
                             </svg>
 
-                            <span id="loginButtonText">Sign in</span>
+                            <span id="loginButtonText">Masuk</span>
                         </button>
 
                     </form>
@@ -291,7 +291,7 @@
                     <div class="mt-9 border-t border-[#E8ECE7] pt-6">
                         <p class="text-center text-xs leading-6 text-[#9AA39B]">
                             Your wellbeing matters.<br>
-                            Take care of yourself, one day at a time.
+                            Jaga diri Anda, satu langkah setiap hari.
                         </p>
                     </div>
 

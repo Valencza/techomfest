@@ -11,11 +11,11 @@
             <div>
                 <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#78947B]">
                     <span class="h-1.5 w-1.5 rounded-full bg-[#78947B]"></span>
-                    Workspace Management
+                    Pengelolaan Ruang Kerja
                 </div>
 
                 <h1 class="mt-2 text-2xl font-semibold tracking-tight text-[#263B32]">
-                    Organization Settings
+                    Pengaturan Organisasi
                 </h1>
 
                 <p class="mt-2 max-w-xl text-sm leading-6 text-[#829087]">
@@ -30,8 +30,8 @@
                     </svg>
                 </div>
                 <div>
-                    <p class="text-[10px] font-medium uppercase tracking-wider text-[#91A095]">Current Workspace</p>
-                    <p class="text-sm font-semibold text-[#354A3B]">Organization Profile</p>
+                    <p class="text-[10px] font-medium uppercase tracking-wider text-[#91A095]">Ruang Kerja Saat Ini</p>
+                    <p class="text-sm font-semibold text-[#354A3B]">Profil Organisasi</p>
                 </div>
             </div>
         </div>
@@ -45,7 +45,7 @@
                     </svg>
                 </div>
                 <div>
-                    <p class="text-sm font-semibold text-emerald-800">Changes saved successfully</p>
+                    <p class="text-sm font-semibold text-emerald-800">Perubahan berhasil disimpan</p>
                     <p class="mt-1 text-sm text-emerald-700">{{ session('success') }}</p>
                 </div>
             </div>
@@ -61,7 +61,7 @@
                     </svg>
                 </div>
                 <div>
-                    <p class="text-sm font-semibold text-red-800">Unable to save changes</p>
+                    <p class="text-sm font-semibold text-red-800">Tidak dapat menyimpan perubahan</p>
                     <div class="mt-1 space-y-1 text-sm text-red-700">
                         @foreach ($errors->all() as $error)
                             <p>{{ $error }}</p>
@@ -86,7 +86,7 @@
                 </div>
 
                 <div>
-                    <h2 class="text-base font-semibold text-[#263B32]">Organization Profile</h2>
+                    <h2 class="text-base font-semibold text-[#263B32]">Profil Organisasi</h2>
                     <p class="mt-1 text-sm leading-5 text-[#89968B]">
                         Informasi utama organisasi yang digunakan dalam workspace.
                     </p>
@@ -99,12 +99,12 @@
                 {{-- ORGANIZATION NAME --}}
                 <div>
                     <label for="organization-name" class="mb-2 block text-sm font-medium text-[#354A3B]">
-                        Organization Name
+                        Nama Organisasi
                         <span class="text-red-500">*</span>
                     </label>
 
                     <input id="organization-name" name="name" required maxlength="255"
-                        value="{{ old('name', $organization->name) }}" placeholder="Enter organization name"
+                        value="{{ old('name', $organization->name) }}" placeholder="Masukkan nama organisasi"
                         class="w-full rounded-xl border border-[#DDE5DD] bg-white px-4 py-3 text-sm text-[#263B32] placeholder:text-[#A5B0A6] transition focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10">
 
                     <p class="mt-2 text-xs text-[#96A197]">
@@ -117,7 +117,7 @@
 
                     <div>
                         <label for="organization-slug" class="mb-2 block text-sm font-medium text-[#354A3B]">
-                            Organization Slug
+                            Kode Unik Organisasi
                             <span class="text-red-500">*</span>
                         </label>
 
@@ -132,7 +132,7 @@
                             </div>
 
                             <input id="organization-slug" name="slug" required
-                                value="{{ old('slug', $organization->slug) }}" placeholder="organization-name"
+                                value="{{ old('slug', $organization->slug) }}" placeholder="nama-organisasi"
                                 class="min-w-0 flex-1 border-0 bg-white px-4 py-3 text-sm text-[#263B32] placeholder:text-[#A5B0A6] focus:outline-none focus:ring-0">
                         </div>
 
@@ -143,7 +143,7 @@
 
                     <div>
                         <label for="organization-email" class="mb-2 block text-sm font-medium text-[#354A3B]">
-                            Contact Email
+                            Surel Kontak
                         </label>
 
                         <div
@@ -157,12 +157,12 @@
                             </div>
 
                             <input id="organization-email" type="email" name="email"
-                                value="{{ old('email', $organization->email) }}" placeholder="contact@organization.com"
+                                value="{{ old('email', $organization->email) }}" placeholder="kontak@organisasi.com"
                                 class="min-w-0 flex-1 border-0 bg-white px-4 py-3 text-sm text-[#263B32] placeholder:text-[#A5B0A6] focus:outline-none focus:ring-0">
                         </div>
 
                         <p class="mt-2 text-xs text-[#96A197]">
-                            Email kontak resmi organisasi.
+                            Surel kontak resmi organisasi.
                         </p>
                     </div>
                 </div>
@@ -170,17 +170,17 @@
                 {{-- ORGANIZATION STATUS --}}
                 <div>
                     <label for="organization-status" class="mb-2 block text-sm font-medium text-[#354A3B]">
-                        Organization Status
+                        Status Organisasi
                     </label>
 
                     <select id="organization-status" name="status"
                         class="w-full rounded-xl border border-[#DDE5DD] bg-white px-4 py-3 text-sm text-[#263B32] transition focus:border-[#78947B] focus:outline-none focus:ring-4 focus:ring-[#78947B]/10 md:max-w-md">
                         <option value="active" {{ old('status', $organization->status) == 'active' ? 'selected' : '' }}>
-                            Active
+                            Aktif
                         </option>
 
                         <option value="inactive" {{ old('status', $organization->status) == 'inactive' ? 'selected' : '' }}>
-                            Inactive
+                            Tidak Aktif
                         </option>
                     </select>
 
@@ -204,7 +204,7 @@
                         <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z" />
                         <path d="M17 21v-8H7v8M7 3v5h8" />
                     </svg>
-                    Save Changes
+                    Simpan Perubahan
                 </button>
             </div>
         </form>
@@ -222,11 +222,11 @@
 
                 <div>
                     <h3 class="text-sm font-semibold text-[#263B32]">
-                        Data Privacy & Security
+                        Privasi & Keamanan Data
                     </h3>
 
                     <p class="mt-2 max-w-3xl text-sm leading-6 text-[#687A6C]">
-                        Organization Admin mengelola konfigurasi organisasi. Hasil self-assessment dan analisis wajah
+                        Organisasi Administrator mengelola konfigurasi organisasi. Hasil self-assessment dan analisis wajah
                         individu tetap bersifat privat dan tidak ditampilkan melalui halaman pengaturan ini.
                     </p>
 
@@ -236,7 +236,7 @@
                             <rect x="4" y="10" width="16" height="11" rx="2" />
                             <path d="M8 10V7a4 4 0 0 1 8 0v3" />
                         </svg>
-                        <span>Privacy protected workspace</span>
+                        <span>Ruang kerja dengan perlindungan privasi</span>
                     </div>
                 </div>
             </div>

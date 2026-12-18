@@ -11,12 +11,12 @@
         <div class="flex items-center gap-2 mb-3">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
             <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-800">
-                Daily Reflection
+                Refleksi Harian
             </p>
         </div>
 
         <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263B32]">
-            Let's understand how you're doing.
+            Mari pahami kondisi diri Anda.
         </h1>
 
         <p class="text-sm text-[#89948B] mt-3 leading-relaxed max-w-2xl">
@@ -32,11 +32,11 @@
         <div class="flex items-center justify-between gap-4 mb-4">
             <div>
                 <p class="text-sm font-semibold text-[#263B32]">
-                    Your check-in progress
+                    Progres pemeriksaan kondisi Anda
                 </p>
 
                 <p class="text-xs text-[#929B93] mt-1.5">
-                    Step 2 of 4 · Assessment
+                    Langkah 2 dari 4 · Penilaian
                 </p>
             </div>
 
@@ -46,7 +46,7 @@
                 </span>
 
                 <span class="text-[10px] text-[#929B93]">
-                    Completed
+                    Selesai
                 </span>
             </div>
         </div>
@@ -58,25 +58,25 @@
         <div class="grid grid-cols-4 gap-2 mt-5">
             <div class="min-w-0">
                 <p class="text-[10px] sm:text-xs text-emerald-800">
-                    Daily Mood
+                    Suasana Hati Harian
                 </p>
             </div>
 
             <div class="min-w-0">
                 <p class="text-[10px] sm:text-xs font-semibold text-emerald-800">
-                    Assessment
+                    Penilaian
                 </p>
             </div>
 
             <div class="min-w-0">
                 <p class="text-[10px] sm:text-xs text-[#A0A9A1]">
-                    Face Analysis
+                    Analisis Wajah
                 </p>
             </div>
 
             <div class="min-w-0 text-right">
                 <p class="text-[10px] sm:text-xs text-[#A0A9A1]">
-                    Result
+                    Hasil
                 </p>
             </div>
         </div>
@@ -105,7 +105,7 @@
                 </div>
 
                 <h2 class="text-lg sm:text-xl font-semibold text-[#263B32]">
-                    Your Wellbeing Assessment
+                    Penilaian Kesejahteraan Anda
                 </h2>
 
                 <p class="text-xs sm:text-sm text-[#929B93] mt-2 leading-relaxed">
@@ -132,11 +132,11 @@
 
                     <div class="min-w-0">
                         <h2 class="text-sm font-semibold text-[#263B32]">
-                            Stress Level
+                            Tingkat Stres
                         </h2>
 
                         <p class="text-xs text-[#929B93] mt-1.5 leading-relaxed">
-                            How stressed have you been feeling recently?
+                            Seberapa tinggi tingkat stres yang Anda rasakan akhir-akhir ini?
                         </p>
                     </div>
                 </div>
@@ -180,8 +180,8 @@
                 </div>
 
                 <div class="flex justify-between mt-3 text-[10px] sm:text-[11px] text-[#929B93]">
-                    <span>Very low stress</span>
-                    <span>Very high stress</span>
+                    <span>Stres sangat rendah</span>
+                    <span>Stres sangat tinggi</span>
                 </div>
 
                 @error('stress_level')
@@ -206,11 +206,11 @@
 
                     <div class="min-w-0">
                         <h2 class="text-sm font-semibold text-[#263B32]">
-                            Energy Level
+                            Tingkat Energi
                         </h2>
 
                         <p class="text-xs text-[#929B93] mt-1.5 leading-relaxed">
-                            How would you describe your energy today?
+                            Bagaimana Anda menggambarkan tingkat energi hari ini?
                         </p>
                     </div>
                 </div>
@@ -252,8 +252,8 @@
                 </div>
 
                 <div class="flex justify-between mt-3 text-[10px] sm:text-[11px] text-[#929B93]">
-                    <span>Very low energy</span>
-                    <span>Very high energy</span>
+                    <span>Energi sangat rendah</span>
+                    <span>Energi sangat tinggi</span>
                 </div>
 
                 @error('energy_level')
@@ -280,11 +280,11 @@
 
                     <div class="min-w-0">
                         <h2 class="text-sm font-semibold text-[#263B32]">
-                            Sleep Quality
+                            Kualitas Tidur
                         </h2>
 
                         <p class="text-xs text-[#929B93] mt-1.5 leading-relaxed">
-                            How well did you sleep last night?
+                            Seberapa nyenyak tidur Anda tadi malam?
                         </p>
                     </div>
                 </div>
@@ -326,8 +326,8 @@
                 </div>
 
                 <div class="flex justify-between mt-3 text-[10px] sm:text-[11px] text-[#929B93]">
-                    <span>Very poor sleep</span>
-                    <span>Excellent sleep</span>
+                    <span>Kualitas tidur sangat buruk</span>
+                    <span>Kualitas tidur sangat baik</span>
                 </div>
 
                 @error('sleep_quality')
@@ -353,14 +353,14 @@
 
                     <div class="min-w-0">
                         <h2 class="text-sm font-semibold text-[#263B32]">
-                            Personal Note
+                            Catatan Pribadi
                             <span class="text-[10px] font-normal text-[#A0A9A1]">
-                                (Optional)
+                                (Opsional)
                             </span>
                         </h2>
 
                         <p class="text-xs text-[#929B93] mt-1.5 leading-relaxed">
-                            Is there anything else you'd like to share?
+                            Apakah ada hal lain yang ingin Anda sampaikan?
                         </p>
                     </div>
                 </div>
@@ -375,11 +375,11 @@
 
                 <div class="flex items-center justify-between mt-2">
                     <p class="text-[10px] text-[#929B93]">
-                        Your thoughts are optional.
+                        Anda boleh mengisi bagian ini jika berkenan.
                     </p>
 
                     <p class="text-[10px] text-[#929B93]">
-                        Max. 1000 characters
+                        Maksimal 1.000 karakter
                     </p>
                 </div>
 
@@ -405,7 +405,7 @@
 
                 <div>
                     <p class="text-xs font-semibold text-[#526B57]">
-                        Your privacy matters
+                        Privasi Anda penting
                     </p>
 
                     <p class="text-[11px] text-[#7D897F] leading-relaxed mt-1">
@@ -432,7 +432,7 @@
                         <path d="m15 18-6-6 6-6"></path>
                     </svg>
 
-                    Back
+                    Kembali
                 </a>
 
                 <button type="submit"
@@ -445,7 +445,7 @@
                     transition-all duration-200
                     shadow-sm shadow-emerald-900/10">
 
-                    Continue
+                    Lanjutkan
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"

@@ -8,7 +8,7 @@
     {{-- BREADCRUMB --}}
     <nav class="flex items-center gap-2 text-xs mb-6">
         <a href="{{ route('wellbeing.admin.departments.index') }}" class="text-[#89948B] hover:text-emerald-800 transition">
-            Departments
+            Departemen
         </a>
 
         <svg class="w-3.5 h-3.5 text-[#B5BDB5]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -17,21 +17,21 @@
         </svg>
 
         <span class="font-semibold text-[#35483B]">
-            Add Department
+            Tambah Departemen
         </span>
     </nav>
     {{-- PAGE HEADER --}}
     <section class="mb-8">
         <p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#78947B] mb-2">
-            Organization Structure
+            Struktur Organisasi
         </p>
 
         <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
-            Add Department
+            Tambah Departemen
         </h1>
 
         <p class="text-sm text-[#89948B] mt-2">
-            Create a new department within your organization.
+            Buat departemen baru di dalam organisasi Anda.
         </p>
     </section>
 
@@ -53,11 +53,11 @@
 
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
-                        Department Information
+                        Informasi Departemen
                     </h2>
 
                     <p class="text-[11px] text-[#929B93] mt-1">
-                        Provide the details to register a new department.
+                        Masukkan detail untuk mendaftarkan departemen baru.
                     </p>
                 </div>
 
@@ -74,7 +74,7 @@
                 {{-- ORGANIZATION --}}
                 <div>
                     <label for="organization_id" class="block text-xs font-semibold text-[#35483B] mb-2.5">
-                        Organization
+                        Organisasi
                         <span class="text-red-500">*</span>
                     </label>
 
@@ -82,7 +82,7 @@
                         <select id="organization_id" name="organization_id" required
                             class="w-full appearance-none rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3.5 pr-11 text-xs text-[#526257] focus:bg-white focus:border-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-800/10 transition">
 
-                            <option value="">Select organization</option>
+                            <option value="">Pilih organisasi</option>
 
                             @foreach ($organizations as $organization)
                                 <option value="{{ $organization->id }}"
@@ -112,7 +112,7 @@
                     @enderror
 
                     <p class="text-[10px] text-[#A0A9A1] mt-2">
-                        Select the organization this department belongs to.
+                        Pilih organisasi tempat departemen ini berada.
                     </p>
                 </div>
 
@@ -120,12 +120,12 @@
                 {{-- DEPARTMENT NAME --}}
                 <div>
                     <label for="name" class="block text-xs font-semibold text-[#35483B] mb-2.5">
-                        Department Name
+                        Nama Departemen
                         <span class="text-red-500">*</span>
                     </label>
 
                     <input type="text" id="name" name="name" value="{{ old('name') }}" required maxlength="100"
-                        placeholder="Enter department name"
+                        placeholder="Masukkan nama departemen"
                         class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3.5 text-xs text-[#526257] placeholder:text-[#A0A9A1] focus:bg-white focus:border-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-800/10 transition">
 
                     @error('name')
@@ -140,7 +140,7 @@
                     @enderror
 
                     <p class="text-[10px] text-[#A0A9A1] mt-2">
-                        Use a clear name that represents the department's function.
+                        Gunakan nama yang jelas dan menggambarkan fungsi departemen.
                     </p>
                 </div>
 
@@ -153,14 +153,14 @@
 
                 <p class="text-[10px] text-[#A0A9A1]">
                     <span class="text-red-500">*</span>
-                    Required fields
+                    Kolom wajib diisi
                 </p>
 
                 <div class="flex items-center justify-end gap-3">
 
                     <a href="{{ route('wellbeing.admin.departments.index') }}"
                         class="inline-flex items-center justify-center rounded-xl border border-[#E3EAE1] bg-white px-5 py-3 text-xs font-semibold text-[#587A60] hover:bg-[#EDF3EC] transition">
-                        Cancel
+                        Batal
                     </a>
 
                     <button type="submit"
@@ -171,7 +171,7 @@
                             <path d="M12 5v14M5 12h14" />
                         </svg>
 
-                        Save Department
+                        Simpan Departemen
                     </button>
 
                 </div>
@@ -195,7 +195,7 @@
 
         <div>
             <p class="text-xs font-semibold text-[#526257]">
-                Organization structure
+                Struktur Organisasi
             </p>
 
             <p class="text-[11px] text-[#89948B] mt-1.5 leading-relaxed">

@@ -21,16 +21,16 @@
                     </div>
 
                     <p class="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#78947B]">
-                        Workplace Initiatives
+                        Inisiatif Tempat Kerja
                     </p>
                 </div>
 
                 <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
-                    Wellbeing Programs
+                    Program Kesejahteraan
                 </h1>
 
                 <p class="text-[13px] text-[#89948B] mt-2 leading-relaxed">
-                    Create and manage wellbeing initiatives for your organization.
+                    Buat dan kelola inisiatif kesejahteraan untuk organisasi Anda.
                 </p>
             </div>
 
@@ -44,7 +44,7 @@
                     <path d="M5 12h14" />
                 </svg>
 
-                Create Program
+                Buat Program
             </button>
         </section>
 
@@ -61,7 +61,7 @@
 
                 <div>
                     <p class="text-xs font-semibold text-[#526C54]">
-                        Action completed successfully
+                        Tindakan berhasil diselesaikan
                     </p>
                     <p class="text-xs text-[#789078] mt-1">
                         {{ session('success') }}
@@ -83,7 +83,7 @@
                     </svg>
 
                     <p class="text-xs font-semibold text-[#98665C]">
-                        Please check the following information
+                        Silakan periksa informasi berikut
                     </p>
                 </div>
 
@@ -103,7 +103,7 @@
             <div class="rounded-2xl border border-[#E9EDE8] bg-white p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-[11px] font-medium text-[#89948B]">
-                        Total Programs
+                        Total Program
                     </p>
 
                     <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#EDF3EC] text-[#587A60]">
@@ -124,7 +124,7 @@
                 </p>
 
                 <p class="text-[10px] text-[#929B93] mt-2">
-                    All organizational initiatives
+                    Seluruh inisiatif organisasi
                 </p>
             </div>
 
@@ -132,7 +132,7 @@
             <div class="rounded-2xl border border-[#E9EDE8] bg-white p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-[11px] font-medium text-[#89948B]">
-                        Active Programs
+                        Program Aktif
                     </p>
 
                     <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#E8F2E6] text-[#587A60]">
@@ -150,7 +150,7 @@
                 </p>
 
                 <p class="text-[10px] text-[#929B93] mt-2">
-                    Currently running initiatives
+                    Inisiatif yang sedang berjalan
                 </p>
             </div>
 
@@ -158,7 +158,7 @@
             <div class="rounded-2xl border border-[#E9EDE8] bg-white p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-[11px] font-medium text-[#89948B]">
-                        Upcoming Programs
+                        Program Mendatang
                     </p>
 
                     <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#F1F2EA] text-[#7C8462]">
@@ -179,7 +179,7 @@
                 </p>
 
                 <p class="text-[10px] text-[#929B93] mt-2">
-                    Scheduled for future activities
+                    Dijadwalkan untuk kegiatan mendatang
                 </p>
             </div>
 
@@ -187,7 +187,7 @@
             <div class="rounded-2xl border border-[#E9EDE8] bg-white p-5">
                 <div class="flex items-center justify-between">
                     <p class="text-[11px] font-medium text-[#89948B]">
-                        Completed Programs
+                        Program Selesai
                     </p>
 
                     <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-[#F0F2F0] text-[#718276]">
@@ -206,7 +206,7 @@
                 </p>
 
                 <p class="text-[10px] text-[#929B93] mt-2">
-                    Successfully finished initiatives
+                    Inisiatif yang telah diselesaikan
                 </p>
             </div>
 
@@ -237,7 +237,7 @@
                         </div>
 
                         <h2 class="text-sm font-semibold text-[#263B32]">
-                            Program List
+                            Daftar Program
                         </h2>
                     </div>
 
@@ -250,7 +250,7 @@
                     class="inline-flex items-center gap-2 rounded-lg border border-[#E9EDE8] bg-[#FAFBF9] px-3 py-2 w-fit">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
                     <span class="text-[10px] font-medium text-[#728273]">
-                        Organization Programs
+                        Program Organisasi
                     </span>
                 </div>
             </div>
@@ -262,7 +262,7 @@
 
                     <div class="sm:col-span-1">
                         <label class="mb-2 block text-[10px] font-semibold text-[#728273]">
-                            Search Programs
+                            Cari Program
                         </label>
 
                         <div class="relative">
@@ -273,20 +273,20 @@
                                 <path d="m21 21-4.35-4.35" />
                             </svg>
 
-                            <input name="search" value="{{ request('search') }}" placeholder="Search program title"
+                            <input name="search" value="{{ request('search') }}" placeholder="Cari judul program"
                                 class="w-full rounded-xl border border-[#E2E8E0] bg-white pl-9 pr-3 py-3 text-xs text-[#526257] placeholder-[#A7B0A7] focus:border-[#78947B] focus:ring-2 focus:ring-[#78947B]/10 transition">
                         </div>
                     </div>
 
                     <div>
                         <label class="mb-2 block text-[10px] font-semibold text-[#728273]">
-                            Program Status
+                            Status Program
                         </label>
 
                         <select name="status"
                             class="w-full rounded-xl border border-[#E2E8E0] bg-white px-3 py-3 text-xs text-[#526257] focus:border-[#78947B] focus:ring-2 focus:ring-[#78947B]/10 transition">
 
-                            <option value="">All statuses</option>
+                            <option value="">Semua Status</option>
 
                             @foreach (['upcoming', 'active', 'completed'] as $status)
                                 <option value="{{ $status }}" @selected(request('status') === $status)>
@@ -308,7 +308,7 @@
                                 <path d="m21 21-4.35-4.35" />
                             </svg>
 
-                            Apply Filter
+                            Terapkan Saring
                         </button>
                     </div>
 
@@ -337,19 +337,19 @@
                                         <span
                                             class="inline-flex items-center gap-1.5 rounded-full bg-[#E8F2E6] px-3 py-1 text-[10px] font-semibold text-[#587A60]">
                                             <span class="w-1.5 h-1.5 rounded-full bg-[#78947B]"></span>
-                                            Active
+                                            Aktif
                                         </span>
                                     @elseif($program->status === 'upcoming')
                                         <span
                                             class="inline-flex items-center gap-1.5 rounded-full bg-[#F1F2EA] px-3 py-1 text-[10px] font-semibold text-[#7C8462]">
                                             <span class="w-1.5 h-1.5 rounded-full bg-[#A2A47A]"></span>
-                                            Upcoming
+                                            Akan Datang
                                         </span>
                                     @elseif($program->status === 'completed')
                                         <span
                                             class="inline-flex items-center gap-1.5 rounded-full bg-[#F0F2F0] px-3 py-1 text-[10px] font-semibold text-[#718276]">
                                             <span class="w-1.5 h-1.5 rounded-full bg-[#8B9A8D]"></span>
-                                            Completed
+                                            Selesai
                                         </span>
                                     @else
                                         <span
@@ -418,7 +418,7 @@
                                         <circle cx="12" cy="12" r="3" />
                                     </svg>
 
-                                    Details
+                                    Detail
                                 </a>
 
                                 <button type="button"
@@ -432,7 +432,7 @@
                                         <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
                                     </svg>
 
-                                    Edit
+                                    Ubah
                                 </button>
 
                                 <form method="POST" action="{{ route('wellbeing.hr.programs.destroy', $program) }}"
@@ -453,7 +453,7 @@
                                             <path d="M14 11v5" />
                                         </svg>
 
-                                        Delete
+                                        Hapus
                                     </button>
                                 </form>
 
@@ -483,7 +483,7 @@
 
                                 <div>
                                     <h4 class="text-xs font-semibold text-[#263B32]">
-                                        Edit Program
+                                        Ubah Program
                                     </h4>
                                     <p class="text-[10px] text-[#929B93] mt-0.5">
                                         Update the program information below.
@@ -495,7 +495,7 @@
 
                                 <div class="md:col-span-2">
                                     <label class="mb-2 block text-[11px] font-semibold text-[#526257]">
-                                        Program Title
+                                        Judul Program
                                     </label>
 
                                     <input name="title" value="{{ $program->title }}" required maxlength="255"
@@ -504,7 +504,7 @@
 
                                 <div class="md:col-span-2">
                                     <label class="mb-2 block text-[11px] font-semibold text-[#526257]">
-                                        Description
+                                        Deskripsi
                                     </label>
 
                                     <textarea name="description" rows="3" required
@@ -513,7 +513,7 @@
 
                                 <div>
                                     <label class="mb-2 block text-[11px] font-semibold text-[#526257]">
-                                        Start Date
+                                        Tanggal Mulai
                                     </label>
 
                                     <input type="date" name="start_date"
@@ -524,7 +524,7 @@
 
                                 <div>
                                     <label class="mb-2 block text-[11px] font-semibold text-[#526257]">
-                                        End Date
+                                        Tanggal Selesai
                                     </label>
 
                                     <input type="date" name="end_date"
@@ -543,7 +543,7 @@
                                             <path d="m5 12 4 4L19 6" />
                                         </svg>
 
-                                        Update Program
+                                        Perbarui Program
                                     </button>
                                 </div>
 
@@ -572,7 +572,7 @@
                         </div>
 
                         <h3 class="text-sm font-semibold text-[#263B32]">
-                            No Programs Found
+                            Program Tidak Ditemukan
                         </h3>
 
                         <p class="text-xs text-[#929B93] mt-2 max-w-sm mx-auto leading-relaxed">
@@ -591,7 +591,7 @@
                                 <path d="M5 12h14" />
                             </svg>
 
-                            Create Your First Program
+                            Buat Program Pertama Anda
                         </a>
 
                     </div>
@@ -636,11 +636,11 @@
 
                     <div>
                         <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#78947B]">
-                            Workplace Initiatives
+                            Inisiatif Tempat Kerja
                         </p>
 
                         <h2 class="text-lg font-semibold text-[#263B32] mt-1">
-                            Create New Program
+                            Buat Program Baru
                         </h2>
 
                         <p class="text-xs text-[#929B93] mt-1 leading-relaxed">
@@ -671,7 +671,7 @@
                     {{-- TITLE --}}
                     <div>
                         <label class="mb-2 block text-xs font-semibold text-[#526257]">
-                            Program Title
+                            Judul Program
                             <span class="text-[#B77C6D]">*</span>
                         </label>
 
@@ -687,7 +687,7 @@
                     {{-- DESCRIPTION --}}
                     <div>
                         <label class="mb-2 block text-xs font-semibold text-[#526257]">
-                            Description
+                            Deskripsi
                             <span class="text-[#B77C6D]">*</span>
                         </label>
 
@@ -701,7 +701,7 @@
 
                         <div>
                             <label class="mb-2 block text-xs font-semibold text-[#526257]">
-                                Start Date
+                                Tanggal Mulai
                                 <span class="text-[#B77C6D]">*</span>
                             </label>
 
@@ -711,7 +711,7 @@
 
                         <div>
                             <label class="mb-2 block text-xs font-semibold text-[#526257]">
-                                End Date
+                                Tanggal Selesai
                                 <span class="text-[#B77C6D]">*</span>
                             </label>
 
@@ -725,7 +725,7 @@
                     <div class="rounded-xl bg-[#F8FAF7] border border-[#EEF1EC] px-4 py-3">
                         <p class="text-[10px] text-[#829082] leading-relaxed">
                             <span class="text-[#B77C6D]">*</span>
-                            Required fields. Please ensure the program dates and details are correct.
+                            Kolom wajib diisi. Please ensure the program dates and details are correct.
                         </p>
                     </div>
 
@@ -737,7 +737,7 @@
 
                     <button type="button" onclick="closeCreateProgramModal()"
                         class="inline-flex items-center justify-center rounded-xl border border-[#E2E8E0] bg-white px-5 py-3 text-xs font-semibold text-[#526257] hover:bg-[#F7F9F6] transition">
-                        Cancel
+                        Batal
                     </button>
 
                     <button type="submit"
@@ -750,7 +750,7 @@
                             <path d="m5 12 4 4L19 6" />
                         </svg>
 
-                        Save Program
+                        Simpan Program
                     </button>
 
                 </div>

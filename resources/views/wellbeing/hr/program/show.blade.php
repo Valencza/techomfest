@@ -19,10 +19,10 @@
             <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-[0.16em] text-[#78947B]">
-                        Program Management
+                        Pengelolaan Program
                     </p>
                     <h1 class="mt-2 text-2xl font-semibold tracking-tight text-[#263B32]">
-                        Program Detail
+                        Detail Program
                     </h1>
                     <p class="mt-2 text-sm text-[#829087]">
                         Kelola peserta, kehadiran, dan evaluasi program wellbeing.
@@ -38,10 +38,10 @@
                     </div>
                     <div>
                         <p class="text-[10px] font-medium uppercase tracking-wider text-[#91A095]">
-                            Program Overview
+                            Ringkasan Program
                         </p>
                         <p class="text-sm font-semibold text-[#354A3B]">
-                            HR Workspace
+                            Ruang Kerja SDM
                         </p>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                                 {{ $program->title }}
                             </h2>
                             <p class="mt-2 text-xs font-medium uppercase tracking-wider text-[#91A095]">
-                                Program Information
+                                Informasi Program
                             </p>
                         </div>
                     </div>
@@ -93,13 +93,13 @@
                         <span
                             class="inline-flex w-fit items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
                             <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                            Active
+                            Aktif
                         </span>
                     @elseif($program->status === 'upcoming')
                         <span
                             class="inline-flex w-fit items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
                             <span class="h-1.5 w-1.5 rounded-full bg-blue-500"></span>
-                            Upcoming
+                            Akan Datang
                         </span>
                     @else
                         <span
@@ -112,7 +112,7 @@
 
                 <div class="mt-6 rounded-xl bg-[#F7F9F7] p-5">
                     <p class="text-xs font-semibold uppercase tracking-wider text-[#91A095]">
-                        Program Description
+                        Deskripsi Program
                     </p>
                     <p class="mt-3 whitespace-pre-line text-sm leading-7 text-[#647466]">
                         {{ $program->description }}
@@ -130,7 +130,7 @@
                         </div>
                         <div>
                             <p class="text-[10px] font-medium uppercase tracking-wider text-[#91A095]">
-                                Start Date
+                                Tanggal Mulai
                             </p>
                             <p class="mt-1 text-sm font-semibold text-[#354A3B]">
                                 {{ \Carbon\Carbon::parse($program->start_date)->format('d M Y') }}
@@ -148,7 +148,7 @@
                         </div>
                         <div>
                             <p class="text-[10px] font-medium uppercase tracking-wider text-[#91A095]">
-                                End Date
+                                Tanggal Selesai
                             </p>
                             <p class="mt-1 text-sm font-semibold text-[#354A3B]">
                                 {{ \Carbon\Carbon::parse($program->end_date)->format('d M Y') }}
@@ -161,7 +161,7 @@
 
         {{-- STATISTICS --}}
         <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            @foreach ([['Pendaftar', $participantCount, 'Total peserta terdaftar', 'users'], ['Hadir', $attendedCount, 'Peserta yang hadir', 'check'], ['Kehadiran', $attendanceRate . '%', 'Tingkat kehadiran program', 'chart'], ['Rata-rata rating', $showEvaluationStats ? number_format((float) $averageRating, 1) . '/5' : 'Belum tersedia', 'Rating agregat peserta', 'star']] as [$label, $value, $description, $icon])
+            @foreach ([['Pendaftar', $participantCount, 'Total peserta terdaftar', 'users'], ['Hadir', $attendedCount, 'Peserta yang hadir', 'check'], ['Kehadiran', $attendanceRate . '%', 'Tingkat kehadiran program', 'chart'], ['Rata-rata rating', $showEvaluationStats ? number_format((float) $averagePenilaian, 1) . '/5' : 'Belum tersedia', 'Penilaian agregat peserta', 'star']] as [$label, $value, $description, $icon])
                 <div
                     class="rounded-2xl border border-[#E5EBE5] bg-white p-5 shadow-sm transition hover:border-[#CAD9CA] hover:shadow-md">
                     <div class="flex items-start justify-between gap-3">
@@ -224,7 +224,7 @@
                         <path
                             d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
                     </svg>
-                    Participant Management
+                    Pengelolaan Peserta
                 </div>
             </div>
 
@@ -233,9 +233,9 @@
                     <thead>
                         <tr class="bg-[#F8FAF8] text-[11px] font-semibold uppercase tracking-wider text-[#829087]">
                             <th class="px-6 py-4 sm:px-8">Peserta</th>
-                            <th class="px-6 py-4">Email</th>
+                            <th class="px-6 py-4">Surel</th>
                             <th class="px-6 py-4">Status</th>
-                            <th class="px-6 py-4">Update Kehadiran</th>
+                            <th class="px-6 py-4">Perbarui Kehadiran</th>
                         </tr>
                     </thead>
 
@@ -252,7 +252,7 @@
                                             <p class="font-semibold text-[#354A3B]">
                                                 {{ $participant->user->name ?? 'Akun tidak tersedia' }}
                                             </p>
-                                            <p class="mt-1 text-xs text-[#96A197]">Program Participant</p>
+                                            <p class="mt-1 text-xs text-[#96A197]">Peserta Program</p>
                                         </div>
                                     </div>
                                 </td>
@@ -356,7 +356,7 @@
                         Evaluasi Program
                     </h2>
                     <p class="mt-1 text-sm text-[#89968B]">
-                        Ringkasan feedback dan penilaian peserta.
+                        Ringkasan umpan balik dan penilaian peserta.
                     </p>
                 </div>
             </div>

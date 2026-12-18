@@ -21,7 +21,7 @@
                     wellbeing<span class="text-[#A9C5AD]">.</span>
                 </h1>
                 <p class="text-[10px] tracking-[0.12em] uppercase text-[#AFC0B1] mt-0.5">
-                    HR WORKSPACE
+                    RUANG KERJA SDM
                 </p>
             </div>
         </div>
@@ -30,7 +30,7 @@
     {{-- NAVIGATION --}}
     <div class="flex-1 px-4 py-8">
         <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
-            Workspace
+            Ruang Kerja
         </p>
         <nav class="space-y-1">
             {{-- DASHBOARD --}}
@@ -49,7 +49,7 @@
                     <rect x="14" y="14" width="7" height="7" rx="1.5" />
                 </svg>
 
-                <span>Dashboard</span>
+                <span>Dasbor</span>
 
                 @if (request()->routeIs('wellbeing.hr.dashboard'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -74,7 +74,7 @@
                     <circle cx="20" cy="6" r="1" />
                 </svg>
 
-                <span>Wellbeing Insights</span>
+                <span>Wawasan Kesejahteraan</span>
 
                 @if (request()->routeIs('wellbeing.hr.insights*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -98,7 +98,7 @@
                     <path d="M8 9h2" />
                 </svg>
 
-                <span>Reports</span>
+                <span>Laporan</span>
 
                 @if (request()->routeIs('wellbeing.hr.reports*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -122,7 +122,7 @@
                     <path d="M7.5 12h2.5l1.5-3 2.5 6 1.5-3h1.5" />
                 </svg>
 
-                <span>Wellbeing Programs</span>
+                <span>Program Kesejahteraan</span>
 
                 @if (request()->routeIs('wellbeing.hr.programs*'))
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
@@ -142,7 +142,7 @@
                 </svg>
 
                 <p class="text-[11px] font-semibold text-white/85">
-                    Employee Privacy
+                    Privasi Karyawan
                 </p>
             </div>
 
@@ -155,7 +155,7 @@
         <div class="mt-8">
 
             <p class="px-3 mb-4 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#91A99A]">
-                Account
+                Akun
             </p>
 
             <form action="{{ route('wellbeing.logout') }}" method="POST">
@@ -172,7 +172,7 @@
                         <path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
                     </svg>
 
-                    <span>Sign out</span>
+                    <span>Keluar</span>
                 </button>
             </form>
         </div>
@@ -192,7 +192,7 @@
                     {{ auth()->user()->name ?? 'HR User' }}
                 </p>
                 <p class="text-[10px] text-[#AFC0B1] mt-0.5">
-                    Human Resources
+                    Sumber Daya Manusia
                 </p>
             </div>
 

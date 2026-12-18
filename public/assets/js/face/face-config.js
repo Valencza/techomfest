@@ -301,14 +301,14 @@ export class ExamFaceController {
 
         if (!res) {
             if (this.state.lastFaceState !== "no-face") {
-                this.showAlert("No face detected", "danger");
+                this.showAlert("Wajah tidak terdeteksi", "danger");
                 this.state.lastFaceState = "no-face";
             }
             return;
         }
 
         if (this.state.lastFaceState !== "face") {
-            this.showAlert("Face detected", "success");
+            this.showAlert("Wajah terdeteksi", "success");
             this.state.lastFaceState = "face";
         }
 
@@ -339,7 +339,7 @@ export class ExamFaceController {
                         : "Are you sure want to disable camera?",
                     showCancelButton: true,
                     confirmButtonText: "Yes",
-                    cancelButtonText: "Cancel",
+                    cancelButtonText: "Batal",
                     reverseButtons: true,
                     allowOutsideClick: false,
                 }).then((result) => {
