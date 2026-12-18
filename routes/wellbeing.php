@@ -21,6 +21,11 @@ use App\Http\Controllers\OrganizationAdmin\SettingController;
 use App\Http\Controllers\OrganizationAdmin\InvitationController;
 use App\Http\Controllers\OrganizationAdmin\DashboardController as OrganizationAdminDashboardController;
 
+// Redirect halaman utama
+Route::get('/', function () {
+    return redirect()->route('wellbeing.login');
+});
+
 Route::prefix('wellbeing')->name('wellbeing.')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->name('login.process');
