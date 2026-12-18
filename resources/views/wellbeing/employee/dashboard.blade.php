@@ -42,9 +42,14 @@
             </p>
 
             <a href="{{ route('wellbeing.employee.checkin') }}"
-                class="inline-flex items-center gap-3 mt-6 rounded-xl bg-[#426B53] px-5 py-3 text-xs font-semibold text-white hover:bg-[#345640] transition duration-200 shadow-sm">
+                class="group inline-flex items-center gap-3 mt-6 rounded-xl bg-[#426B53] px-5 py-3 text-xs font-semibold text-white hover:bg-[#345640] transition duration-200 shadow-sm">
                 Start wellbeing check-in
-                <span class="text-base">→</span>
+
+                <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14" />
+                    <path d="m13 6 6 6-6 6" />
+                </svg>
             </a>
         </div>
 
@@ -79,7 +84,11 @@
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
-                        <span class="text-lg">◷</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                        </svg>
                     </div>
                 </div>
 
@@ -94,6 +103,7 @@
 
 
             {{-- RECOMMENDATIONS --}}
+            {{-- RECOMMENDATIONS --}}
             <div class="bg-white border border-[#E9EDE8] rounded-2xl p-5 hover:border-[#C9D8CA] transition">
                 <div class="flex items-center justify-between">
                     <p class="text-xs font-medium text-[#7D897F]">
@@ -101,7 +111,11 @@
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
-                        <span class="text-lg">✧</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z" />
+                            <path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16Z" />
+                        </svg>
                     </div>
                 </div>
 
@@ -123,9 +137,13 @@
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F3ECE8] flex items-center justify-center text-[#A47E68]">
-                        <span class="text-lg">⌁</span>
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12h4l3-8 4 16 3-8h4" />
+                        </svg>
                     </div>
                 </div>
+
                 @if ($latestCheckin)
                     <p class="text-sm font-semibold text-[#263B32] mt-6">
                         {{ ucfirst(str_replace('_', ' ', $latestCheckin->status)) }}
@@ -171,73 +189,75 @@
                 </div>
             </div>
 
-           <div class="mt-5">
+            <div class="mt-5">
 
-            @if ($latestRecommendations->isNotEmpty())
+                @if ($latestRecommendations->isNotEmpty())
 
-                <div class="mb-4 flex items-center justify-between">
-                    <p class="text-xs text-[#929B93]">
-                        Recommendations from your latest session
-                    </p>
+                    <div class="mb-4 flex items-center justify-between">
+                        <p class="text-xs text-[#929B93]">
+                            Recommendations from your latest session
+                        </p>
 
-                    <span class="text-xs font-semibold text-[#78947B]">
-                        {{ $latestRecommendations->count() }} suggestions
-                    </span>
-                </div>
-
-                <div class="space-y-3">
-
-                    @foreach ($latestRecommendations as $item)
-                        <div class="flex items-start gap-3 p-3 rounded-xl bg-[#F8FAF7]">
-
-                            <div class="w-8 h-8 shrink-0 rounded-lg bg-[#EDF3EC] flex items-center justify-center">
-                                <span class="text-sm text-[#78947B]">✧</span>
-                            </div>
-
-                            <div class="flex-1 min-w-0">
-                                <p class="text-xs font-semibold text-[#526257]">
-                                    {{ $item->recommendation->title }}
-                                </p>
-
-                                <p class="text-[11px] text-[#89948B] mt-1 leading-relaxed">
-                                    {{ $item->recommendation->description }}
-                                </p>
-                            </div>
-
-                            <span class="text-[10px] font-semibold text-[#78947B]">
-                                {{ $item->rank }}
-                            </span>
-
-                        </div>
-                    @endforeach
-
-                </div>
-
-                <p class="text-[10px] text-[#929B93] mt-4">
-                    Session #{{ $latestRecommendationSession->id }}
-                    ·
-                    {{ $latestRecommendationSession->started_at->format('d M Y, H:i') }}
-                </p>
-
-            @else
-
-                <div class="min-h-[170px] flex flex-col items-center justify-center text-center">
-                    <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                        <span class="text-xl text-[#78947B]">✧</span>
+                        <span class="text-xs font-semibold text-[#78947B]">
+                            {{ $latestRecommendations->count() }} suggestions
+                        </span>
                     </div>
 
-                    <p class="text-sm font-semibold text-[#526257]">
-                        No recommendations yet
+                    <div class="space-y-3">
+
+                        @foreach ($latestRecommendations as $item)
+                            <div class="flex items-start gap-3 p-3 rounded-xl bg-[#F8FAF7]">
+
+                                <div
+                                    class="w-8 h-8 shrink-0 rounded-lg bg-[#EDF3EC] flex items-center justify-center text-[#78947B]">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z" />
+                                    </svg>
+                                </div>
+
+                                <div class="flex-1 min-w-0">
+                                    <p class="text-xs font-semibold text-[#526257]">
+                                        {{ $item->recommendation->title }}
+                                    </p>
+
+                                    <p class="text-[11px] text-[#89948B] mt-1 leading-relaxed">
+                                        {{ $item->recommendation->description }}
+                                    </p>
+                                </div>
+
+                                <span class="text-[10px] font-semibold text-[#78947B]">
+                                    {{ $item->rank }}
+                                </span>
+
+                            </div>
+                        @endforeach
+
+                    </div>
+
+                    <p class="text-[10px] text-[#929B93] mt-4">
+                        Session #{{ $latestRecommendationSession->id }}
+                        ·
+                        {{ $latestRecommendationSession->started_at->format('d M Y, H:i') }}
                     </p>
+                @else
+                    <div class="min-h-[170px] flex flex-col items-center justify-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
+                            <span class="text-xl text-[#78947B]">✧</span>
+                        </div>
 
-                    <p class="text-xs text-[#89948B] mt-2">
-                        Complete a wellbeing check-in to receive personalized suggestions.
-                    </p>
-                </div>
+                        <p class="text-sm font-semibold text-[#526257]">
+                            No recommendations yet
+                        </p>
 
-            @endif
+                        <p class="text-xs text-[#89948B] mt-2">
+                            Complete a wellbeing check-in to receive personalized suggestions.
+                        </p>
+                    </div>
 
-        </div>
+                @endif
+
+            </div>
 
         </div>
 
@@ -245,7 +265,7 @@
         {{-- RECENT CHECK-INS --}}
         <div class="bg-white border border-[#E9EDE8] rounded-2xl p-6">
 
-            <div class="flex items-start justify-between">
+            <div class="flex items-start justify-between gap-3">
                 <div>
                     <h2 class="text-sm font-semibold text-[#263B32]">
                         Recent check-ins
@@ -257,28 +277,49 @@
                 </div>
 
                 <a href="{{ route('wellbeing.employee.history') }}"
-                    class="text-[11px] font-semibold text-[#64866B] hover:text-[#426B53] transition">
-                    View history →
+                    class="group inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#64866B] hover:text-[#426B53] transition whitespace-nowrap">
+
+                    View history
+
+                    <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                    </svg>
                 </a>
             </div>
 
             @if ($recentCheckins->isNotEmpty())
 
-                <div class="mt-5 space-y-3">
+                <div class="mt-5 space-y-1">
                     @foreach ($recentCheckins as $checkin)
-                        <div class="flex items-center justify-between gap-3 border-b border-[#F0F2EF] pb-3">
+                        <div
+                            class="flex items-center justify-between gap-3 border-b border-[#F0F2EF] last:border-0 py-3.5">
 
-                            <div>
-                                <p class="text-xs font-semibold text-[#526257]">
-                                    Wellbeing Check-in
-                                </p>
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div
+                                    class="w-9 h-9 shrink-0 rounded-xl bg-[#F3F6F2] flex items-center justify-center text-[#78947B]">
+                                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="9" />
+                                        <path d="M12 7v5l3 2" />
+                                    </svg>
+                                </div>
 
-                                <p class="text-[10px] text-[#929B93] mt-1">
-                                    {{ $checkin->started_at?->format('d M Y, H:i') }}
-                                </p>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-semibold text-[#526257]">
+                                        Wellbeing Check-in
+                                    </p>
+
+                                    <p class="text-[10px] text-[#929B93] mt-1">
+                                        {{ $checkin->started_at?->format('d M Y, H:i') }}
+                                    </p>
+                                </div>
                             </div>
 
-                            <span class="text-[10px] font-medium text-[#587A60] bg-[#EDF3EC] rounded-full px-3 py-1">
+                            <span
+                                class="text-[10px] font-medium text-[#587A60] bg-[#EDF3EC] rounded-full px-3 py-1.5 whitespace-nowrap">
                                 {{ ucfirst(str_replace('_', ' ', $checkin->status)) }}
                             </span>
 
@@ -286,10 +327,14 @@
                     @endforeach
                 </div>
             @else
-                <div class="min-h-[170px] flex flex-col items-center justify-center text-center px-4">
+                <div class="min-h-[190px] flex flex-col items-center justify-center text-center px-4">
 
-                    <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                        <span class="text-xl text-[#78947B]">◷</span>
+                    <div class="w-12 h-12 rounded-2xl bg-[#F3F6F2] flex items-center justify-center mb-4">
+                        <svg class="w-5 h-5 text-[#78947B]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 2" />
+                        </svg>
                     </div>
 
                     <p class="text-xs font-semibold text-[#526257]">

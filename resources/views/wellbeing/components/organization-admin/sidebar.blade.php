@@ -3,7 +3,7 @@
     {{-- BRAND --}}
     <div class="h-[82px] flex items-center px-7 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
-            <div class="w-[100px] h-[100px] flex items-center justify-center relative overflow-hidden">
+            <div class="flex items-center justify-center relative overflow-hidden">
                 {{-- <div class="absolute inset-0 bg-white/10 rounded-lg"></div> --}}
 
                 <img src="{{ asset('assets/img/icon.png') }}" alt="Wellbeing"
@@ -15,7 +15,7 @@
                     wellbeing<span class="text-[#A9C5AD]">.</span>
                 </h1>
                 <p class="text-[10px] tracking-[0.12em] uppercase text-[#AFC0B1] mt-0.5">
-                    Organization Admin
+                    ORGANIZATION ADMIN
                 </p>
             </div>
         </div>

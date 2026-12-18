@@ -60,14 +60,12 @@
                 <!-- Logo -->
                 <div class="relative z-10 flex items-center gap-3">
                     <div
-                        class="w-11 h-11 rounded-2xl
-                bg-[#d6d6d6]
-                ring-1 ring-white/20
+                        class="w-12 h-12 
                 shadow-md
                 flex items-center justify-center">
 
                         <img src="{{ asset('assets/img/icon.png') }}" alt="Wellbeing Logo"
-                            class="w-12 h-12 object-contain">
+                            class="w-15 h-15 object-contain">
                     </div>
 
                     <span class="text-xl font-semibold tracking-tight">

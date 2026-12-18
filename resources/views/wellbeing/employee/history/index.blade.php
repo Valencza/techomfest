@@ -200,11 +200,13 @@
                                 In progress
                             </span>
                         @endif
-
                         <div class="mt-3">
                             <a href="{{ route('wellbeing.employee.history.show', $checkin->id) }}"
-                                class="text-[11px] font-semibold text-[#587A60] hover:text-[#263B32] transition">
-                                View details →
+                                class="group inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-semibold text-[#587A60] hover:text-[#263B32] transition">
+
+                                View details
+
+                                <i data-lucide="arrow-right" class="w-3 h-3"></i>
                             </a>
                         </div>
 
