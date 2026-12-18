@@ -1,4 +1,4 @@
-<aside class="hidden lg:flex w-[260px] shrink-0 h-screen sticky top-0 self-start flex-col bg-[#263B32] text-white">
+<aside class="hidden lg:flex w-[260px] shrink-0 h-screen sticky top-0 self-start flex-col bg-emerald-950 text-white">
 
     {{-- BRAND --}}
     <div class="h-[82px] flex items-center px-7 border-b border-white/[0.08]">
@@ -116,6 +116,34 @@
 
             </a>
 
+            {{-- Wellbeing Programs --}}
+            <a href="{{ route('wellbeing.employee.programs') }}"
+                class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
+    {{ request()->routeIs('wellbeing.employee.programs*')
+        ? 'bg-white/[0.12] text-white font-medium shadow-sm'
+        : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                    class="shrink-0 transition-colors duration-200
+        {{ request()->routeIs('wellbeing.employee.programs*')
+            ? 'text-[#B9D4BD]'
+            : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
+
+                    <rect x="3" y="4" width="18" height="17" rx="2" />
+                    <path d="M8 2v4m8-4v4M3 10h18" />
+                    <path d="m9 15 2 2 4-4" />
+
+                </svg>
+
+                <span>Wellbeing Programs</span>
+
+                @if (request()->routeIs('wellbeing.employee.programs*'))
+                    <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
+                @endif
+
+            </a>
+
 
             {{-- My History --}}
             <a href="{{ route('wellbeing.employee.history') }}"
@@ -145,6 +173,8 @@
                 @endif
 
             </a>
+
+
 
         </nav>
 

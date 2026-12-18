@@ -7,12 +7,69 @@
 
     <title>@yield('title', 'Employee Dashboard') | Wellbeing</title>
 
-    <link rel="stylesheet" href="{{ mix('css/app.css') }}">
-
+    {{-- Google Fonts --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    {{-- Tailwind CSS CDN --}}
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    {{-- Tailwind Configuration --}}
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        wellbeing: {
+                            primary: '#426B53',
+                            dark: '#263B32',
+                            sage: '#E8EFE7',
+                            background: '#F5F7F4',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    {{-- Custom Styles --}}
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        ::selection {
+            background-color: #DCE8DC;
+            color: #263B32;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #F5F7F4;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D5DED4;
+            border-radius: 999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #AAB9A9;
+        }
+    </style>
 </head>
 
 <body class="min-h-screen bg-[#F5F7F4] font-sans text-[#263B32] overflow-x-hidden">
@@ -47,13 +104,22 @@
         transition-all duration-300 lg:hidden">
     </div>
 
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    {{-- Lucide Icons --}}
+    {{-- LUCIDE ICONS --}}
     <script src="https://unpkg.com/lucide@latest"></script>
 
-
+    {{-- LARAVEL MIX --}}
     <script src="{{ asset('js/app.js') }}"></script>
+
+    {{-- INITIALIZE ICONS --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        });
+    </script>
+
+    {{-- MOBILE SIDEBAR SCRIPT --}}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
 
@@ -79,6 +145,7 @@
                 );
 
                 toggle.setAttribute('aria-expanded', 'true');
+
                 document.body.classList.add('overflow-hidden');
             }
 
@@ -98,6 +165,7 @@
                 );
 
                 toggle.setAttribute('aria-expanded', 'false');
+
                 document.body.classList.remove('overflow-hidden');
             }
 
@@ -125,7 +193,22 @@
             window.addEventListener('resize', function() {
                 if (window.innerWidth >= 1024) {
                     sidebar.classList.remove('-translate-x-full');
-                    closeSidebar();
+
+                    overlay.classList.remove(
+                        'opacity-100',
+                        'visible',
+                        'pointer-events-auto'
+                    );
+
+                    overlay.classList.add(
+                        'opacity-0',
+                        'invisible',
+                        'pointer-events-none'
+                    );
+
+                    toggle.setAttribute('aria-expanded', 'false');
+
+                    document.body.classList.remove('overflow-hidden');
                 } else {
                     sidebar.classList.add('-translate-x-full');
                 }
