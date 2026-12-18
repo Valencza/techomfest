@@ -7,15 +7,18 @@
 
     {{-- INTRODUCTION --}}
     <section class="mb-8">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#78947B] mb-2">
-            Optional reflection
-        </p>
+        <div class="flex items-center gap-2 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-700"></span>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-800">
+                Optional Reflection
+            </p>
+        </div>
 
-        <h1 class="text-2xl sm:text-[28px] font-semibold tracking-tight text-[#263B32]">
+        <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-[#263B32]">
             A little more insight, if you wish.
         </h1>
 
-        <p class="text-sm text-[#89948B] mt-2 leading-relaxed">
+        <p class="text-sm text-[#89948B] mt-3 leading-relaxed max-w-2xl">
             You can optionally use facial expression analysis as an additional
             input for your wellbeing reflection.
         </p>
@@ -23,57 +26,61 @@
 
 
     {{-- PROGRESS --}}
-    <section class="bg-white border border-[#E9EDE8] rounded-2xl p-5 sm:p-6 mb-6">
+    <section class="bg-white border border-[#E5EBE4] rounded-2xl p-5 sm:p-6 mb-6 shadow-sm">
 
-        <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center justify-between gap-4 mb-4">
             <div>
-                <p class="text-xs font-semibold text-[#263B32]">
+                <p class="text-sm font-semibold text-[#263B32]">
                     Your check-in progress
                 </p>
-                <p class="text-[11px] text-[#929B93] mt-1">
-                    Step 3 of 4
+                <p class="text-xs text-[#929B93] mt-1.5">
+                    Step 3 of 4 · Face Analysis
                 </p>
             </div>
 
-            <span class="text-xs font-semibold text-[#64866B]">75%</span>
+            <div class="flex flex-col items-end">
+                <span class="text-lg font-semibold text-emerald-800">75%</span>
+                <span class="text-[10px] text-[#929B93]">Completed</span>
+            </div>
         </div>
 
-        <div class="w-full h-1.5 bg-[#EDF1EC] rounded-full overflow-hidden">
-            <div class="w-3/4 h-full bg-[#78947B] rounded-full"></div>
+        <div class="w-full h-2 bg-[#EDF1EC] rounded-full overflow-hidden">
+            <div class="w-3/4 h-full bg-emerald-800 rounded-full"></div>
         </div>
 
-        <div class="grid grid-cols-4 mt-4 gap-2">
-            <div class="text-[10px] text-[#78947B]">Daily Mood</div>
-            <div class="text-[10px] text-[#78947B]">Assessment</div>
-            <div class="text-[10px] font-semibold text-[#587A60]">Face Analysis</div>
-            <div class="text-[10px] text-[#A0A9A1] text-right">Result</div>
+        <div class="grid grid-cols-4 gap-2 mt-5">
+            <div class="min-w-0 text-[10px] sm:text-xs text-emerald-800">Daily Mood</div>
+            <div class="min-w-0 text-[10px] sm:text-xs text-emerald-800">Assessment</div>
+            <div class="min-w-0 text-[10px] sm:text-xs font-semibold text-emerald-800">Face Analysis</div>
+            <div class="min-w-0 text-[10px] sm:text-xs text-[#A0A9A1] text-right">Result</div>
         </div>
     </section>
 
 
     {{-- FACE ANALYSIS CARD --}}
-    <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 sm:p-8">
+    <section class="bg-white border border-[#E5EBE4] rounded-2xl p-5 sm:p-8 shadow-sm">
 
         <div class="flex items-start justify-between gap-4 mb-6">
             <div>
-                <h2 class="text-base font-semibold text-[#263B32]">
+                <h2 class="text-lg sm:text-xl font-semibold text-[#263B32]">
                     Facial Expression Analysis
                 </h2>
 
-                <p class="text-xs text-[#929B93] mt-2 leading-relaxed">
+                <p class="text-xs sm:text-sm text-[#929B93] mt-2 leading-relaxed">
                     This optional feature can provide additional expression
                     information during your wellbeing check-in.
                 </p>
             </div>
 
-            <span class="shrink-0 rounded-full bg-[#EDF3EC] px-3 py-1.5 text-[10px] font-semibold text-[#587A60]">
+            <span
+                class="shrink-0 shrink-0 rounded-full bg-[#EAF1E9] border border-[#DDE8DB] px-3 py-1.5 text-[10px] font-semibold text-emerald-800">
                 Optional
             </span>
         </div>
         {{-- CAMERA PREVIEW --}}
-        <div class="relative overflow-hidden rounded-2xl bg-[#263B32] border border-[#E5EAE4]">
+        <div class="relative overflow-hidden rounded-2xl bg-[#263B32] border border-[#DDE6DC] shadow-sm">
 
-            <div class="aspect-video relative flex items-center justify-center">
+            <div class="aspect-video min-h-[220px] sm:min-h-[320px] relative flex items-center justify-center">
 
                 {{-- LIVE VIDEO --}}
                 <video id="cameraPreview" autoplay muted playsinline
@@ -86,7 +93,8 @@
                 {{-- CAMERA PLACEHOLDER --}}
                 <div id="cameraPlaceholder" class="flex flex-col items-center justify-center text-center px-5">
 
-                    <div class="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center mb-4">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-white/10 ring-1 ring-white/10 flex items-center justify-center mb-4">
                         <span class="text-3xl text-[#B9D4BD]">◎</span>
                     </div>
 
@@ -123,7 +131,7 @@
             </div>
 
             <!-- EXPRESSION RESULT -->
-            <div class="bg-[#F7F9F6] px-4 py-3 flex items-center justify-between">
+            <div class="bg-[#F6F8F5] border-t border-[#E5EBE4] px-4 py-4 flex items-center justify-between gap-3">
                 <div>
                     <p class="text-[10px] font-semibold uppercase tracking-wider text-[#89948B]">
                         Detected Expression
@@ -144,7 +152,7 @@
             </div>
 
             {{-- CAMERA CONTROLS --}}
-            <div class="bg-white p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="bg-white p-4 sm:p-5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
 
                 <p id="cameraMessage" class="text-[11px] text-[#89948B] text-center sm:text-left">
                     Your camera has not been activated.
@@ -153,12 +161,12 @@
                 <div class="flex items-center gap-2">
 
                     <button type="button" id="startCamera"
-                        class="rounded-xl bg-[#426B53] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#345640] transition">
+                        class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-800 px-5 py-3 text-xs font-semibold text-white hover:bg-emerald-900 active:scale-[0.98] transition-all shadow-sm">
                         Enable Camera
                     </button>
 
                     <button type="button" id="stopCamera" disabled
-                        class="rounded-xl border border-[#E5EAE4] px-5 py-2.5 text-xs font-semibold text-[#89948B] hover:bg-[#F7F9F6] transition disabled:opacity-40 disabled:cursor-not-allowed">
+                        class="inline-flex items-center justify-center rounded-xl border border-[#DDE5DC] bg-white px-5 py-3 text-xs font-semibold text-[#647368] hover:bg-[#F6F8F5] hover:border-[#C8D6C7] transition disabled:opacity-40 disabled:cursor-not-allowed">
                         Stop Camera
                     </button>
                 </div>
@@ -166,7 +174,7 @@
         </div>
 
         {{-- PRIVACY INFORMATION --}}
-        <div class="mt-6 rounded-xl bg-[#F7F9F6] p-5">
+        <div class="mt-6 rounded-xl bg-[#F6F8F5] border border-[#E5EBE4] p-5 sm:p-6">
 
             <div class="flex items-center gap-2 mb-3">
                 <span class="text-[#587A60]">♧</span>
@@ -204,7 +212,7 @@
         <form action="{{ route('wellbeing.employee.face-analysis.store', ['checkin' => $checkin->id]) }}" method="POST">
             @csrf
 
-            <label class="flex items-start gap-3 mt-6 cursor-pointer">
+            <label class="flex items-start gap-3 mt-6 cursor-pointer rounded-xl border border-[#E5EBE4] bg-[#FAFBF9] p-4">
 
                 <input type="checkbox" name="camera_consent" value="1"
                     class="mt-0.5 w-4 h-4 rounded border-[#CBD5CB] text-[#426B53] focus:ring-[#78947B]">
@@ -222,16 +230,28 @@
                 class="flex flex-col-reverse sm:flex-row items-center justify-between gap-4 mt-8 pt-6 border-t border-[#EDF0EC]">
 
                 <a href="{{ route('wellbeing.employee.recommendation') }}"
-                    class="text-xs font-medium text-[#89948B] hover:text-[#263B32] transition">
-                    Skip face analysis →
+                    class="inline-flex items-center gap-2 text-xs font-medium text-[#89948B] hover:text-emerald-800 transition py-2">
+
+                    Skip face analysis
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
                 </a>
 
                 <button type="submit"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-xl bg-[#426B53] px-6 py-3.5 text-xs font-semibold text-white hover:bg-[#345640] transition shadow-sm">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-3 rounded-xl bg-emerald-800 px-6 py-3.5 text-xs font-semibold text-white hover:bg-emerald-900 active:scale-[0.98] transition-all shadow-sm shadow-emerald-900/10">
 
                     Continue with face analysis
-                    <span class="text-base">→</span>
 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                    </svg>
                 </button>
             </div>
 
@@ -249,7 +269,9 @@
 
 <script type="module">
     import FaceExpressionManager from "/assets/js/face/FaceExpressionManager.js";
-    import { ensureFaceBackend } from "/assets/js/face/face-config.js";
+    import {
+        ensureFaceBackend
+    } from "/assets/js/face/face-config.js";
 
     document.addEventListener("DOMContentLoaded", () => {
         // ==========================================
@@ -360,7 +382,9 @@
             expressionHistory.push({
                 name: dominant[0],
                 score: dominant[1],
-                scores: { ...expressions }
+                scores: {
+                    ...expressions
+                }
             });
 
             if (expressionHistory.length > EXPRESSION_HISTORY_LIMIT) {
@@ -578,8 +602,12 @@
                     cameraConstraints: {
                         video: {
                             facingMode: "user",
-                            width: { ideal: 1280 },
-                            height: { ideal: 720 }
+                            width: {
+                                ideal: 1280
+                            },
+                            height: {
+                                ideal: 720
+                            }
                         },
                         audio: false
                     },
