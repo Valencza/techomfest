@@ -70,7 +70,7 @@
         <div class="hidden sm:block text-right">
 
             <p class="text-[12px] font-semibold text-[#34443A]">
-                {{ auth()->user()->nama ?? $workspaceRole }}
+                {{ auth()->user()->name ?? $workspaceRole }}
             </p>
 
             <p class="text-[10px] text-[#929B93] mt-0.5">
