@@ -260,109 +260,180 @@
 
 
     {{-- DEPARTMENT COMPARISON --}}
-    <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 mb-8">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+    <section
+        class="bg-white border border-[#E7ECE5] rounded-lg p-6 sm:p-7 mb-8 shadow-[0_4px_18px_rgba(38,59,50,0.025)]">
+
+        {{-- SECTION HEADER --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-7">
             <div>
-                <h2 class="text-sm font-semibold text-[#263B32]">
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-7 h-7 rounded-lg bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
+                        <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                    </div>
+
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#78947B]">
+                        Department overview
+                    </span>
+                </div>
+
+                <h2 class="text-[15px] font-semibold tracking-tight text-[#263B32]">
                     Department comparison
                 </h2>
 
-                <p class="text-[11px] text-[#929B93] mt-1">
+                <p class="text-[11px] text-[#929B93] mt-1.5 leading-relaxed">
                     Compare aggregated wellbeing indicators across departments.
                 </p>
             </div>
 
-            <span class="text-[10px] font-medium text-[#78947B] bg-[#EDF3EC] rounded-full px-3 py-1.5 w-fit">
-                Organization-wide
-            </span>
+            <div
+                class="inline-flex items-center gap-2.5 bg-[#F5F8F4] border border-[#E7ECE5] rounded-xl px-3.5 py-2.5 w-fit">
+                <i data-lucide="layers-3" class="w-3.5 h-3.5 text-[#78947B]"></i>
+
+                <span class="text-[10px] font-semibold text-[#587A60]">
+                    Organization-wide
+                </span>
+            </div>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full min-w-[560px] text-left">
+        {{-- TABLE --}}
+        <div class="overflow-x-auto rounded-2xl border border-[#E9EDE8]">
+            <table class="w-full min-w-[600px] text-left">
+
                 <thead>
-                    <tr class="border-b border-[#EDF0EC]">
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                    <tr class="bg-[#F7F9F6] border-b border-[#E9EDE8]">
+                        <th class="px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93]">
                             Department
                         </th>
 
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                        <th
+                            class="px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93] text-center">
                             Participation
                         </th>
 
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                        <th
+                            class="px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93] text-center">
                             Wellbeing index
                         </th>
 
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                        <th
+                            class="px-5 py-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#929B93] text-center">
                             Status
                         </th>
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-[#E9EDE8]">
+                <tbody class="divide-y divide-[#EEF1EC] bg-white">
                     @forelse ($departmentComparison as $department)
                         @php
                             $index = $department->wellbeing_index;
                         @endphp
-                        <tr class="hover:bg-[#F8FAF7] transition-colors">
+
+                        <tr class="group hover:bg-[#F9FBF8] transition-colors duration-200">
+
+                            {{-- DEPARTMENT --}}
                             <td class="px-5 py-4">
-                                <p class="text-xs font-semibold text-[#263B32]">
-                                    {{ $department->name }}
-                                </p>
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-9 h-9 shrink-0 rounded-xl bg-[#F1F5EF] border border-[#E8EEE5] flex items-center justify-center text-[#78947B] group-hover:bg-[#E8EFE7] transition-colors">
+                                        <i data-lucide="building-2" class="w-4 h-4"></i>
+                                    </div>
+
+                                    <p class="text-xs font-semibold text-[#263B32]">
+                                        {{ $department->name }}
+                                    </p>
+                                </div>
                             </td>
 
+                            {{-- PARTICIPATION --}}
+                            <td class="px-5 py-4">
+                                <div class="flex flex-col items-center gap-2">
+                                    <p class="text-xs font-semibold text-[#526257] tabular-nums">
+                                        {{ number_format($department->participation, 1) }}%
+                                    </p>
+
+                                    <div class="w-20 h-1.5 rounded-full bg-[#E9EDE7] overflow-hidden">
+                                        <div class="h-full rounded-full bg-[#A4B99F] transition-all duration-500"
+                                            style="width: {{ min(max($department->participation, 0), 100) }}%">
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            {{-- WELLBEING INDEX --}}
                             <td class="px-5 py-4 text-center">
-                                <p class="text-xs font-medium text-[#526257]">
-                                    {{ number_format($department->participation, 1) }}%
-                                </p>
+                                @if ($index !== null)
+                                    <span
+                                        class="inline-flex items-center justify-center min-w-[48px] px-2.5 py-1.5 rounded-lg bg-[#F1F5EF] text-xs font-semibold text-[#587A60] tabular-nums">
+                                        {{ number_format($index, 1) }}
+                                    </span>
+                                @else
+                                    <span class="text-xs text-[#A0A9A1]">—</span>
+                                @endif
                             </td>
 
-                            <td class="px-5 py-4 text-center">
-                                <p class="text-xs font-semibold text-[#78947B]">
-                                    {{ $index !== null ? number_format($index, 1) : '—' }}
-                                </p>
-                            </td>
-
+                            {{-- STATUS --}}
                             <td class="px-5 py-4 text-center">
                                 @if ($index !== null && $index >= 75)
                                     <span
-                                        class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#E8F2E6] text-[#5E805B]">
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-semibold bg-[#EAF3E7] text-[#5E805B] border border-[#DCE9D7]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#7DA176]"></span>
                                         Positive
                                     </span>
                                 @elseif ($index !== null && $index >= 50)
                                     <span
-                                        class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#F1F0E9] text-[#8B8967]">
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-semibold bg-[#F4F2E8] text-[#8B8967] border border-[#EAE6D8]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#AAA47B]"></span>
                                         Moderate
                                     </span>
                                 @elseif ($index !== null)
                                     <span
-                                        class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#F8EAE5] text-[#B17A68]">
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-semibold bg-[#F8EEE9] text-[#B17A68] border border-[#F0DED5]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#C58B75]"></span>
                                         Needs attention
                                     </span>
                                 @else
                                     <span
-                                        class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#F1F2EF] text-[#929B93]">
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-semibold bg-[#F3F4F1] text-[#929B93] border border-[#E8EBE5]">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-[#B0B6AE]"></span>
                                         No data
                                     </span>
                                 @endif
                             </td>
                         </tr>
+
                     @empty
                         <tr>
-                            <td colspan="4" class="px-5 py-8 text-center text-xs text-[#9AA39B]">
-                                No department comparison data available yet.
+                            <td colspan="4" class="px-5 py-14 text-center">
+                                <div class="flex flex-col items-center justify-center">
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-[#F1F5EF] border border-[#E8EEE5] flex items-center justify-center mb-4">
+                                        <i data-lucide="building-2" class="w-5 h-5 text-[#78947B]"></i>
+                                    </div>
+
+                                    <p class="text-xs font-semibold text-[#526257]">
+                                        No department data yet
+                                    </p>
+
+                                    <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[250px] leading-relaxed">
+                                        Department comparisons will appear when aggregated wellbeing data becomes available.
+                                    </p>
+                                </div>
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-        <p class="text-[10px] text-[#A0A9A1] mt-4">
-            Department-level information is displayed only in aggregated form.
-        </p>
+
+        {{-- PRIVACY FOOTNOTE --}}
+        <div class="flex items-start gap-2.5 mt-4 px-1">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-[#91A28E] shrink-0 mt-0.5"></i>
+
+            <p class="text-[10px] text-[#9AA39B] leading-relaxed">
+                Department-level information is displayed only in aggregated form.
+            </p>
+        </div>
     </section>
-
-
     {{-- KEY INSIGHTS --}}
     <section class="mb-8">
         <div class="mb-5">

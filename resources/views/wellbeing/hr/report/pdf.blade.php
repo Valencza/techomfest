@@ -7,159 +7,641 @@
 
     <style>
         @page {
-            margin: 35px;
+            margin: 35px 38px;
         }
 
         body {
             font-family: DejaVu Sans, sans-serif;
+            font-size: 11px;
+            color: #34443A;
+            line-height: 1.6;
+            background: #FFFFFF;
+            margin: 0;
+            padding: 0;
         }
 
-        .bg-emerald {
-            background-color: #587A60;
+        /* =========================
+           COLOR SYSTEM
+        ========================= */
+
+        .primary {
+            color: #354D40;
         }
 
-        .bg-light {
-            background-color: #EDF4EE;
+        .muted {
+            color: #849087;
         }
 
-        .text-emerald {
+        .green {
             color: #587A60;
         }
 
-        .text-muted {
-            color: #64748B;
+        .bg-green {
+            background-color: #354D40;
         }
 
-        .border-light {
-            border-color: #E2E8F0;
+        .bg-light {
+            background-color: #F4F7F2;
         }
 
-        .rounded {
-            border-radius: 8px;
-        }
+        /* =========================
+           HEADER
+        ========================= */
 
-        .table {
+        .header-shell {
             width: 100%;
             border-collapse: collapse;
+            table-layout: fixed;
+            margin: 0;
+            padding: 0;
         }
 
-        .table th,
-        .table td {
-            padding: 10px;
-            border: 1px solid #E2E8F0;
+        .header-shell td {
+            background-color: #354D40;
+            padding: 24px 26px;
+            vertical-align: middle;
+            border: none;
+        }
+
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .header-table td {
+            vertical-align: middle;
+            border: none;
+            padding: 0;
+            background-color: transparent;
+        }
+
+        .brand {
+            font-size: 9px;
+            font-weight: bold;
+            color: #C7D9C5;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
+        }
+
+        .header-title {
+            font-size: 21px;
+            font-weight: bold;
+            color: #FFFFFF;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .header-subtitle {
+            font-size: 10px;
+            color: #D5E0D5;
+            margin-top: 6px;
+        }
+
+        .header-label {
+            font-size: 8px;
+            color: #C7D9C5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: right;
+        }
+
+        .header-period {
+            font-size: 10px;
+            color: #FFFFFF;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 5px;
+        }
+
+        .header-status {
+            font-size: 8px;
+            color: #D5E0D5;
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .section {
+            margin-top: 28px;
+        }
+
+        .section-header {
+            margin-bottom: 13px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #354D40;
+            margin: 0;
+        }
+
+        .section-description {
+            font-size: 9px;
+            color: #849087;
+            margin-top: 3px;
+        }
+
+        .section-line {
+            height: 1px;
+            background-color: #E4EAE2;
+            margin-top: 12px;
+        }
+
+        /* =========================
+           REPORT INFORMATION
+        ========================= */
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .info-table td {
+            width: 50%;
+            padding: 12px 14px;
+            border: 1px solid #E4EAE2;
+            vertical-align: top;
+        }
+
+        .info-label {
+            font-size: 9px;
+            color: #849087;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 11px;
+            font-weight: bold;
+            color: #354D40;
+        }
+
+        /* =========================
+           SUMMARY
+        ========================= */
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .summary-table th {
+            background-color: #F1F5EF;
+            color: #587A60;
+            font-size: 9px;
+            font-weight: bold;
             text-align: left;
+            padding: 11px 14px;
+            border: 1px solid #E4EAE2;
         }
 
-        .table th {
-            background-color: #EDF4EE;
-            color: #405C46;
+        .summary-table td {
+            padding: 12px 14px;
+            border: 1px solid #E4EAE2;
+            vertical-align: middle;
         }
+
+        .summary-label {
+            font-size: 10px;
+            color: #647267;
+        }
+
+        .summary-value {
+            font-size: 11px;
+            font-weight: bold;
+            color: #354D40;
+            text-align: right;
+        }
+
+        .score {
+            color: #587A60;
+            font-weight: bold;
+        }
+
+        .score-scale {
+            font-size: 9px;
+            color: #849087;
+            font-weight: normal;
+        }
+
+        /* =========================
+           REPORT NOTE
+        ========================= */
+
+        .note {
+            margin-top: 18px;
+            padding: 13px 15px;
+            background-color: #F4F7F2;
+            border-left: 3px solid #78947B;
+        }
+
+        .note-title {
+            font-size: 9px;
+            font-weight: bold;
+            color: #354D40;
+            margin-bottom: 4px;
+        }
+
+        .note-text {
+            font-size: 9px;
+            color: #738075;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
 
         .footer {
-            border-top: 1px solid #CBD5E1;
-            margin-top: 30px;
+            margin-top: 35px;
             padding-top: 12px;
-            text-align: center;
-            font-size: 9px;
-            color: #64748B;
+            border-top: 1px solid #E4EAE2;
+        }
+
+        .footer-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .footer-table td {
+            border: none;
+            padding: 0;
+            vertical-align: top;
+        }
+
+        .footer-title {
+            font-size: 8px;
+            font-weight: bold;
+            color: #587A60;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-text {
+            font-size: 8px;
+            color: #849087;
+            margin-top: 3px;
+        }
+
+        .footer-right {
+            text-align: right;
+            font-size: 8px;
+            color: #849087;
+        }
+
+        /* =========================
+           PRINT
+        ========================= */
+
+        .keep-together {
+            page-break-inside: avoid;
         }
     </style>
 </head>
 
-<body class="bg-white text-gray-800">
+<body>
 
-    <div class="bg-emerald text-white rounded p-6">
-        <h1 class="text-2xl font-bold text-emerald">
-            EMPLOYEE WELLBEING
-        </h1>
+    {{-- =========================
+         REPORT HEADER
+    ========================= --}}
 
-        <p class="text-sm text-muted">
-            Organizational Wellbeing Report
-        </p>
-    </div>
+    <table class="header-shell">
+        <tr>
+            <td>
+                <table class="header-table">
+                    <tr>
+                        <td width="65%">
+                            <div class="brand">
+                                Employee Wellbeing
+                            </div>
 
-    <div class="mt-8">
-        <h2 class="text-lg font-bold text-emerald mb-4">
-            Report Information
-        </h2>
+                            <h1 class="header-title">
+                                Organizational<br>
+                                Wellbeing Report
+                            </h1>
 
-        <table class="table">
+                            <div class="header-subtitle">
+                                Employee wellbeing overview and reporting insights
+                            </div>
+                        </td>
+
+                        <td width="35%">
+                            <div class="header-label">
+                                Reporting Period
+                            </div>
+
+                            <div class="header-period">
+                                {{ ucfirst($report->period) }}
+                            </div>
+
+                            <div class="header-status">
+                                {{ ucfirst($report->status) }}
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+
+    {{-- =========================
+         REPORT INFORMATION
+    ========================= --}}
+
+    <div class="section keep-together">
+
+        <div class="section-header">
+            <h2 class="section-title">
+                Report Information
+            </h2>
+
+            <div class="section-description">
+                Report details and generation information
+            </div>
+
+            <div class="section-line"></div>
+        </div>
+
+        <table class="info-table">
             <tr>
-                <th>Report Type</th>
-                <td>{{ ucfirst($report->report_type) }}</td>
+                <td>
+                    <div class="info-label">
+                        Report Type
+                    </div>
+
+                    <div class="info-value">
+                        {{ ucfirst($report->report_type) }}
+                    </div>
+                </td>
+
+                <td>
+                    <div class="info-label">
+                        Reporting Period
+                    </div>
+
+                    <div class="info-value">
+                        {{ ucfirst($report->period) }}
+                    </div>
+                </td>
             </tr>
 
             <tr>
-                <th>Reporting Period</th>
-                <td>{{ ucfirst($report->period) }}</td>
+                <td>
+                    <div class="info-label">
+                        Start Date
+                    </div>
+
+                    <div class="info-value">
+                        {{ $report->start_date ? $report->start_date->format('d M Y') : '-' }}
+                    </div>
+                </td>
+
+                <td>
+                    <div class="info-label">
+                        End Date
+                    </div>
+
+                    <div class="info-value">
+                        {{ $report->end_date ? $report->end_date->format('d M Y') : '-' }}
+                    </div>
+                </td>
             </tr>
 
             <tr>
-                <th>Start Date</th>
-                <td>{{ $report->start_date ? $report->start_date->format('d M Y') : '-' }}</td>
-            </tr>
+                <td>
+                    <div class="info-label">
+                        Generated At
+                    </div>
 
-            <tr>
-                <th>End Date</th>
-                <td>{{ $report->end_date ? $report->end_date->format('d M Y') : '-' }}</td>
-            </tr>
+                    <div class="info-value">
+                        {{ $report->generated_at ? $report->generated_at->format('d M Y, H:i') : '-' }}
+                    </div>
+                </td>
 
-            <tr>
-                <th>Generated At</th>
-                <td>{{ $report->generated_at ? $report->generated_at->format('d M Y H:i') : '-' }}</td>
-            </tr>
+                <td>
+                    <div class="info-label">
+                        Report Status
+                    </div>
 
-            <tr>
-                <th>Status</th>
-                <td>{{ ucfirst($report->status) }}</td>
+                    <div class="info-value green">
+                        {{ ucfirst($report->status) }}
+                    </div>
+                </td>
             </tr>
         </table>
+
     </div>
 
-    <div class="mt-8">
-        <h2 class="text-lg font-bold text-emerald mb-4">
-            Report Summary
-        </h2>
 
-        <table class="table">
-            <tr>
-                <th>Total Check-ins</th>
-                <td>{{ $reportData['total_checkins'] ?? 0 }}</td>
-            </tr>
+    {{-- =========================
+         REPORT SUMMARY
+    ========================= --}}
 
-            <tr>
-                <th>Total Assessments</th>
-                <td>{{ $reportData['total_assessments'] ?? 0 }}</td>
-            </tr>
+    <div class="section">
 
-            @if ($report->report_type === 'wellbeing')
+        <div class="section-header">
+            <h2 class="section-title">
+                Report Summary
+            </h2>
+
+            <div class="section-description">
+                Key metrics based on aggregated employee wellbeing data
+            </div>
+
+            <div class="section-line"></div>
+        </div>
+
+        <table class="summary-table">
+            <thead>
                 <tr>
-                    <th>Average Mood</th>
-                    <td>{{ number_format($reportData['average_mood'] ?? 0, 2) }} / 5</td>
+                    <th width="65%">
+                        Metric
+                    </th>
+
+                    <th width="35%" style="text-align: right;">
+                        Result
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {{-- CHECKINS --}}
+                <tr>
+                    <td>
+                        <div class="summary-label">
+                            Total Check-ins
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="summary-value">
+                            {{ number_format($reportData['total_checkins'] ?? 0) }}
+                        </div>
+                    </td>
                 </tr>
 
+                {{-- ASSESSMENTS --}}
                 <tr>
-                    <th>Average Stress</th>
-                    <td>{{ number_format($reportData['average_stress'] ?? 0, 2) }} / 5</td>
+                    <td>
+                        <div class="summary-label">
+                            Total Assessments
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="summary-value">
+                            {{ number_format($reportData['total_assessments'] ?? 0) }}
+                        </div>
+                    </td>
                 </tr>
 
-                <tr>
-                    <th>Average Energy</th>
-                    <td>{{ number_format($reportData['average_energy'] ?? 0, 2) }} / 5</td>
-                </tr>
+                {{-- WELLBEING --}}
+                @if ($report->report_type === 'wellbeing')
 
-                <tr>
-                    <th>Average Sleep Quality</th>
-                    <td>{{ number_format($reportData['average_sleep'] ?? 0, 2) }} / 5</td>
-                </tr>
-            @endif
+                    <tr>
+                        <td>
+                            <div class="summary-label">
+                                Average Mood
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="summary-value">
+                                <span class="score">
+                                    {{ isset($reportData['average_mood']) && $reportData['average_mood'] !== null ? number_format($reportData['average_mood'], 2) : '-' }}
+                                </span>
+
+                                @if (isset($reportData['average_mood']) && $reportData['average_mood'] !== null)
+                                    <span class="score-scale">/ 5</span>
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="summary-label">
+                                Average Stress
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="summary-value">
+                                <span class="score">
+                                    {{ isset($reportData['average_stress']) && $reportData['average_stress'] !== null ? number_format($reportData['average_stress'], 2) : '-' }}
+                                </span>
+
+                                @if (isset($reportData['average_stress']) && $reportData['average_stress'] !== null)
+                                    <span class="score-scale">/ 5</span>
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="summary-label">
+                                Average Energy
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="summary-value">
+                                <span class="score">
+                                    {{ isset($reportData['average_energy']) && $reportData['average_energy'] !== null ? number_format($reportData['average_energy'], 2) : '-' }}
+                                </span>
+
+                                @if (isset($reportData['average_energy']) && $reportData['average_energy'] !== null)
+                                    <span class="score-scale">/ 5</span>
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <div class="summary-label">
+                                Average Sleep Quality
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="summary-value">
+                                <span class="score">
+                                    {{ isset($reportData['average_sleep']) && $reportData['average_sleep'] !== null ? number_format($reportData['average_sleep'], 2) : '-' }}
+                                </span>
+
+                                @if (isset($reportData['average_sleep']) && $reportData['average_sleep'] !== null)
+                                    <span class="score-scale">/ 5</span>
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+
+                @endif
+
+            </tbody>
         </table>
+
     </div>
+
+
+    {{-- =========================
+         REPORT NOTE
+    ========================= --}}
+
+    <div class="note keep-together">
+        <div class="note-title">
+            Report Overview
+        </div>
+
+        <div class="note-text">
+            This report summarizes aggregated employee wellbeing information
+            collected during the selected reporting period. The results are
+            intended to support organizational monitoring and wellbeing
+            initiatives.
+        </div>
+    </div>
+
+
+    {{-- =========================
+         FOOTER
+    ========================= --}}
 
     <div class="footer">
-        Confidential Organizational Wellbeing Report<br>
-        Aggregated employee wellbeing information only.
-        Individual assessments and personal notes are excluded.
+        <table class="footer-table">
+            <tr>
+                <td width="65%">
+                    <div class="footer-title">
+                        CONFIDENTIAL REPORT
+                    </div>
+
+                    <div class="footer-text">
+                        Aggregated employee wellbeing information only.
+                        Individual assessments and personal notes are excluded.
+                    </div>
+                </td>
+
+                <td width="35%">
+                    <div class="footer-right">
+                        Employee Wellbeing System
+                    </div>
+
+                    <div class="footer-right" style="margin-top: 4px;">
+                        Generated {{ $report->generated_at ? $report->generated_at->format('d M Y') : '-' }}
+                    </div>
+                </td>
+            </tr>
+        </table>
     </div>
 
 </body>

@@ -114,167 +114,313 @@
         </div>
     </section>
     {{-- REPORT GENERATOR --}}
-    <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 mb-8">
-        <div class="mb-6">
-            <h2 class="text-sm font-semibold text-[#263B32]">
-                Generate a report
-            </h2>
+    <section class="bg-white border border-[#E7ECE5] rounded-lg p-6 sm:p-7 mb-8 shadow-[0_4px_18px_rgba(38,59,50,0.025)]">
 
-            <p class="text-[11px] text-[#929B93] mt-1">
-                Select the report type and reporting period.
-            </p>
-        </div>
-        <form action="{{ route('wellbeing.hr.reports.generate') }}" method="GET">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                    <label class="block text-xs font-medium text-[#526257] mb-2">
-                        Report type
-                    </label>
-                    <select name="report_type"
-                        class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3 text-sm text-[#526257] focus:outline-none focus:border-[#78947B]">
-                        <option value="">Select report type</option>
-                        <option value="wellbeing">Wellbeing Summary</option>
-                        <option value="participation">Participation Report</option>
-                        <option value="mood">Mood Distribution Report</option>
-                        <option value="department">Department Comparison Report</option>
-                        <option value="program">Wellbeing Program Report</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-[#526257] mb-2">
-                        Reporting period
-                    </label>
-                    <select name="period"
-                        class="w-full rounded-xl border border-[#E3EAE1] bg-[#FAFBF9] px-4 py-3 text-sm text-[#526257] focus:outline-none focus:border-[#78947B]">
-                        <option value="">Select reporting period</option>
-                        <option value="monthly">Monthly</option>
-                        <option value="quarterly">Quarterly</option>
-                        <option value="yearly">Yearly</option>
-                    </select>
-                </div>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-3 mt-6">
-                <button type="submit"
-                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#263B32] px-5 py-3 text-xs font-semibold text-white hover:bg-[#354D40] transition-colors">
-                    <span>＋</span>
-                    Generate report
-                </button>
+        {{-- HEADER --}}
+        <div class="flex items-start justify-between gap-4 mb-7">
+            <div>
+                <div class="flex items-center gap-2 mb-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
+                        <i data-lucide="file-chart-column" class="w-4 h-4"></i>
+                    </div>
 
-                <p class="flex items-center text-[11px] text-[#A0A9A1]">
-                    Generate an organizational report based on selected type and period.
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#78947B]">
+                        Analytics & Reports
+                    </span>
+                </div>
+
+                <h2 class="text-[15px] mt-3 font-semibold tracking-tight text-[#263B32]">
+                    Generate a report
+                </h2>
+
+                <p class="text-[11px] text-[#929B93] mt-1.5 leading-relaxed">
+                    Select the report type and reporting period.
                 </p>
             </div>
+
+            <div
+                class="hidden sm:flex w-10 h-10 rounded-xl bg-[#F7F9F6] border border-[#E9EDE8] items-center justify-center text-[#78947B]">
+                <i data-lucide="file-down" class="w-4 h-4"></i>
+            </div>
+        </div>
+
+        {{-- FORM --}}
+        <form action="{{ route('wellbeing.hr.reports.generate') }}" method="GET">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                {{-- REPORT TYPE --}}
+                <div>
+                    <label class="flex items-center gap-2 text-xs font-semibold text-[#526257] mb-3">
+                        <i data-lucide="layout-list" class="w-3.5 h-3.5 text-[#78947B]"></i>
+                        Report type
+                    </label>
+
+                    <div class="relative">
+                        <select name="report_type"
+                            class="w-full appearance-none rounded-xl border border-[#E3EAE1] bg-[#F8FAF7] px-4 py-3.5 pr-11 text-xs font-medium text-[#526257] transition-all duration-200 hover:border-[#C8D7C4] focus:outline-none focus:bg-white focus:border-[#78947B] focus:ring-4 focus:ring-[#78947B]/10">
+                            <option value="">Select report type</option>
+                            <option value="wellbeing">Wellbeing Summary</option>
+                            <option value="participation">Participation Report</option>
+                            <option value="mood">Mood Distribution Report</option>
+                            <option value="department">Department Comparison Report</option>
+                            <option value="program">Wellbeing Program Report</option>
+                        </select>
+
+                        <i data-lucide="chevron-down"
+                            class="w-4 h-4 text-[#929B93] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+
+                    <p class="text-[10px] text-[#A0A9A1] mt-2">
+                        Choose the data you want to include.
+                    </p>
+                </div>
+
+                {{-- REPORTING PERIOD --}}
+                <div>
+                    <label class="flex items-center gap-2 text-xs font-semibold text-[#526257] mb-3">
+                        <i data-lucide="calendar-range" class="w-3.5 h-3.5 text-[#78947B]"></i>
+                        Reporting period
+                    </label>
+
+                    <div class="relative">
+                        <select name="period"
+                            class="w-full appearance-none rounded-xl border border-[#E3EAE1] bg-[#F8FAF7] px-4 py-3.5 pr-11 text-xs font-medium text-[#526257] transition-all duration-200 hover:border-[#C8D7C4] focus:outline-none focus:bg-white focus:border-[#78947B] focus:ring-4 focus:ring-[#78947B]/10">
+                            <option value="">Select reporting period</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="quarterly">Quarterly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+
+                        <i data-lucide="chevron-down"
+                            class="w-4 h-4 text-[#929B93] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+
+                    <p class="text-[10px] text-[#A0A9A1] mt-2">
+                        Define the timeframe for your report.
+                    </p>
+                </div>
+
+            </div>
+
+            {{-- ACTION --}}
+            <div
+                class="mt-7 pt-5 border-t border-[#EEF1EC] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                <div class="flex items-start gap-3">
+                    <i data-lucide="info" class="w-3.5 h-3.5 text-[#91A28E] shrink-0 mt-0.5"></i>
+
+                    <p class="text-[10px] text-[#9AA39B] leading-relaxed max-w-sm">
+                        Reports are generated from aggregated organizational wellbeing data.
+                    </p>
+                </div>
+                <button type="submit"
+                    class="group inline-flex items-center justify-center gap-3 rounded-xl bg-emerald-800 px-6 py-3.5 text-sm font-semibold text-white transition duration-200 hover:bg-green-800 active:scale-[0.98]">
+
+                    <i data-lucide="file-chart-column"
+                        class="h-4 w-4 text-green-100 transition-transform duration-200 group-hover:scale-110"></i>
+
+                    <span>Generate Report</span>
+
+                    <i data-lucide="arrow-right"
+                        class="h-4 w-4 text-green-200 transition-transform duration-200 group-hover:translate-x-1"></i>
+
+                </button>
+
+            </div>
+
         </form>
     </section>
     {{-- REPORT HISTORY --}}
-    <section class="bg-white border border-[#E9EDE8] rounded-2xl p-6 mb-8">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-            <div>
-                <h2 class="text-sm font-semibold text-[#263B32]">
-                    Report history
-                </h2>
+    <section class="bg-white border border-gray-200 rounded-2xl p-6 mb-8">
 
-                <p class="text-[11px] text-[#929B93] mt-1">
-                    Previously generated organizational reports.
-                </p>
+        {{-- SECTION HEADER --}}
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+
+            <div>
+                <div class="flex items-center gap-2.5">
+                    <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-green-50 text-green-900">
+                        <i data-lucide="history" class="w-4 h-4"></i>
+                    </div>
+
+                    <div>
+                        <h2 class="text-sm font-semibold text-gray-800">
+                            Report History
+                        </h2>
+
+                        <p class="text-xs text-gray-500 mt-0.5">
+                            Previously generated organizational reports
+                        </p>
+                    </div>
+                </div>
             </div>
 
-            <span class="text-[10px] font-medium text-[#78947B] bg-[#EDF3EC] rounded-full px-3 py-1.5 w-fit">
-                Recent reports
+            <span
+                class="inline-flex items-center gap-2 w-fit rounded-lg bg-gray-50 border border-gray-200 px-3 py-2 text-xs font-medium text-gray-600">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>
+                Recent Reports
             </span>
+
         </div>
 
 
-        <div class="overflow-x-auto">
+        {{-- TABLE --}}
+        <div class="overflow-x-auto rounded-xl border border-gray-100">
+
             <table class="w-full min-w-[650px] text-left">
-                <thead>
-                    <tr class="border-b border-[#EDF0EC]">
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
-                            Report name
+
+                {{-- TABLE HEAD --}}
+                <thead class="bg-gray-50">
+                    <tr class="border-b border-gray-200">
+
+                        <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            Report Name
                         </th>
 
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
-                            Report type
+                        <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
+                            Report Type
                         </th>
 
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                        <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
                             Period
                         </th>
 
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                        <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
                             Generated
                         </th>
 
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93]">
+                        <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500">
                             Status
                         </th>
-                        <th class="py-3 text-[10px] font-semibold uppercase tracking-wider text-[#929B93] text-right">
+
+                        <th class="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500 text-right">
                             Action
                         </th>
+
                     </tr>
                 </thead>
 
-                <tbody class="divide-y divide-[#E9EDE8]">
+
+                {{-- TABLE BODY --}}
+                <tbody class="divide-y divide-gray-100 bg-white">
+
                     @forelse ($reports as $report)
-                        <tr class="hover:bg-[#F8FAF7] transition-colors">
-                            <td class="py-4 text-xs font-medium text-[#526257]">
-                                {{ ucfirst($report->report_type) }} Report
+                        <tr class="transition-colors duration-150 hover:bg-gray-50">
+
+                            {{-- REPORT NAME --}}
+                            <td class="px-5 py-4">
+                                <div class="flex items-center gap-3">
+
+                                    <div
+                                        class="flex items-center justify-center w-9 h-9 rounded-lg bg-gray-50 border border-gray-100 text-gray-500">
+                                        <i data-lucide="file-chart-column" class="w-4 h-4"></i>
+                                    </div>
+
+                                    <div>
+                                        <p class="text-xs font-semibold text-gray-800">
+                                            {{ ucfirst($report->report_type) }} Report
+                                        </p>
+
+                                        <p class="text-[11px] text-gray-400 mt-1">
+                                            Organizational report
+                                        </p>
+                                    </div>
+
+                                </div>
                             </td>
 
-                            <td class="py-4 text-xs text-[#7D897F]">
-                                {{ ucfirst($report->report_type) }}
-                            </td>
 
-                            <td class="py-4 text-xs text-[#7D897F]">
-                                {{ ucfirst($report->period) }}
-                            </td>
-
-                            <td class="py-4 text-xs text-[#7D897F]">
-                                {{ $report->generated_at ? $report->generated_at->format('d M Y') : '—' }}
-                            </td>
-
-                            <td class="py-4">
-                                <span
-                                    class="inline-flex px-3 py-1 rounded-full text-[10px] font-semibold bg-[#E8F2E6] text-[#5E805B]">
-                                    {{ ucfirst($report->status) }}
+                            {{-- REPORT TYPE --}}
+                            <td class="px-5 py-4">
+                                <span class="text-xs font-medium text-gray-600">
+                                    {{ ucfirst($report->report_type) }}
                                 </span>
                             </td>
-                            <td class="py-4 text-right">
+
+
+                            {{-- PERIOD --}}
+                            <td class="px-5 py-4">
+                                <span class="text-xs text-gray-600">
+                                    {{ ucfirst($report->period) }}
+                                </span>
+                            </td>
+
+
+                            {{-- GENERATED --}}
+                            <td class="px-5 py-4">
+                                <span class="text-xs text-gray-500">
+                                    {{ $report->generated_at ? $report->generated_at->format('d M Y') : '—' }}
+                                </span>
+                            </td>
+
+
+                            {{-- STATUS --}}
+                            <td class="px-5 py-4">
+
+                                <span
+                                    class="inline-flex items-center gap-1.5 rounded-md bg-green-50 border border-green-100 px-2.5 py-1.5 text-[10px] font-semibold text-green-800">
+
+                                    <span class="w-1.5 h-1.5 rounded-full bg-green-700"></span>
+
+                                    {{ ucfirst($report->status) }}
+
+                                </span>
+
+                            </td>
+
+
+                            {{-- ACTION --}}
+                            <td class="px-5 py-4 text-right">
+
                                 <a href="{{ route('wellbeing.hr.reports.show', $report->id) }}"
-                                    class="inline-flex items-center gap-2 rounded-lg border border-[#DCE5DA] bg-white px-3 py-2 text-[11px] font-semibold text-[#587A60] transition hover:bg-[#EDF3EC]">
+                                    class="group inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3.5 py-2 text-xs font-semibold text-gray-700 transition duration-150 hover:border-green-800 hover:bg-green-900 hover:text-white">
 
                                     View Details
 
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14"
-                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M5 12h14" />
-                                        <path d="m12 5 7 7-7 7" />
-                                    </svg>
+                                    <i data-lucide="arrow-right"
+                                        class="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"></i>
+
                                 </a>
+
                             </td>
+
                         </tr>
+
                     @empty
+
+                        {{-- EMPTY STATE --}}
                         <tr>
-                            <td colspan="5" class="py-12 text-center">
-                                <div
-                                    class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mx-auto mb-3">
-                                    <span class="text-xl text-[#78947B]">▤</span>
+                            <td colspan="6" class="px-5 py-14 text-center">
+
+                                <div class="flex flex-col items-center">
+
+                                    <div
+                                        class="flex items-center justify-center w-14 h-14 rounded-2xl bg-gray-50 border border-gray-100 text-gray-400 mb-4">
+                                        <i data-lucide="file-search" class="w-6 h-6"></i>
+                                    </div>
+
+                                    <p class="text-sm font-semibold text-gray-700">
+                                        No reports available
+                                    </p>
+
+                                    <p class="text-xs text-gray-500 mt-1.5">
+                                        Generated reports will appear here.
+                                    </p>
+
                                 </div>
 
-                                <p class="text-xs font-semibold text-[#526257]">
-                                    No reports available
-                                </p>
-
-                                <p class="text-[11px] text-[#9AA39B] mt-2">
-                                    Generated reports will appear here.
-                                </p>
                             </td>
                         </tr>
                     @endforelse
+
                 </tbody>
+
             </table>
+
         </div>
+
     </section>
+
 
     {{-- PRIVACY NOTICE --}}
     <section class="bg-[#F3F6F2] border border-[#E3EAE1] rounded-xl p-4 flex items-start gap-3">

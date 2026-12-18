@@ -1,4 +1,4 @@
-<aside class="hidden lg:flex w-[260px] shrink-0 h-screen sticky top-0 self-start flex-col bg-[#263B32] text-white">
+<aside class="hidden lg:flex w-[260px] shrink-0 h-screen sticky top-0 self-start flex-col bg-emerald-950 text-white">
 
     {{-- BRAND --}}
     <div class="h-[82px] flex items-center px-7 border-b border-white/[0.08]">

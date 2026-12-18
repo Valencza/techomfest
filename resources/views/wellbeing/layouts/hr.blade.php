@@ -7,7 +7,7 @@
 
     <title>@yield('title', 'HR Workspace') - Wellbeing Assistant</title>
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    {{-- <link rel="stylesheet" href="{{ asset('css/app.css') }}"> --}}
 </head>
 
 <body class="bg-[#F7F9F6] antialiased">
@@ -30,7 +30,18 @@
         </div>
 
     </div>
+    {{-- <script src="{{ asset('js/app.js') }}"></script>
+    <script src="{{ mix('js/app.js') }}"></script> --}}
+    <script src="https://cdn.tailwindcss.com"></script>
+    {{-- Lucide Icons --}}
+    <script src="https://unpkg.com/lucide@latest"></script>
 
+
+    <script src="{{ asset('js/app.js') }}"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
 </body>
 
 </html>

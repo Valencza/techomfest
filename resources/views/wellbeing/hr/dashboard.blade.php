@@ -71,7 +71,7 @@
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
-                        <span class="text-lg">♙</span>
+                        <i data-lucide="users" class="w-4 h-4"></i>
                     </div>
                 </div>
 
@@ -92,7 +92,7 @@
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
-                        <span class="text-lg">◷</span>
+                        <i data-lucide="chart-no-axes-column" class="w-4 h-4"></i>
                     </div>
                 </div>
 
@@ -114,7 +114,7 @@
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#F3ECE8] flex items-center justify-center text-[#A47E68]">
-                        <span class="text-lg">⌁</span>
+                        <i data-lucide="activity" class="w-4 h-4"></i>
                     </div>
                 </div>
 
@@ -136,7 +136,7 @@
                     </p>
 
                     <div class="w-9 h-9 rounded-xl bg-[#EDF0F3] flex items-center justify-center text-[#72869A]">
-                        <span class="text-lg">✧</span>
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
                     </div>
                 </div>
 
@@ -226,7 +226,7 @@
                 @else
                     <div class="h-full flex flex-col items-center justify-center text-center">
                         <div class="w-11 h-11 rounded-full bg-[#EDF3EC] flex items-center justify-center mb-3">
-                            <span class="text-xl text-[#78947B]">⌁</span>
+                            <i data-lucide="chart-no-axes-combined" class="w-5 h-5 text-[#78947B]"></i>
                         </div>
 
                         <p class="text-xs font-semibold text-[#526257]">
@@ -257,7 +257,7 @@
                 </div>
 
                 <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
-                    <span class="text-lg">☼</span>
+                    <i data-lucide="sun" class="w-4 h-4"></i>
                 </div>
             </div>
             @php
@@ -315,7 +315,7 @@
                 </div>
 
                 <div class="w-9 h-9 rounded-xl bg-[#EDF3EC] flex items-center justify-center text-[#587A60]">
-                    <span class="text-lg">✧</span>
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
                 </div>
             </div>
             <div class="min-h-[160px] px-2 py-5">
@@ -325,9 +325,7 @@
                             <div class="flex items-start gap-3 p-4 rounded-xl bg-[#F8FAF7]">
 
                                 <div class="w-8 h-8 shrink-0 rounded-lg bg-[#EDF3EC] flex items-center justify-center">
-                                    <span class="text-sm text-[#78947B]">
-                                        ✧
-                                    </span>
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-[#78947B]"></i>
                                 </div>
 
                                 <div>
@@ -344,10 +342,9 @@
                         @endforeach
                     </div>
                 @else
-                    <div class="min-h-[160px] flex flex-col items-center justify-center text-center px-4">
-
-                        <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                            <span class="text-xl text-[#78947B]">⌁</span>
+                    <div class="min-h-[280px] flex flex-col items-center justify-center text-center px-4 translate-y-8">
+                        <div class="w-12 h-12 rounded-2xl bg-[#F3F6F2] flex items-center justify-center mb-4">
+                            <i data-lucide="chart-no-axes-combined" class="w-5 h-5 text-[#78947B]"></i>
                         </div>
 
                         <p class="text-xs font-semibold text-[#526257]">
@@ -378,7 +375,7 @@
                 </div>
 
                 <div class="w-9 h-9 rounded-xl bg-[#F1F0E9] flex items-center justify-center text-[#8B8967]">
-                    <span class="text-lg">✧</span>
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
                 </div>
             </div>
             <div class="min-h-[160px] px-2 py-5">
@@ -424,7 +421,7 @@
                 @else
                     <div class="min-h-[160px] flex flex-col items-center justify-center text-center px-4">
                         <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                            <span class="text-xl text-[#78947B]">＋</span>
+                            <i data-lucide="plus" class="w-5 h-5 text-[#78947B]"></i>
                         </div>
 
                         <p class="text-xs font-semibold text-[#526257]">
@@ -445,7 +442,7 @@
     {{-- PRIVACY NOTICE --}}
     <section class="mt-8 bg-[#F3F6F2] border border-[#E3EAE1] rounded-xl p-4 flex items-start gap-3">
         <div class="w-8 h-8 shrink-0 rounded-lg bg-white flex items-center justify-center text-[#587A60]">
-            <span class="text-base">♧</span>
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
         </div>
         <div>
             <p class="text-xs font-semibold text-[#526257]">

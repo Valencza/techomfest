@@ -1,4 +1,4 @@
-<aside class="hidden lg:flex w-[260px] shrink-0 h-screen sticky top-0 self-start flex-col bg-[#263B32] text-white">
+<aside class="hidden lg:flex w-[260px] shrink-0 h-screen sticky top-0 self-start flex-col bg-emerald-950 text-white">
 
     {{-- BRAND --}}
     <div class="h-[82px] flex items-center px-7 border-b border-white/[0.08]">
@@ -15,7 +15,7 @@
                     wellbeing<span class="text-[#A9C5AD]">.</span>
                 </h1>
                 <p class="text-[10px] tracking-[0.12em] uppercase text-[#AFC0B1] mt-0.5">
-                  HR WORKSPACE
+                    HR WORKSPACE
                 </p>
             </div>
         </div>
@@ -100,20 +100,20 @@
             </a>
 
             {{-- WELLBEING PROGRAMS --}}
+
             <a href="{{ route('wellbeing.hr.programs') }}"
                 class="group flex items-center gap-3 px-3.5 py-3 rounded-xl text-[13px] transition-all duration-200
-            {{ request()->routeIs('wellbeing.hr.programs*')
-                ? 'bg-white/[0.12] text-white font-medium shadow-sm'
-                : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
+    {{ request()->routeIs('wellbeing.hr.programs*')
+        ? 'bg-white/[0.12] text-white font-medium shadow-sm'
+        : 'text-[#C5D1C7] hover:bg-white/[0.07] hover:text-white' }}">
 
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
                     class="w-5 h-5 shrink-0 {{ request()->routeIs('wellbeing.hr.programs*') ? 'text-[#B9D4BD]' : 'text-[#91A99A] group-hover:text-[#B9D4BD]' }}">
-                    <path d="M12 3v18" />
-                    <path d="M3 12h18" />
-                    <path d="m5.6 5.6 12.8 12.8" />
-                    <path d="m18.4 5.6-12.8 12.8" />
-                    <circle cx="12" cy="12" r="8.5" />
+
+                    <path
+                        d="M12 21s-8.5-4.8-8.5-11A4.5 4.5 0 0 1 12 7.5 4.5 4.5 0 0 1 20.5 10C20.5 16.2 12 21 12 21Z" />
+                    <path d="M7.5 12h2.5l1.5-3 2.5 6 1.5-3h1.5" />
                 </svg>
 
                 <span>Wellbeing Programs</span>
@@ -122,6 +122,7 @@
                     <span class="ml-auto w-1.5 h-1.5 rounded-full bg-[#B9D4BD]"></span>
                 @endif
             </a>
+
         </nav>
         {{-- PRIVACY INFORMATION --}}
         <div class="mt-10 rounded-xl bg-white/[0.05] border border-white/[0.08] p-3">

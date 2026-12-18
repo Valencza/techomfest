@@ -40,7 +40,7 @@
                 class="hidden lg:flex flex-col justify-between
                             relative overflow-hidden
                             min-h-[620px] rounded-xl
-                            bg-[#263B32] p-10 xl:p-12 text-white">
+                            bg-emerald-900 p-10 xl:p-12 text-white">
 
                 <!-- Decorative circle -->
                 <div
@@ -59,8 +59,7 @@
 
                 <!-- Logo -->
                 <div class="relative z-10 flex items-center gap-3">
-                    <div
-                        class="w-12 h-12 
+                    <div class="w-12 h-12 
                 shadow-md
                 flex items-center justify-center">
 
@@ -261,10 +260,10 @@
                         <!-- Submit -->
                         <button type="submit" id="loginButton"
                             class="w-full h-12 rounded-lg
-                            bg-[#426B53] text-white
+                            bg-emerald-800 text-white
                                 text-sm font-semibold
                                 transition duration-200
-                                hover:bg-[#345640]
+                                hover:bg-emerald-900
                                 focus:outline-none
                                 focus:ring-4
                                 focus:ring-[#78947B]/20
@@ -304,7 +303,7 @@
 
     </main>
 
-
+    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Password visibility -->
     <script>
         const togglePassword = document.getElementById('togglePassword');

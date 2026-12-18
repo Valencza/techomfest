@@ -42,7 +42,7 @@
             </p>
 
             <a href="{{ route('wellbeing.employee.checkin') }}"
-                class="group inline-flex items-center gap-3 mt-6 rounded-xl bg-[#426B53] px-5 py-3 text-xs font-semibold text-white hover:bg-[#345640] transition duration-200 shadow-sm">
+                class="group inline-flex items-center gap-3 mt-6 rounded-xl bg-emerald-800 px-5 py-3 text-xs font-semibold text-white hover:bg-[#345640] transition duration-200 shadow-sm">
                 Start wellbeing check-in
 
                 <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none"

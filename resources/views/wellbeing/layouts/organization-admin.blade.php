@@ -7,7 +7,8 @@
 
     <title>@yield('title', 'Organization Admin') - Wellbeing Assistant</title>
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    {{-- Tailwind CSS CDN --}}
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
 <body class="bg-[#F7F9F6] antialiased">
@@ -34,6 +35,12 @@
         </div>
 
     </div>
+
+    {{-- Lucide Icons --}}
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    {{-- Project JavaScript --}}
+    <script src="{{ asset('js/app.js') }}"></script>
 
 </body>
 

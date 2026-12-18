@@ -47,8 +47,13 @@
         transition-all duration-300 lg:hidden">
     </div>
 
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    {{-- Lucide Icons --}}
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+
     <script src="{{ asset('js/app.js') }}"></script>
-    <script src="{{ mix('js/app.js') }}"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
 

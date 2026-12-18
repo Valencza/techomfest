@@ -15,22 +15,30 @@ class HistoryController extends Controller
     {
         $membership = Auth::user()->activeWellbeingMembership();
 
-        $checkins = WellbeingCheckin::with([
-                'selfAssessment',
-                'recommendations.recommendation'
-            ])
+        $query = WellbeingCheckin::with([
+            'selfAssessment',
+            'recommendations.recommendation'
+        ])
             ->where('user_id', Auth::id())
             ->where('organization_id', $membership->organization_id)
-            ->orderBy('started_at', 'desc')
-            ->get();
+            ->orderBy('started_at', 'desc');
 
-        $totalCheckins = $checkins->count();
+        // Total seluruh check-in
+        $totalCheckins = (clone $query)->count();
 
-        $totalRecommendations = $checkins->sum(function ($checkin) {
-            return $checkin->recommendations->count();
-        });
+        // Total seluruh rekomendasi dari semua check-in
+        $totalRecommendations = (clone $query)
+            ->with('recommendations')
+            ->get()
+            ->sum(function ($checkin) {
+                return $checkin->recommendations->count();
+            });
 
-        $latestCheckin = $checkins->first();
+        // Check-in terbaru untuk summary
+        $latestCheckin = (clone $query)->first();
+
+        // Pagination riwayat: 8 data per halaman
+        $checkins = $query->paginate(8);
 
         return view('wellbeing.employee.history.index', compact(
             'checkins',
@@ -48,10 +56,10 @@ class HistoryController extends Controller
         $membership = Auth::user()->activeWellbeingMembership();
 
         $checkin = WellbeingCheckin::with([
-                'selfAssessment',
-                'faceAnalysis',
-                'recommendations.recommendation.category'
-            ])
+            'selfAssessment',
+            'faceAnalysis',
+            'recommendations.recommendation.category'
+        ])
             ->where('id', $id)
             ->where('user_id', Auth::id())
             ->where('organization_id', $membership->organization_id)
