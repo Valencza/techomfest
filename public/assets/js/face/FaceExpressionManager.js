@@ -1,6 +1,7 @@
 import FaceLoader from "./core/FaceLoader.js";
 import FaceCamera from "./core/FaceCamera.js";
 import FaceExpressionDetector from "./core/FaceExpressionDetector.js";
+import MobileNetV2ExpressionDetector from "./core/MobileNetV2ExpressionDetector.js";
 
 export default class FaceExpressionManager {
     constructor(config) {
@@ -24,10 +25,19 @@ export default class FaceExpressionManager {
             config.cameraConstraints
         );
 
-        this.detector = new FaceExpressionDetector({
+        const detectorType = config.detectorType ?? "vgg19";
+
+        const DetectorClass =
+            detectorType === "mobilenetv2"
+                ? MobileNetV2ExpressionDetector
+                : FaceExpressionDetector;
+
+        this.detector = new DetectorClass({
             ...config.detectorOptions,
             modelPath: this.expressionModelPath,
         });
+
+        console.log(`[FaceExpressionManager] Detector: ${detectorType}`);
 
         this._modelPromise = null;
     }
@@ -37,13 +47,18 @@ export default class FaceExpressionManager {
     }
 
     async loadModels() {
-        await this.loader.load();
-        await this.detector.loadModel();
+        await Promise.all([
+            this.loader.load(),
+            this.detector.loadModel(),
+        ]);
     }
 
     async init() {
-        await this.loadModels();
+        // Kamera dinyalakan lebih dahulu.
         await this.startCamera();
+
+        // Model dimuat setelah kamera aktif.
+        await this.loadModels();
     }
 
     async _detect() {

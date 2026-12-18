@@ -19,7 +19,9 @@
     },
     "dependencies": {
         "@tensorflow/tfjs": "^4.22.0",
-        "face-api.js": "^0.22.2",
+        "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+        "@tensorflow/tfjs-backend-webgl": "^4.22.0",
+        "@vladmandic/face-api": "^1.7.15",
         "lucide": "^1.94.0"
     }
 }

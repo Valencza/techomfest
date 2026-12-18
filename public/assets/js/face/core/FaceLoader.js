@@ -1,3 +1,5 @@
+const detectorCache = new Map();
+
 export default class FaceLoader {
     constructor(modelPath = "/models") {
         this.modelPath = modelPath;
@@ -11,9 +13,18 @@ export default class FaceLoader {
             throw new Error("face-api.js belum ter-load.");
         }
 
-        await faceapi.nets.tinyFaceDetector.loadFromUri(
-            this.modelPath
-        );
+        if (!detectorCache.has(this.modelPath)) {
+            const loadPromise = faceapi.nets.tinyFaceDetector
+                .loadFromUri(this.modelPath);
+
+            detectorCache.set(this.modelPath, loadPromise);
+
+            loadPromise.catch(() => {
+                detectorCache.delete(this.modelPath);
+            });
+        }
+
+        await detectorCache.get(this.modelPath);
 
         this._loaded = true;
 

@@ -1,8 +1,11 @@
+const modelCache = new Map();
+const MODEL_CACHE_KEY = "indexeddb://vgg19-fer2013-fp16-v1";
+
 export default class FaceExpressionDetector {
     constructor(options = {}) {
         this.detectorOptions = new faceapi.TinyFaceDetectorOptions({
-            inputSize: options.inputSize ?? 320,
-            scoreThreshold: options.scoreThreshold ?? 0.5,
+            inputSize: options.inputSize ?? 416,
+            scoreThreshold: options.scoreThreshold ?? 0.3,
         });
 
         this.minConfidenceToAccept =
@@ -24,41 +27,105 @@ export default class FaceExpressionDetector {
         this._model = null;
     }
 
-    async loadModel() {
-        if (this._model) return;
+        async warmup() {
+            if (!this._model) {
+                throw new Error("Model belum dimuat.");
+            }
 
-        const tfjs = window.tf;
+            const tfjs = window.tf;
 
-        if (typeof tfjs?.loadLayersModel !== "function") {
-            throw new Error(
-                "TensorFlow.js Layers belum tersedia pada face-api.js."
-            );
+            const input = tfjs.zeros([1, 48, 48, 3]);
+
+            let prediction = null;
+
+            try {
+                prediction = this._model.predict(input);
+
+                await prediction.data();
+
+                console.log("[VGG19] Warm-up completed.");
+            } finally {
+                input.dispose();
+                prediction?.dispose();
+            }
+        }
+    
+        async loadModel() {
+            if (this._model) return this._model;
+
+            const tfjs = window.tf;
+
+            if (typeof tfjs?.loadLayersModel !== "function") {
+                throw new Error("TensorFlow.js Layers belum tersedia.");
+            }
+
+            if (!modelCache.has(this.modelPath)) {
+                const loadPromise = (async () => {
+                    let model = null;
+
+                    // 1. Coba mengambil model dari IndexedDB.
+                    try {
+                        console.log("[VGG19] Checking IndexedDB cache...");
+
+                        model = await tfjs.loadLayersModel(MODEL_CACHE_KEY);
+
+                        console.log("[VGG19] Loaded from IndexedDB.");
+                    } catch (error) {
+                        console.warn(
+                            "[VGG19] IndexedDB cache unavailable. Loading from server.",
+                            error.message
+                        );
+                    }
+
+                    // 2. Jika cache tidak tersedia, ambil dari server.
+                    if (!model) {
+                        console.log("[VGG19] Loading from server:", this.modelPath);
+
+                        model = await tfjs.loadLayersModel(
+                            this.modelPath,
+                            {
+                                onProgress: progress => {
+                                    console.log(
+                                        `[VGG19] Download progress: ${(progress * 100).toFixed(1)}%`
+                                    );
+                                }
+                            }
+                        );
+
+                        // 3. Simpan model ke IndexedDB untuk penggunaan berikutnya.
+                        try {
+                            await model.save(MODEL_CACHE_KEY);
+
+                            console.log("[VGG19] Saved to IndexedDB.");
+                        } catch (error) {
+                            console.warn(
+                                "[VGG19] Could not save cache:",
+                                error.message
+                            );
+                        }
+                    }
+
+                    // 4. Periksa bentuk input dan output.
+                    console.log("[VGG19] Successfully loaded.");
+                    console.log("[VGG19] Input:", model.inputs[0].shape);
+                    console.log("[VGG19] Output:", model.outputs[0].shape);
+
+                    return model;
+                })();
+
+                modelCache.set(this.modelPath, loadPromise);
+
+                loadPromise.catch(() => {
+                    modelCache.delete(this.modelPath);
+                });
+            }
+
+            this._model = await modelCache.get(this.modelPath);
+            await this.warmup();
+
+            return this._model;
         }
 
-        try {
-            console.log("[VGG19] Loading:", this.modelPath);
-
-            // Gunakan backend CPU untuk TensorFlow.js VGG19.
-
-            this._model = await tfjs.loadLayersModel(
-                this.modelPath
-            );
-
-            console.log("[VGG19] Successfully loaded");
-            console.log(
-                "[VGG19] Input:",
-                this._model.inputs[0].shape
-            );
-            console.log(
-                "[VGG19] Output:",
-                this._model.outputs[0].shape
-            );
-
-        } catch (error) {
-            console.error("[VGG19] Loading failed:", error);
-            throw error;
-        }
-    }
 
     async detect(videoElement) {
         if (!this._model) {
@@ -75,22 +142,24 @@ export default class FaceExpressionDetector {
 
         const startTime = performance.now();
 
-        // Landmark tidak digunakan dalam crop atau klasifikasi.
+        console.log("[FaceDetector] Starting detection...");
+
         const result = await faceapi.detectSingleFace(
             videoElement,
             this.detectorOptions
         );
 
         if (!result) {
-            console.log("[Detection] No face detected");
+            console.log("[FaceDetector] No face detected.");
             return null;
         }
 
-        const canvas = this._cropFace(
-            videoElement,
-            result.box
-        );
+        console.log("[FaceDetector] Face detected:", {
+            score: result.score,
+            box: result.box
+        });
 
+        const canvas = this._cropFace(videoElement, result.box);
         const expressions = await this._classify(canvas);
 
         const {
@@ -98,17 +167,10 @@ export default class FaceExpressionDetector {
             confidence,
         } = this.getDominantExpression(expressions);
 
-        console.table(
-            Object.entries(expressions).map(([label, value]) => ({
-                expression: label,
-                confidence: (value * 100).toFixed(2) + "%",
-            }))
-        );
-
-        console.log("[Detection] Dominant:", dominant, confidence);
+        console.log("[VGG19] Dominant:", dominant, confidence);
 
         console.log(
-            "[Detection] Total duration:",
+            "[VGG19] Detection duration:",
             (performance.now() - startTime).toFixed(2),
             "ms"
         );
@@ -148,19 +210,10 @@ export default class FaceExpressionDetector {
         const x = Math.max(0, box.x);
         const y = Math.max(0, box.y);
 
-        const width = Math.min(
-            videoWidth - x,
-            box.width
-        );
+        const width = Math.min(videoWidth - x, box.width);
+        const height = Math.min(videoHeight - y, box.height);
 
-        const height = Math.min(
-            videoHeight - y,
-            box.height
-        );
-
-        if (width <= 0 || height <= 0) {
-            return canvas;
-        }
+        if (width <= 0 || height <= 0) return canvas;
 
         ctx.drawImage(
             videoElement,
@@ -177,6 +230,7 @@ export default class FaceExpressionDetector {
         return canvas;
     }
 
+    
     async _classify(canvas) {
         const tfjs = window.tf;
 
@@ -189,16 +243,22 @@ export default class FaceExpressionDetector {
 
         try {
             tensor = tfjs.tidy(() => {
+                // Ambil pixel RGB dari canvas.
                 const rgb = tfjs.browser
                     .fromPixels(canvas)
                     .toFloat();
 
-                const bgr = rgb.reverse(-1);
+                // Konversi RGB menjadi BGR.
+                const bgr = tfjs.reverse(rgb, [2]);
+
+                // Normalisasi pixel.
                 const normalized = bgr.div(255.0);
 
+                // Bentuk tensor menjadi [1, 48, 48, 3].
                 return normalized.expandDims(0);
             });
 
+            // Prediksi menggunakan VGG19.
             predTensor = this._model.predict(tensor);
 
             const predictions = await predTensor.data();
@@ -221,10 +281,7 @@ export default class FaceExpressionDetector {
         const entries = Object.entries(expressions);
 
         if (!entries.length) {
-            return {
-                name: null,
-                confidence: 0,
-            };
+            return { name: null, confidence: 0 };
         }
 
         entries.sort((a, b) => b[1] - a[1]);

@@ -13,3 +13,26 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+# Python virtual environments
+.venv/
+.venv-*/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Dataset
+datasets/
+
+# Training experiments and checkpoints
+training/experiments/
+training/outputs/
+training/exports/
+
+# Experimental model artifacts
+public/models/mobilenetv2_exp06/
+public/models/mobilenetv2_exp06_graph/
+public/models/mobilenetv2_exp06_inference/
+public/models/mobilenetv2_exp08_graph/
+public/models/vgg-fp16-test/

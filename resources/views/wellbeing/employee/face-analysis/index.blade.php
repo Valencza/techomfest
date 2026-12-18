@@ -238,103 +238,87 @@
             <input type="hidden" name="dominant_expression" id="dominantExpression">
             <input type="hidden" name="confidence" id="faceConfidence">
             <input type="hidden" name="detected_at" id="detectedAt">
+            <input type="hidden" name="expression_scores" id="expressionScores">
+            <input type="hidden" name="sample_count" id="sampleCount">
         </form>
     </section>
 @endsection
 
 
 
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
 
+<script type="module">
+    import FaceExpressionManager from "/assets/js/face/FaceExpressionManager.js";
+    import { ensureFaceBackend } from "/assets/js/face/face-config.js";
+
+    document.addEventListener("DOMContentLoaded", () => {
         // ==========================================
         // 1. ELEMENT REFERENCES
         // ==========================================
 
-        const video = document.getElementById('cameraPreview');
-        const placeholder = document.getElementById('cameraPlaceholder');
+        const video = document.getElementById("cameraPreview");
+        const placeholder = document.getElementById("cameraPlaceholder");
 
-        const startButton = document.getElementById('startCamera');
-        const stopButton = document.getElementById('stopCamera');
+        const startButton = document.getElementById("startCamera");
+        const stopButton = document.getElementById("stopCamera");
 
-        const statusText = document.getElementById('cameraStatus');
-        const statusDot = document.getElementById('cameraStatusDot');
-        const message = document.getElementById('cameraMessage');
+        const statusText = document.getElementById("cameraStatus");
+        const statusDot = document.getElementById("cameraStatusDot");
+        const message = document.getElementById("cameraMessage");
 
-        const faceOverlay = document.getElementById('faceOverlay');
-        const faceContext = faceOverlay.getContext('2d');
+        const faceOverlay = document.getElementById("faceOverlay");
+        const faceContext = faceOverlay.getContext("2d");
 
         const expressionLastDetected =
-            document.getElementById('expressionLastDetected');
+            document.getElementById("expressionLastDetected");
 
+        const faceForm = document.querySelector(
+            'form[action*="face-analysis"]'
+        );
 
         // ==========================================
-        // 2. STATE VARIABLES
+        // 2. STATE
         // ==========================================
 
-        let cameraStream = null;
-        let detectionActive = false;
-        let detectionTimer = null;
+        let manager = null;
 
         let expressionHistory = [];
         const EXPRESSION_HISTORY_LIMIT = 5;
 
-        // Ekspresi terakhir untuk tampilan.
         let lastStableExpression = null;
-
-        // Waktu terakhir ekspresi stabil diperoleh.
         let lastDetectedAt = null;
 
-        // Status deteksi wajah saat ini.
         let faceCurrentlyDetected = false;
-
-        // Ekspresi valid untuk sesi deteksi saat ini.
         let currentSessionExpression = null;
 
-
         // ==========================================
-        // 3. METADATA BUILDER
+        // 3. STATUS
         // ==========================================
 
-        function buildFaceAnalysisMetadata() {
-
-            // Metadata hanya valid jika wajah sedang terdeteksi
-            // dan sudah ada ekspresi stabil pada sesi saat ini.
-            if (
-                !faceCurrentlyDetected ||
-                !currentSessionExpression ||
-                !lastDetectedAt
-            ) {
-                return null;
-            }
-
-            return {
-                expression: currentSessionExpression.name,
-
-                confidence: Number(
-                    currentSessionExpression.score.toFixed(4)
-                ),
-
-                detected_at: lastDetectedAt.toISOString(),
-
-                face_detected: true,
-
-                model: 'face-api.js',
-
-                analysis_type: 'facial_expression'
-            };
+        function updateStatus(status, color, description) {
+            statusText.textContent = status;
+            statusDot.className = "w-2 h-2 rounded-full " + color;
+            message.textContent = description;
         }
 
-        // Agar dapat diuji melalui Browser Console.
-        window.buildFaceAnalysisMetadata = buildFaceAnalysisMetadata;
+        function updateFaceStatus(detected) {
+            const dot = document.getElementById("faceDetectionDot");
+            const text = document.getElementById("faceDetectionText");
 
+            if (detected) {
+                dot.className = "w-2 h-2 rounded-full bg-green-400";
+                text.textContent = "Face detected";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-yellow-400";
+                text.textContent = "No face detected";
+            }
+        }
 
         // ==========================================
         // 4. FACE BOX
         // ==========================================
 
-        function drawFaceBox(detection) {
-
+        function drawFaceBox(box) {
             faceOverlay.width = video.videoWidth;
             faceOverlay.height = video.videoHeight;
 
@@ -345,11 +329,9 @@
                 faceOverlay.height
             );
 
-            if (!detection) return;
+            if (!box) return;
 
-            const box = detection.box;
-
-            faceContext.strokeStyle = '#22C55E';
+            faceContext.strokeStyle = "#22C55E";
             faceContext.lineWidth = 4;
 
             faceContext.strokeRect(
@@ -360,386 +342,25 @@
             );
         }
 
-
         // ==========================================
-        // 5. CAMERA STATUS
-        // ==========================================
-
-        function updateStatus(status, color, description) {
-
-            statusText.textContent = status;
-            statusDot.className = 'w-2 h-2 rounded-full ' + color;
-
-            message.textContent = description;
-        }
-
-
-        // ==========================================
-        // 6. START CAMERA
-        // ==========================================
-
-        async function startCamera() {
-
-            if (
-                !navigator.mediaDevices ||
-                !navigator.mediaDevices.getUserMedia
-            ) {
-                updateStatus(
-                    'Camera unavailable',
-                    'bg-red-400',
-                    'Please open this application using HTTPS or localhost to enable your camera.'
-                );
-
-                startButton.disabled = false;
-                return;
-            }
-
-            try {
-
-                startButton.disabled = true;
-
-                updateStatus(
-                    'Requesting permission',
-                    'bg-yellow-400',
-                    'Please allow camera access in your browser.'
-                );
-
-                cameraStream = await navigator.mediaDevices.getUserMedia({
-                    video: {
-                        facingMode: 'user',
-                        width: {
-                            ideal: 1280
-                        },
-                        height: {
-                            ideal: 720
-                        }
-                    },
-                    audio: false
-                });
-
-                video.srcObject = cameraStream;
-
-                await video.play();
-
-                const modelLoaded = await faceModelReady;
-
-                if (modelLoaded) {
-                    startFaceDetection();
-                } else {
-                    throw new Error('Face analysis model failed to load.');
-                }
-
-                video.classList.remove('hidden');
-                placeholder.classList.add('hidden');
-                faceOverlay.classList.remove('hidden');
-
-                startButton.classList.add('hidden');
-                stopButton.disabled = false;
-
-                updateStatus(
-                    'Camera active',
-                    'bg-green-400',
-                    'Your camera is active. Video is processed locally in this browser.'
-                );
-
-            } catch (error) {
-
-                console.error('Camera error:', error);
-
-                // Hentikan stream jika proses aktivasi gagal.
-                if (cameraStream) {
-                    cameraStream.getTracks().forEach(track => track.stop());
-                    cameraStream = null;
-                }
-
-                video.srcObject = null;
-
-                let errorMessage = 'Unable to access your camera.';
-
-                if (error.name === 'NotAllowedError') {
-                    errorMessage =
-                        'Camera permission was denied. Please allow camera access.';
-                } else if (error.name === 'NotFoundError') {
-                    errorMessage = 'No camera device was found.';
-                } else if (error.name === 'NotReadableError') {
-                    errorMessage =
-                        'Camera is being used by another application.';
-                }
-
-                updateStatus(
-                    'Camera unavailable',
-                    'bg-red-400',
-                    errorMessage
-                );
-
-                startButton.disabled = false;
-            }
-        }
-
-
-        // ==========================================
-        // 7. STOP CAMERA
-        // ==========================================
-
-        function stopCamera() {
-
-            // Hentikan proses deteksi terlebih dahulu.
-            stopFaceDetection();
-
-            if (cameraStream) {
-                cameraStream.getTracks().forEach(track => track.stop());
-                cameraStream = null;
-            }
-
-            video.srcObject = null;
-
-            video.classList.add('hidden');
-            placeholder.classList.remove('hidden');
-
-            startButton.classList.remove('hidden');
-            startButton.disabled = false;
-
-            faceOverlay.classList.add('hidden');
-
-            faceContext.clearRect(
-                0,
-                0,
-                faceOverlay.width,
-                faceOverlay.height
-            );
-
-            // Reset seluruh data sesi.
-            expressionHistory = [];
-
-            lastStableExpression = null;
-            lastDetectedAt = null;
-
-            faceCurrentlyDetected = false;
-            currentSessionExpression = null;
-
-            expressionLastDetected.textContent = 'Last detected: --';
-
-            updateExpressionDisplay(null);
-
-            stopButton.disabled = true;
-
-            updateStatus(
-                'Camera inactive',
-                'bg-gray-400',
-                'Your camera has been turned off.'
-            );
-        }
-
-
-        // ==========================================
-        // 8. LOAD FACE MODELS
-        // ==========================================
-
-        async function loadFaceDetectionModel() {
-
-            try {
-
-                // Load Tiny Face Detector.
-                await faceapi.nets.tinyFaceDetector.loadFromUri(
-                    '/models/face-api'
-                );
-
-                console.log('Tiny Face Detector berhasil dimuat');
-
-                // Load Face Expression Recognition.
-                await faceapi.nets.faceExpressionNet.loadFromUri(
-                    '/models'
-                );
-
-                console.log('Face Expression Model berhasil dimuat');
-
-                return true;
-
-            } catch (error) {
-
-                console.error('Gagal memuat model:', error);
-
-                return false;
-            }
-        }
-
-        const faceModelReady = loadFaceDetectionModel();
-
-
-        // ==========================================
-        // 9. FACE DETECTION STATUS
-        // ==========================================
-
-        function updateFaceStatus(detected) {
-
-            const dot = document.getElementById('faceDetectionDot');
-            const text = document.getElementById('faceDetectionText');
-
-            if (detected) {
-
-                dot.className = 'w-2 h-2 rounded-full bg-green-400';
-                text.textContent = 'Face detected';
-
-            } else {
-
-                dot.className = 'w-2 h-2 rounded-full bg-yellow-400';
-                text.textContent = 'No face detected';
-            }
-        }
-
-
-        // ==========================================
-        // 10. DETECT FACE & EXPRESSION
-        // ==========================================
-
-        async function detectFace() {
-
-            if (!detectionActive) return;
-
-            try {
-
-                const modelLoaded = await faceModelReady;
-
-                if (!modelLoaded || !detectionActive) return;
-
-                if (video.readyState >= 2) {
-
-                    const result = await faceapi
-                        .detectSingleFace(
-                            video,
-                            new faceapi.TinyFaceDetectorOptions({
-                                inputSize: 416,
-                                scoreThreshold: 0.3
-                            })
-                        )
-                        .withFaceExpressions();
-
-                    if (result) {
-
-                        // Face detected.
-                        faceCurrentlyDetected = true;
-
-                        updateFaceStatus(true);
-
-                        drawFaceBox(result.detection);
-
-                        // Expression recognition.
-                        const stableExpression = stabilizeExpression(
-                            result.expressions
-                        );
-
-                        if (stableExpression) {
-
-                            // Simpan ekspresi terakhir untuk tampilan.
-                            lastStableExpression = stableExpression;
-
-                            // Simpan ekspresi valid sesi saat ini.
-                            currentSessionExpression = stableExpression;
-
-                            // Simpan waktu deteksi stabil.
-                            lastDetectedAt = new Date();
-
-                            expressionLastDetected.textContent =
-                                'Last detected: ' +
-                                lastDetectedAt.toLocaleTimeString('id-ID', {
-                                    hour: '2-digit',
-                                    minute: '2-digit',
-                                    second: '2-digit'
-                                });
-
-                            console.log(
-                                'Ekspresi stabil:',
-                                stableExpression.name,
-                                'Confidence:',
-                                stableExpression.score
-                            );
-                        }
-
-                        // Tetap tampilkan ekspresi terakhir yang stabil.
-                        updateExpressionDisplay(lastStableExpression);
-
-                    } else {
-
-                        // Wajah tidak ditemukan.
-                        faceCurrentlyDetected = false;
-
-                        // Data ekspresi tidak boleh dikirim.
-                        currentSessionExpression = null;
-
-                        updateFaceStatus(false);
-
-                        drawFaceBox(null);
-
-                        console.log('Wajah tidak terdeteksi');
-
-                        // Reset riwayat prediksi.
-                        expressionHistory = [];
-
-                        // Tampilan ekspresi terakhir tetap dipertahankan.
-                        updateExpressionDisplay(lastStableExpression);
-                    }
-                }
-
-            } catch (error) {
-
-                console.error('Face detection error:', error);
-            }
-
-            // Jalankan deteksi berikutnya.
-            if (detectionActive) {
-                detectionTimer = setTimeout(detectFace, 500);
-            }
-        }
-
-
-        // ==========================================
-        // 11. START FACE DETECTION
-        // ==========================================
-
-        function startFaceDetection() {
-
-            if (detectionActive) return;
-
-            detectionActive = true;
-
-            detectFace();
-        }
-
-
-        // ==========================================
-        // 12. STOP FACE DETECTION
-        // ==========================================
-
-        function stopFaceDetection() {
-
-            detectionActive = false;
-
-            if (detectionTimer) {
-                clearTimeout(detectionTimer);
-                detectionTimer = null;
-            }
-
-            faceCurrentlyDetected = false;
-
-            updateFaceStatus(false);
-
-            document.getElementById('faceDetectionText').textContent =
-                'Detection stopped';
-        }
-
-
-        // ==========================================
-        // 13. EXPRESSION STABILIZATION
+        // 5. EXPRESSION STABILIZATION
         // ==========================================
 
         function stabilizeExpression(expressions) {
+            if (!expressions) return null;
 
-            const dominant = Object.entries(expressions)
-                .sort((a, b) => b[1] - a[1])[0];
+            const entries = Object.entries(expressions);
+
+            if (!entries.length) return null;
+
+            const dominant = entries.sort(
+                (a, b) => b[1] - a[1]
+            )[0];
 
             expressionHistory.push({
                 name: dominant[0],
-                score: dominant[1]
+                score: dominant[1],
+                scores: { ...expressions }
             });
 
             if (expressionHistory.length > EXPRESSION_HISTORY_LIMIT) {
@@ -749,14 +370,14 @@
             const counts = {};
 
             expressionHistory.forEach(item => {
-
                 counts[item.name] = (counts[item.name] || 0) + 1;
             });
 
-            const stableExpression = Object.entries(counts)
-                .sort((a, b) => b[1] - a[1])[0];
+            const stableExpression = Object.entries(counts).sort(
+                (a, b) => b[1] - a[1]
+            )[0];
 
-            // Minimal tiga hasil dengan ekspresi yang sama.
+            // Minimal tiga prediksi dengan ekspresi dominan sama.
             if (!stableExpression || stableExpression[1] < 3) {
                 return null;
             }
@@ -770,41 +391,51 @@
                 0
             ) / matchingResults.length;
 
+            // Rata-rata tujuh skor ekspresi dari sampel yang cocok.
+            const labels = Object.keys(expressions);
+            const averageScores = {};
+
+            labels.forEach(label => {
+                averageScores[label] =
+                    matchingResults.reduce(
+                        (total, item) => total + (item.scores[label] || 0),
+                        0
+                    ) / matchingResults.length;
+            });
+
             return {
                 name: stableExpression[0],
-                score: averageConfidence
+                score: averageConfidence,
+                scores: averageScores,
+                sample_count: matchingResults.length
             };
         }
 
-
         // ==========================================
-        // 14. UPDATE EXPRESSION DISPLAY
+        // 6. EXPRESSION DISPLAY
         // ==========================================
 
         function updateExpressionDisplay(result) {
-
             const expressionText =
-                document.getElementById('expressionResult');
+                document.getElementById("expressionResult");
 
             const confidenceText =
-                document.getElementById('expressionConfidence');
+                document.getElementById("expressionConfidence");
 
             if (!result) {
-
-                expressionText.textContent = 'Analyzing...';
-                confidenceText.textContent = '--';
-
+                expressionText.textContent = "Analyzing...";
+                confidenceText.textContent = "--";
                 return;
             }
 
             const expressionNames = {
-                neutral: 'Neutral',
-                happy: 'Happy',
-                sad: 'Sad',
-                angry: 'Angry',
-                fearful: 'Fearful',
-                disgusted: 'Disgusted',
-                surprised: 'Surprised'
+                neutral: "Neutral",
+                happy: "Happy",
+                sad: "Sad",
+                angry: "Angry",
+                fear: "Fearful",
+                disgust: "Disgusted",
+                surprise: "Surprised"
             };
 
             expressionText.textContent =
@@ -814,24 +445,282 @@
                 `${(result.score * 100).toFixed(1)}%`;
         }
 
+        // ==========================================
+        // 7. METADATA BUILDER
+        // ==========================================
+
+        function buildFaceAnalysisMetadata() {
+            if (
+                !faceCurrentlyDetected ||
+                !currentSessionExpression ||
+                !lastDetectedAt
+            ) {
+                return null;
+            }
+
+            return {
+                expression: currentSessionExpression.name,
+                confidence: Number(
+                    currentSessionExpression.score.toFixed(4)
+                ),
+                detected_at: lastDetectedAt.toISOString(),
+                expression_scores: currentSessionExpression.scores,
+                sample_count: currentSessionExpression.sample_count,
+                model: "VGG19 + TinyFaceDetector",
+                analysis_type: "facial_expression"
+            };
+        }
+
+        window.buildFaceAnalysisMetadata =
+            buildFaceAnalysisMetadata;
 
         // ==========================================
-        // 15. EVENT LISTENERS
+        // 8. HANDLE VGG19 RESULT
         // ==========================================
 
-        startButton.addEventListener('click', startCamera);
+        function handleDetectionResult(result) {
+            if (!result) {
+                faceCurrentlyDetected = false;
+                currentSessionExpression = null;
+                expressionHistory = [];
 
-        stopButton.addEventListener('click', stopCamera);
+                updateFaceStatus(false);
+                drawFaceBox(null);
 
-        // Hentikan kamera ketika meninggalkan halaman.
-        window.addEventListener('pagehide', stopCamera);
+                updateExpressionDisplay(lastStableExpression);
+                return;
+            }
 
+            // Wajah terdeteksi, tetapi prediksi bisa saja
+            // ditolak karena confidence terlalu rendah.
+            faceCurrentlyDetected = true;
 
-        const faceForm = document.querySelector(
-            'form[action*="face-analysis"]'
-        );
+            updateFaceStatus(true);
+            drawFaceBox(result.box);
 
-        faceForm.addEventListener('submit', function(event) {
+            if (result.rejected || !result.dominant) {
+                currentSessionExpression = null;
+                expressionHistory = [];
+
+                updateExpressionDisplay(lastStableExpression);
+                return;
+            }
+
+            const stableExpression = stabilizeExpression(
+                result.expressions
+            );
+
+            if (stableExpression) {
+                lastStableExpression = stableExpression;
+                currentSessionExpression = stableExpression;
+                lastDetectedAt = new Date();
+
+                expressionLastDetected.textContent =
+                    "Last detected: " +
+                    lastDetectedAt.toLocaleTimeString("id-ID", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit"
+                    });
+
+                console.log(
+                    "[Employee Face Analysis] Stable expression:",
+                    stableExpression.name,
+                    "Confidence:",
+                    stableExpression.score,
+                    "Samples:",
+                    stableExpression.sample_count
+                );
+            }
+
+            updateExpressionDisplay(lastStableExpression);
+        }
+
+        // ==========================================
+        // 9. START CAMERA AND LOAD MODELS
+        // ==========================================
+
+        async function startCamera() {
+            if (
+                !navigator.mediaDevices ||
+                !navigator.mediaDevices.getUserMedia
+            ) {
+                updateStatus(
+                    "Camera unavailable",
+                    "bg-red-400",
+                    "Please open this application using HTTPS or localhost."
+                );
+
+                startButton.disabled = false;
+                return;
+            }
+
+            try {
+                startButton.disabled = true;
+
+                updateStatus(
+                    "Requesting permission",
+                    "bg-yellow-400",
+                    "Please allow camera access in your browser."
+                );
+
+                manager = new FaceExpressionManager({
+                    videoElement: video,
+
+                    modelPath: "/models/face-api",
+
+                    // Gunakan MobileNetV2 Exp06.
+                    detectorType: "vgg19",
+                    expressionModelPath: "/models/vgg/model.json",
+
+                    intervalMs: 500,
+
+                    cameraConstraints: {
+                        video: {
+                            facingMode: "user",
+                            width: { ideal: 1280 },
+                            height: { ideal: 720 }
+                        },
+                        audio: false
+                    },
+
+                    detectorOptions: {
+                        inputSize: 416,
+                        scoreThreshold: 0.3,
+                        minConfidenceToAccept: 0.3
+                    },
+
+                    onResult: handleDetectionResult,
+
+                    onError: error => {
+                        console.error(
+                            "[Employee Face Analysis] Detection error:",
+                            error
+                        );
+                    }
+                });
+
+                // 1. Nyalakan kamera terlebih dahulu.
+                await manager.startCamera();
+
+                video.classList.remove("hidden");
+                placeholder.classList.add("hidden");
+                faceOverlay.classList.remove("hidden");
+
+                startButton.classList.add("hidden");
+                stopButton.disabled = false;
+
+                updateStatus(
+                    "Camera active",
+                    "bg-yellow-400",
+                    "Camera is active. Preparing face analysis models..."
+                );
+
+                // 2. Siapkan backend TensorFlow.js.
+                await ensureFaceBackend();
+
+                // 3. Muat TinyFaceDetector dan VGG19.
+                await manager.loadModels();
+
+                // 4. Mulai deteksi setelah semua model siap.
+                manager.start();
+
+                updateStatus(
+                    "Camera active",
+                    "bg-green-400",
+                    "Face analysis is running locally in your browser."
+                );
+
+                console.log(
+                    "[Employee Face Analysis] Camera and models ready."
+                );
+
+            } catch (error) {
+                console.error(
+                    "[Employee Face Analysis] Initialization error:",
+                    error
+                );
+
+                if (manager) {
+                    manager.stop();
+                    manager = null;
+                }
+
+                video.srcObject = null;
+
+                video.classList.add("hidden");
+                placeholder.classList.remove("hidden");
+                faceOverlay.classList.add("hidden");
+
+                startButton.classList.remove("hidden");
+                startButton.disabled = false;
+                stopButton.disabled = true;
+
+                updateStatus(
+                    "Camera unavailable",
+                    "bg-red-400",
+                    error.message || "Unable to initialize face analysis."
+                );
+            }
+        }
+
+        // ==========================================
+        // 10. STOP CAMERA
+        // ==========================================
+
+        function stopCamera() {
+            if (manager) {
+                manager.stop();
+                manager = null;
+            }
+
+            video.srcObject = null;
+
+            video.classList.add("hidden");
+            placeholder.classList.remove("hidden");
+
+            startButton.classList.remove("hidden");
+            startButton.disabled = false;
+
+            faceOverlay.classList.add("hidden");
+
+            faceContext.clearRect(
+                0,
+                0,
+                faceOverlay.width,
+                faceOverlay.height
+            );
+
+            expressionHistory = [];
+
+            lastStableExpression = null;
+            lastDetectedAt = null;
+
+            faceCurrentlyDetected = false;
+            currentSessionExpression = null;
+
+            expressionLastDetected.textContent = "Last detected: --";
+
+            updateExpressionDisplay(null);
+            updateFaceStatus(false);
+
+            document.getElementById("faceDetectionText").textContent =
+                "Detection stopped";
+
+            stopButton.disabled = true;
+
+            updateStatus(
+                "Camera inactive",
+                "bg-gray-400",
+                "Your camera has been turned off."
+            );
+        }
+
+        // ==========================================
+        // 11. FORM SUBMISSION
+        // ==========================================
+
+        faceForm.addEventListener("submit", function(event) {
             const consent = faceForm.querySelector(
                 'input[name="camera_consent"]'
             );
@@ -844,18 +733,37 @@
 
             if (!metadata) {
                 event.preventDefault();
-                alert('Pastikan wajah terdeteksi sebelum melanjutkan.');
+
+                alert(
+                    "Pastikan wajah terdeteksi dan ekspresi berhasil dianalisis sebelum melanjutkan."
+                );
+
                 return;
             }
 
-            document.getElementById('dominantExpression').value =
+            document.getElementById("dominantExpression").value =
                 metadata.expression;
 
-            document.getElementById('faceConfidence').value =
+            document.getElementById("faceConfidence").value =
                 metadata.confidence;
 
-            document.getElementById('detectedAt').value =
+            document.getElementById("detectedAt").value =
                 metadata.detected_at;
+
+            document.getElementById("expressionScores").value =
+                JSON.stringify(metadata.expression_scores);
+
+            document.getElementById("sampleCount").value =
+                metadata.sample_count;
         });
+
+        // ==========================================
+        // 12. EVENT LISTENERS
+        // ==========================================
+
+        startButton.addEventListener("click", startCamera);
+        stopButton.addEventListener("click", stopCamera);
+
+        window.addEventListener("pagehide", stopCamera);
     });
 </script>

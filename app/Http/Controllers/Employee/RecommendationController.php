@@ -4,13 +4,18 @@ namespace App\Http\Controllers\Employee;
 
 use App\Http\Controllers\Controller;
 use App\Models\Wellbeing\WellbeingCheckin;
-use App\Models\Wellbeing\Recommendation;
 use App\Models\Wellbeing\CheckinRecommendation;
+use App\Services\Recommendation\RecommendationEngine;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class RecommendationController extends Controller
 {
+    public function __construct(
+        private RecommendationEngine $recommendationEngine
+    ) {
+    }
+
     public function index()
     {
         $membership = Auth::user()->activeWellbeingMembership();
@@ -27,13 +32,15 @@ class RecommendationController extends Controller
             ->where('user_id', Auth::id())
             ->where('organization_id', $membership->organization_id);
 
+        $checkin = null;
+
         if ($checkinId) {
             $checkin = (clone $query)
                 ->where('id', $checkinId)
                 ->first();
         }
 
-        if (!isset($checkin) || !$checkin) {
+        if (!$checkin) {
             $checkin = (clone $query)
                 ->where('status', 'completed')
                 ->whereHas('selfAssessment')
@@ -44,96 +51,43 @@ class RecommendationController extends Controller
         if (!$checkin) {
             return redirect()
                 ->route('wellbeing.employee.checkin')
-                ->with('error', 'Silakan lakukan check-in terlebih dahulu.');
+                ->with(
+                    'error',
+                    'Silakan lakukan check-in terlebih dahulu.'
+                );
         }
 
         if (!$checkin->selfAssessment) {
             return redirect()
                 ->route('wellbeing.employee.assessment')
-                ->with('error', 'Selesaikan assessment terlebih dahulu.');
+                ->with(
+                    'error',
+                    'Selesaikan assessment terlebih dahulu.'
+                );
         }
 
-        // Buat rekomendasi hanya jika belum pernah dibuat.
+        // Buat rekomendasi hanya jika belum tersedia.
         if ($checkin->recommendations->isEmpty()) {
             DB::transaction(function () use ($checkin) {
-                $assessment = $checkin->selfAssessment;
+                // Mengunci check-in untuk mencegah proses ganda
+                // ketika halaman diakses secara bersamaan.
+                $lockedCheckin = WellbeingCheckin::whereKey(
+                    $checkin->id
+                )
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
-                $ratings = [
-                    'mood_rating' => (int) $assessment->mood_rating,
-                    'stress_rating' => (int) $assessment->stress_rating,
-                    'energy_rating' => (int) $assessment->energy_rating,
-                    'sleep_quality' => (int) $assessment->sleep_quality,
-                ];
-
-                $activeRecommendations = Recommendation::where(
-                    'is_active',
-                    true
-                )->get();
-
-                $matched = $activeRecommendations->filter(
-                    function ($recommendation) use ($ratings) {
-                        $conditions = $recommendation->target_conditions;
-
-                        // Rekomendasi tanpa target khusus adalah rekomendasi umum.
-                        if (empty($conditions)) {
-                            return false;
-                        }
-
-                        // Semua kondisi yang ditentukan harus terpenuhi.
-                        foreach ($conditions as $field => $range) {
-                            if (!array_key_exists($field, $ratings)) {
-                                return false;
-                            }
-
-                            $value = $ratings[$field];
-
-                            if (
-                                !is_array($range) ||
-                                !isset($range['min'], $range['max']) ||
-                                $value < $range['min'] ||
-                                $value > $range['max']
-                            ) {
-                                return false;
-                            }
-                        }
-
-                        return true;
-                    }
+                $this->recommendationEngine->generate(
+                    $lockedCheckin
                 );
 
-                // Isi sisa slot dengan rekomendasi umum jika diperlukan.
-                $general = $activeRecommendations->filter(
-                    function ($recommendation) {
-                        return empty($recommendation->target_conditions);
-                    }
-                );
-
-                $selected = $matched
-                    ->take(4)
-                    ->concat(
-                        $general->take(max(0, 4 - $matched->take(4)->count()))
-                    )
-                    ->unique('id')
-                    ->take(4)
-                    ->values();
-
-                // Jika tidak ada rekomendasi yang cocok maupun umum,
-                // biarkan daftar kosong. Jangan memilih aktivitas secara acak.
-                foreach ($selected as $index => $recommendation) {
-                    CheckinRecommendation::create([
-                        'checkin_id' => $checkin->id,
-                        'recommendation_id' => $recommendation->id,
-                        'explanation' => 'Dipilih berdasarkan hasil wellbeing assessment Anda.',
-                        'rank' => $index + 1,
-                        'generated_at' => now(),
+                // Tandai check-in selesai setelah proses rekomendasi.
+                if ($lockedCheckin->status !== 'completed') {
+                    $lockedCheckin->update([
+                        'status' => 'completed',
+                        'completed_at' => now(),
                     ]);
                 }
-
-                // Check-in selesai setelah proses rekomendasi berhasil.
-                $checkin->update([
-                    'status' => 'completed',
-                    'completed_at' => now(),
-                ]);
             });
         }
 

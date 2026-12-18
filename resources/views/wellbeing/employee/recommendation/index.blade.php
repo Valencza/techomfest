@@ -148,6 +148,22 @@
                     {{ $recommendation->description }}
                 </p>
 
+                {{-- AI PERSONALIZED EXPLANATION --}}
+                @if (!empty($item->explanation))
+                    <div class="mt-4 rounded-xl bg-[#F1F5F0] border border-[#E5EDE4] p-4">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-sm text-[#587A60]">✧</span>
+
+                            <p class="text-[10px] font-semibold uppercase tracking-wider text-[#587A60]">
+                                Mengapa aktivitas ini direkomendasikan?
+                            </p>
+                        </div>
+
+                        <p class="text-xs text-[#526257] leading-relaxed">
+                            {{ $item->explanation }}
+                        </p>
+                    </div>
+                @endif
 
                 {{-- INSTRUCTIONS --}}
                 @if (!empty($recommendation->instructions))
