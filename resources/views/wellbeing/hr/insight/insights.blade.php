@@ -307,13 +307,13 @@
                         <tr class="hover:bg-[#F8FAF7] transition-colors">
                             <td class="px-5 py-4">
                                 <p class="text-xs font-semibold text-[#263B32]">
-                                    {{ $department->department_name }}
+                                    {{ $department->name }}
                                 </p>
                             </td>
 
                             <td class="px-5 py-4 text-center">
                                 <p class="text-xs font-medium text-[#526257]">
-                                    {{ number_format($department->participation_rate, 1) }}%
+                                    {{ number_format($department->participation, 1) }}%
                                 </p>
                             </td>
 
@@ -402,10 +402,10 @@
 
                             <div>
                                 <p class="text-xs font-medium text-[#526257]">
-                                    {{ $insight }}
+                                    {{ $insight['title'] }}
                                 </p>
                                 <p class="text-[11px] text-[#929B93] mt-1 leading-relaxed">
-                                    Positive pattern identified from aggregated wellbeing data.
+                                    {{ $insight['description'] }}
                                 </p>
                             </div>
                         </div>

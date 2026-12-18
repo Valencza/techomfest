@@ -171,39 +171,74 @@
                 </div>
             </div>
 
-            <div class="min-h-[170px] flex flex-col items-center justify-center text-center px-4">
+           <div class="mt-5">
 
-                <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                    <span class="text-xl text-[#78947B]">✧</span>
+            @if ($latestRecommendations->isNotEmpty())
+
+                <div class="mb-4 flex items-center justify-between">
+                    <p class="text-xs text-[#929B93]">
+                        Recommendations from your latest session
+                    </p>
+
+                    <span class="text-xs font-semibold text-[#78947B]">
+                        {{ $latestRecommendations->count() }} suggestions
+                    </span>
                 </div>
 
-                @if ($latestRecommendation && $latestRecommendation->recommendation)
-                    <div class="mt-6">
-                        <p class="text-sm font-semibold text-[#526257]">
-                            {{ $latestRecommendation->recommendation->title }}
-                        </p>
+                <div class="space-y-3">
 
-                        <p class="text-xs text-[#89948B] mt-2 leading-relaxed">
-                            {{ $latestRecommendation->recommendation->description }}
-                        </p>
-                    </div>
-                @else
-                    {{-- Pertahankan empty state desain sebelumnya --}}
-                    <div class="min-h-[170px] flex flex-col items-center justify-center text-center px-4">
-                        <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
-                            <span class="text-xl text-[#78947B]">✧</span>
+                    @foreach ($latestRecommendations as $item)
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-[#F8FAF7]">
+
+                            <div class="w-8 h-8 shrink-0 rounded-lg bg-[#EDF3EC] flex items-center justify-center">
+                                <span class="text-sm text-[#78947B]">✧</span>
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs font-semibold text-[#526257]">
+                                    {{ $item->recommendation->title }}
+                                </p>
+
+                                <p class="text-[11px] text-[#89948B] mt-1 leading-relaxed">
+                                    {{ $item->recommendation->description }}
+                                </p>
+                            </div>
+
+                            <span class="text-[10px] font-semibold text-[#78947B]">
+                                {{ $item->rank }}
+                            </span>
+
                         </div>
+                    @endforeach
 
-                        <p class="text-xs font-semibold text-[#526257]">
-                            No recommendations yet
-                        </p>
+                </div>
 
-                        <p class="text-[11px] text-[#9AA39B] mt-2 max-w-[230px] leading-relaxed">
-                            Complete your first wellbeing check-in to receive personalized suggestions.
-                        </p>
+                <p class="text-[10px] text-[#929B93] mt-4">
+                    Session #{{ $latestRecommendationSession->id }}
+                    ·
+                    {{ $latestRecommendationSession->started_at->format('d M Y, H:i') }}
+                </p>
+
+            @else
+
+                <div class="min-h-[170px] flex flex-col items-center justify-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-[#F3F6F2] flex items-center justify-center mb-4">
+                        <span class="text-xl text-[#78947B]">✧</span>
                     </div>
-                @endif
-            </div>
+
+                    <p class="text-sm font-semibold text-[#526257]">
+                        No recommendations yet
+                    </p>
+
+                    <p class="text-xs text-[#89948B] mt-2">
+                        Complete a wellbeing check-in to receive personalized suggestions.
+                    </p>
+                </div>
+
+            @endif
+
+        </div>
+
         </div>
 
 

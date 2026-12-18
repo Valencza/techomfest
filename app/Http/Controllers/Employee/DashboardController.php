@@ -40,13 +40,20 @@ class DashboardController extends Controller
         // Aktivitas check-in terbaru
         $latestCheckin = $checkins->first();
 
-        // Rekomendasi terbaru
-        $latestRecommendation = $checkins
-            ->flatMap(function ($checkin) {
-                return $checkin->recommendations;
-            })
-            ->sortByDesc('generated_at')
-            ->first();
+        // Sesi check-in completed terbaru
+        $latestRecommendationSession = $checkins
+            ->firstWhere('status', 'completed');
+
+        // Seluruh rekomendasi dari satu sesi
+        $latestRecommendations = $latestRecommendationSession
+            ? $latestRecommendationSession->recommendations
+                ->sortBy('rank')
+                ->filter(function ($item) {
+                    return $item->recommendation
+                        && $item->recommendation->is_active;
+                })
+                ->values()
+            : collect();
 
         // Tiga check-in terakhir
         $recentCheckins = $checkins->take(3);
@@ -55,7 +62,8 @@ class DashboardController extends Controller
             'totalCheckins',
             'totalRecommendations',
             'latestCheckin',
-            'latestRecommendation',
+            'latestRecommendationSession',
+            'latestRecommendations',
             'recentCheckins'
         ));
     }
