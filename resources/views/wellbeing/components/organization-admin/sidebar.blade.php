@@ -1,5 +1,12 @@
-<aside class="hidden lg:flex w-[260px] shrink-0 h-screen sticky top-0 self-start flex-col bg-emerald-950 text-white">
+<aside id="organizationAdminSidebar"
+    class="fixed inset-y-0 left-0 z-50
+    flex w-[260px] h-screen shrink-0 flex-col
+    bg-emerald-950 text-white
+    -translate-x-full transition-transform duration-300 ease-in-out
 
+    lg:sticky lg:top-0 lg:z-auto
+    lg:translate-x-0 lg:flex">
+    
     {{-- BRAND --}}
     <div class="h-[82px] flex items-center px-7 border-b border-white/[0.08]">
         <div class="flex items-center gap-3">
